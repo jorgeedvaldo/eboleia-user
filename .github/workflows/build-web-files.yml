@@ -53,8 +53,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # releases/* is in .gitignore, so force-add the generated files
-          git add -A -f releases/web
+          git add -A releases/web
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
