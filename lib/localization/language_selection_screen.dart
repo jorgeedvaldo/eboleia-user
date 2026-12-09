@@ -1,4 +1,5 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
@@ -28,7 +29,11 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
   }
 
   void _loadDate()async{
-    await FirebaseMessaging.instance.requestPermission();
+    try {
+      await FirebaseMessaging.instance.requestPermission();
+    } catch(e) {
+      debugPrint('Notification permission request failed: $e');
+    }
   }
 
   @override
