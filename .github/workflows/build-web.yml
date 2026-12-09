@@ -1,0 +1,72 @@
+name: Build Web
+
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths-ignore:
+      - 'releases/**'
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-web-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.3
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build web release
+        run: flutter build web --release
+
+      - name: Zip web build into /releases
+        run: |
+          mkdir -p releases
+          rm -f releases/web-release.zip
+          (cd build/web && zip -r -q -X "$GITHUB_WORKSPACE/releases/web-release.zip" .)
+          SIZE=$(stat -c%s releases/web-release.zip)
+          echo "ZIP size: $((SIZE / 1024 / 1024)) MB"
+          if [ "$SIZE" -ge 100000000 ]; then
+            echo "::error::ZIP is larger than GitHub's 100 MB file limit and cannot be committed."
+            exit 1
+          fi
+
+      - name: Upload web artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-release-${{ github.run_number }}
+          path: releases/web-release.zip
+
+      - name: Commit ZIP to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add releases/web-release.zip
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(release): build web #${{ github.run_number }} [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1
