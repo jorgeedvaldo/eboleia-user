@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'package:app_links/app_links.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/data/api_checker.dart';
 import 'package:ride_sharing_user_app/features/auth/controllers/auth_controller.dart';
@@ -92,7 +93,9 @@ class LoginHelper{
   }
 
   bool _isForceUpdate(ConfigModel? config) {
-    double minimumVersion = Platform.isAndroid
+    // dart:io Platform throws on web; the web build has no store version to enforce.
+    double minimumVersion = kIsWeb ? 0
+        : Platform.isAndroid
         ? config?.androidAppMinimumVersion ?? 0
         : Platform.isIOS
         ? config?.iosAppMinimumVersion ?? 0

@@ -33,8 +33,17 @@ Future<void> main() async {
         projectId: "drivevalley-fdb7f",
       ),
     );
+  } else if(kIsWeb) {
+    // There is no web FirebaseOptions yet: Firebase.initializeApp() throws on web without them,
+    // which stopped main() before runApp() and left a blank page. Start the app without Firebase
+    // (push notifications / phone OTP via Firebase won't work on web until options are added).
+    try {
+      await Firebase.initializeApp();
+    } catch(e) {
+      debugPrint('Firebase not initialized on web: $e');
+    }
   } else {
-  await Firebase.initializeApp();
+    await Firebase.initializeApp();
   }
 
   // In release a widget that throws while building is drawn as a plain grey box, which looks
