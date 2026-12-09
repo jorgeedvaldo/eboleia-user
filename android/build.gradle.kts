@@ -13,6 +13,15 @@ subprojects {
     project.layout.buildDirectory.value(newSubprojectBuildDir)
 }
 
+// Release builds run `lintVital*` on every module; Android Lint currently crashes
+// (NoSuchMethodError in its Kotlin analysis) on plugin sources such as firebase_core,
+// failing `flutter build apk --release`. Skip these release-only lint tasks.
+subprojects {
+    tasks.matching { it.name.startsWith("lintVital") }.configureEach {
+        enabled = false
+    }
+}
+
 // Plugins pinned to an old compileSdk (video_thumbnail: 33) fail AGP's AAR metadata check
 // against current AndroidX; compile them against at least API 36 (registered before
 // evaluationDependsOn below, which evaluates the subprojects).
