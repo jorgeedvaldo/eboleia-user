@@ -65,6 +65,9 @@ jobs:
             exit 0
           fi
           git commit -m "chore(release): build web #${{ github.run_number }} [skip ci]"
+          # Discard files modified by pub get / build so the rebase can run
+          git reset --hard HEAD
+          git clean -fdq -e build/
           for i in 1 2 3; do
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
             sleep 5
