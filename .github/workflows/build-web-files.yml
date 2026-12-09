@@ -1,0 +1,69 @@
+name: Build Web (files)
+
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths-ignore:
+      - 'releases/**'
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-web-files-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.3
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build web release
+        run: flutter build web --release
+
+      - name: Copy web build into /releases/web
+        run: |
+          rm -rf releases/web
+          mkdir -p releases/web
+          cp -a build/web/. releases/web/
+          echo "Files: $(find releases/web -type f | wc -l)  Size: $(du -sh releases/web | cut -f1)"
+          BIG=$(find releases/web -type f -size +95M)
+          if [ -n "$BIG" ]; then
+            echo "::error::Files larger than GitHub's 100 MB limit: $BIG"
+            exit 1
+          fi
+
+      - name: Commit web files to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A releases/web
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(release): build web files #${{ github.run_number }} [skip ci]"
+          # Discard files modified by pub get / build so the rebase can run
+          git reset --hard HEAD
+          git clean -fdq -e build/
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          exit 1
