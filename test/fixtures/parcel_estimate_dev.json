@@ -1,0 +1,49 @@
+{
+    "response_code": "default_200",
+    "message": "Successfully loaded",
+    "total_size": null,
+    "limit": null,
+    "offset": null,
+    "data": {
+        "id": "3dafa4bf-63fb-4951-a586-00e3176f0548",
+        "zone_id": "2801206b-05eb-40d6-9325-873c210e3d8f",
+        "area_id": null,
+        "base_fare": 100,
+        "base_fare_per_km": 0,
+        "fare": [
+            {
+                "id": 65,
+                "parcel_fare_id": "3dafa4bf-63fb-4951-a586-00e3176f0548",
+                "parcel_weight_id": "1c759666-7039-4e16-91af-6528172c3d54",
+                "parcel_category_id": "5290d513-1cfb-401d-8f5f-868022e0e868",
+                "base_fare": 100,
+                "return_fee": 20,
+                "cancellation_fee": 30,
+                "fare_per_km": "50.00",
+                "zone_id": "2801206b-05eb-40d6-9325-873c210e3d8f",
+                "created_at": "2024-09-26T04:58:54.000000Z",
+                "updated_at": "2024-09-26T04:58:54.000000Z"
+            }
+        ],
+        "estimated_distance": 10.6,
+        "estimated_duration": "22.57 min",
+        "estimated_fare": 693,
+        "discount_fare": 693,
+        "discount_amount": 0,
+        "coupon_applicable": false,
+        "request type": "parcel",
+        "encoded_polyline": "wulpCsfpfPu@CGImAH}@NgAT}@H}EViKJsA@gG@cBCyFDqERgAHsBFGwA@_B@QQsMe@_]OuG[oH@y@NoAj@yAHW`@{@LO|A]d@GlI[bIOtPUj@EnDg@`BSzAMzK[xFa@bFe@fAG\\ODGXKX[Fa@?WUwBk@qCU}@A{@Da@|AiDBK@SlByCpE_HlAqBZu@Pq@ZuBXgC`AoHP_CB}AIaBOiBM{@Sm@Wa@iCoCw@_Ao@cAeBaD_A}Ag@qACODQzAy@z@o@dE_EtBaBbB{Ap@a@zEcEjDqC`BgAZ_@Vu@bAcFJcADkHLyFDgFTeBPo@pAmDHc@Ec@O]WSa@ESBYPM`@A\\H^Tp@@R|@dAXTjAf@hA\\xA\\bTrBjDR`KfAnK~@nEZxMnAlNxAxHl@hRhBfHp@zBVzL`Ad@F\\wFr@H",
+        "return_fee": 126,
+        "cancellation_fee": 189,
+        "extra_estimated_fare": 900.9,
+        "extra_discount_fare": 900.9,
+        "extra_discount_amount": 0,
+        "extra_return_fee": 180.18,
+        "extra_cancellation_fee": 270.27,
+        "extra_fare_amount": 189,
+        "extra_fare_fee": 30,
+        "extra_fare_reason": " heavy traffic",
+        "surge_multiplier": 0
+    },
+    "errors": []
+}

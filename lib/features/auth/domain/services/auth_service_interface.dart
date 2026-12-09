@@ -1,0 +1,35 @@
+import 'package:ride_sharing_user_app/data/api_client.dart';
+import 'package:ride_sharing_user_app/features/auth/domain/models/sign_up_body.dart';
+import 'package:ride_sharing_user_app/features/auth/domain/models/social_log_in_body.dart';
+
+abstract class AuthServiceInterface{
+
+  Future<dynamic> login({required String phone, required String password});
+  Future<dynamic> logOut();
+  Future<dynamic> registration({required SignUpBody signUpBody, Map<String, dynamic>? additionalData, List<MultipartBody>? additionalFiles});
+  Future<dynamic> sendOtp({required String phone});
+  Future<dynamic> isUserRegistered({required String phone});
+  Future<dynamic> verifyOtp({required String phone, required String otp});
+  Future<dynamic> verifyFirebaseOtp({required String phone, required String otp, required String session});
+  Future<dynamic> otpLogin({required String phone, required String otp});
+  Future<dynamic> resetPassword(String phoneOrEmail, String password);
+  Future<dynamic> changePassword(String oldPassword, String password);
+  Future<dynamic> updateToken();
+  Future<dynamic> forgetPassword(String? phone);
+  Future<bool?> saveUserToken(String token);
+  String getUserToken();
+  bool isLoggedIn();
+  bool clearSharedData();
+  Future<void> saveUserNumberAndPassword(String code, String number, String password);
+  String getUserNumber();
+  String getUserPassword();
+  Future<bool> clearUserNumberAndPassword();
+  bool clearSharedAddress();
+  Future<dynamic> permanentlyDelete();
+  Future<dynamic> saveRideCreatedTime(DateTime dateTime);
+  Future<dynamic> remainingTime();
+  Future<dynamic> registrationFromOtp(SignUpBody signUpBody, {required bool updateFromRegistration, Map<String, dynamic>? additionalData, List<MultipartBody>? additionalFiles});
+  Future<dynamic> registrationFromSocialLogin(SignUpBody signUpBody, {Map<String, dynamic>? additionalData, List<MultipartBody>? additionalFiles});
+  String getLoginCountryCode();
+  Future<dynamic> loginWithSocialMedia(SocialLogInBody socialLogInBody);
+}

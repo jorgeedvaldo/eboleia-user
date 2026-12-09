@@ -1,0 +1,126 @@
+name: ride_sharing_user_app
+description: A ride sharing Flutter project.
+version: 1.0.0+1
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.3.4 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  cupertino_icons: ^2.0.0
+  get: ^4.7.3
+  intl: ^0.20.3
+  shared_preferences: ^2.5.6
+  http: ^1.6.0
+  connectivity_plus: ^7.3.2
+  firebase_core: ^5.2.0
+  firebase_messaging: ^17.1.0
+  flutter_local_notifications: ^23.0.3
+  path_provider: ^2.1.6
+  image_picker: ^1.2.4
+  country_code_picker: ^3.4.1
+  dotted_border: ^3.1.0
+  percent_indicator: ^4.2.5
+  url_launcher: ^6.3.3
+  flutter_html: ^3.0.0
+  pin_code_fields: ^10.1.2
+  flutter_svg: ^2.5.0
+  shimmer_animation: ^2.2.2+1
+  file_picker: ^13.4.1
+  permission_handler: ^13.0.2
+  syncfusion_flutter_datepicker: ^35.2.12
+  google_maps_flutter: ^2.19.0
+  geolocator: ^14.1.2
+  flutter_animarker: ^3.2.0
+  carousel_slider: ^5.1.2
+  shimmer: ^4.0.0
+  loading_overlay_pro: ^2.1.1
+  modal_bottom_sheet: ^3.0.0
+  flutter_widget_from_html_core: ^0.17.4
+  flutter_typeahead: ^7.0.1
+  dotted_line: ^3.3.0
+  autocomplete_textfield: ^2.0.1
+  flutter_inappwebview: ^6.1.5
+  cached_network_image: ^4.0.7
+  flutter_spinkit: ^5.2.2
+  dart_pusher_channels: ^1.3.1
+  flutter_switch: ^0.3.2
+  just_the_tooltip: ^0.0.12
+  speech_to_text: ^7.5.0
+  app_links: ^7.2.2
+  share_plus: ^13.3.1
+  video_thumbnail: ^0.5.6
+  video_player: ^2.14.1
+  chewie: ^1.18.1
+  firebase_auth: ^7.1.0
+  phone_numbers_parser: ^9.0.29
+  flutter_keyboard_visibility: ^7.0.1
+  record: ^7.2.0
+  audioplayers: ^6.8.1
+  sign_in_with_apple: ^8.2.0
+  flutter_facebook_auth: ^7.3.3
+  google_sign_in: ^7.2.0
+  app_tracking_transparency: ^2.0.7
+
+  material_ui: any
+  cupertino_ui: any
+  path: any
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+# Forces newer versions than some dependencies allow:
+# - cupertino_icons 2.x: loading_overlay_pro still pins ^1.0.2.
+# - dbus 0.8.x: needed by connectivity_plus 7.3.2 (via nm 0.6), while
+#   geolocator_linux still pins dbus ^0.7.3. Only affects Linux builds.
+dependency_overrides:
+  cupertino_icons: ^2.0.0
+  dbus: ^0.8.1
+  # Patched copy: upstream 1.1.3 uses proguard-android.txt, which AGP 9 rejects.
+  flutter_inappwebview_android:
+    path: third_party/flutter_inappwebview_android
+  # Patched copy: upstream 0.5.6 uses jcenter(), which Gradle 9 removed.
+  video_thumbnail:
+    path: third_party/video_thumbnail
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/image/
+    - assets/language/
+    - assets/svg/
+    - assets/map/
+
+  fonts:
+    - family: SFProText
+      fonts:
+        - asset: assets/font/sf-pro-text-light.ttf
+          weight: 300
+        - asset: assets/font/sf-pro-text-regular.ttf
+          weight: 400
+        - asset: assets/font/sf-pro-text-medium.ttf
+          weight: 500
+        - asset: assets/font/sf-pro-text-semibold.ttf
+          weight: 600
+        - asset: assets/font/sf-pro-text-bold.ttf
+          weight: 700
+        - asset: assets/font/sf-pro-text-heavy.ttf
+          weight: 900
+
+    - family: Roboto
+      fonts:
+        - asset: assets/font/Roboto-Regular.ttf
+          weight: 400
+        - asset: assets/font/Roboto-Medium.ttf
+          weight: 500
+        - asset: assets/font/Roboto-Bold.ttf
+          weight: 700
+        - asset: assets/font/Roboto-Black.ttf
+          weight: 900
