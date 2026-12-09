@@ -2,7 +2,7 @@ name: Build Web (files)
 
 on:
   push:
-    branches: [main, 'claude/**']
+    branches: [main]
     paths-ignore:
       - 'releases/**'
       - '**.md'
@@ -17,6 +17,8 @@ concurrency:
 
 jobs:
   build:
+    # Only run on main (also blocks manual runs from other branches)
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 45
 

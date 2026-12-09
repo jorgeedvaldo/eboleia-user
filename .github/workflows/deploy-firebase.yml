@@ -1,0 +1,43 @@
+name: Deploy Firebase Hosting
+
+on:
+  # Runs after "Build Web (files)" finishes, which commits the build to releases/web
+  workflow_run:
+    workflows: ["Build Web (files)"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-firebase-hosting
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # Only main, and only when the web build succeeded
+    if: >-
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') ||
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          # Latest main, which includes the releases/web commit pushed by the build
+          ref: main
+
+      - name: Verify compiled files
+        run: |
+          test -f releases/web/index.html
+          ls -lah releases/web
+
+      - name: Deploy to Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_EBOLEIA_USER }}'
+          channelId: live
+          projectId: eboleia-user
