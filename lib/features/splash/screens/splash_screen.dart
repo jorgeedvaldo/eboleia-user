@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'dart:ui' show PathMetric;
+import 'dart:ui' show PathMetric, Tangent;
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
@@ -24,20 +24,23 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMixin {
   StreamSubscription<List<ConnectivityResult>>? _onConnectivityChanged;
-  /// Plays the intro once (corners, logo, route, pins).
+  /// Plays the intro once (corners, logo, pins, route).
   late AnimationController _controller;
-  /// Loops after the intro while the app loads: a pulse on the destination pin.
-  late AnimationController _pulse;
+  /// Runs after the intro while the app loads: moving dashes, the vehicle
+  /// travelling along the route and the halo on the destination pin.
+  /// Its 40 s period is a multiple of every loop below (1 s, 1.6 s, 2.5 s).
+  late AnimationController _loop;
 
 
   @override
   void initState() {
     super.initState();
 
-    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 2200));
-    _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 1600));
+    // The intro never holds the app back: routing starts in parallel below.
+    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 1600));
+    _loop = AnimationController(vsync: this, duration: const Duration(seconds: _SplashRoutePainter.loopSeconds));
     _controller.forward().whenComplete(() {
-      if(mounted) _pulse.repeat();
+      if(mounted && !MediaQuery.of(context).disableAnimations) _loop.repeat();
     });
 
     Get.find<ConfigController>().initSharedData();
@@ -114,7 +117,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
   @override
   void dispose() {
     _controller.dispose();
-    _pulse.dispose();
+    _loop.dispose();
     _onConnectivityChanged?.cancel();
     super.dispose();
   }
@@ -130,50 +133,47 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
         // The splash keeps the brand look (yellow, black corners) in both themes.
         backgroundColor: AppColors.primary,
         body: AnimatedBuilder(
-          animation: Listenable.merge([_controller, _pulse]),
+          animation: Listenable.merge([_controller, _loop]),
           builder: (context, _) {
             final double v = _controller.value;
             return LayoutBuilder(builder: (context, constraints) {
-              final Size size = constraints.biggest;
-              final double logoWidth = (size.width * 0.78).clamp(0.0, 420.0);
-              final double logoT = _interval(v, 0.18, 0.62, Curves.easeOutBack);
-              final double logoFade = _interval(v, 0.18, 0.45, Curves.easeOut);
-              final double shine = _interval(v, 0.62, 0.92, Curves.easeInOut);
+              final _SplashLayout layout = _SplashLayout(constraints.biggest);
+              final double logoT = _interval(v, 0.1, 0.55, Curves.easeOutBack);
+              final double logoFade = _interval(v, 0.1, 0.35, Curves.easeOut);
+              final Rect logo = layout.rect(const Rect.fromLTWH(96, 575, 734, 390));
 
               return Stack(children: [
                 Positioned.fill(child: CustomPaint(painter: _SplashCornersPainter(
-                  progress: _interval(v, 0.0, 0.42, Curves.easeOutCubic),
-                  swoosh: _interval(v, 0.22, 0.6, Curves.easeOutCubic),
+                  layout: layout,
+                  progress: _interval(v, 0.0, 0.4, Curves.easeOutCubic),
                 ))),
 
-                Positioned.fill(child: CustomPaint(painter: _SplashRoutePainter(
-                  origin: _interval(v, 0.5, 0.66, Curves.easeOutBack),
-                  route: _interval(v, 0.6, 0.88, Curves.easeInOut),
-                  destination: _interval(v, 0.8, 1.0, Curves.bounceOut),
-                  pulse: _pulse.isAnimating ? _pulse.value : 0,
-                ))),
-
-                Positioned(
-                  left: 0, right: 0, top: size.height * 0.467 - logoWidth * 0.265,
-                  child: Center(child: Opacity(
-                    opacity: logoFade,
-                    child: Transform.translate(
-                      offset: Offset(0, 24 * (1 - logoT)),
-                      child: Transform.scale(
-                        scale: 0.72 + 0.28 * logoT,
-                        child: Semantics(
-                          label: AppConstants.appName,
-                          image: true,
-                          child: ShaderMask(
-                            blendMode: BlendMode.srcATop,
-                            shaderCallback: (Rect bounds) => _shineShader(bounds, shine),
-                            child: AppImage(Images.splashLogo, width: logoWidth, fit: BoxFit.contain),
-                          ),
+                Positioned.fromRect(rect: logo, child: Opacity(
+                  opacity: logoFade,
+                  child: Transform.translate(
+                    offset: Offset(0, 20 * (1 - logoT)),
+                    child: Transform.scale(
+                      scale: 0.75 + 0.25 * logoT,
+                      child: Semantics(
+                        label: AppConstants.appName,
+                        image: true,
+                        child: ShaderMask(
+                          blendMode: BlendMode.srcATop,
+                          shaderCallback: (Rect bounds) => _shineShader(bounds, _interval(v, 0.55, 0.95, Curves.easeInOut)),
+                          child: AppImage(Images.splashLogo, width: logo.width, height: logo.height, fit: BoxFit.contain),
                         ),
                       ),
                     ),
-                  )),
-                ),
+                  ),
+                )),
+
+                Positioned.fill(child: CustomPaint(painter: _SplashRoutePainter(
+                  layout: layout,
+                  origin: _interval(v, 0.4, 0.6, Curves.easeOutBack),
+                  route: _interval(v, 0.5, 0.85, Curves.easeInOut),
+                  destination: _interval(v, 0.75, 1.0, Curves.elasticOut),
+                  seconds: _loop.isAnimating || _loop.value > 0 ? _loop.value * _SplashRoutePainter.loopSeconds : null,
+                ))),
               ]);
             });
           },
@@ -203,169 +203,172 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
     final double c = -0.3 + 1.6 * t;
     return LinearGradient(
       begin: Alignment.topLeft, end: Alignment.bottomRight,
-      colors: [Colors.transparent, Colors.white.withValues(alpha: 0.55), Colors.transparent],
+      colors: [Colors.transparent, Colors.white.withValues(alpha: 0.5), Colors.transparent],
       stops: [(c - 0.12).clamp(0.0, 1.0), c.clamp(0.0, 1.0), (c + 0.12).clamp(0.0, 1.0)],
     ).createShader(bounds);
   }
 }
 
-/// Black corner shapes (top-left, bottom-right) with a white swoosh, as in the brand splash.
-/// [progress] slides the corners in; [swoosh] grows the white swoosh along the edge.
+/// Maps the splash kit's 928 × 1648 reference artboard onto the screen.
+///
+/// The centre composition (logo, route and pins) is scaled uniformly and centred, so it
+/// keeps its proportions on any screen; the corner artwork is anchored to the corners.
+class _SplashLayout {
+  static const double artW = 928, artH = 1648;
+  final Size size;
+  late final double scale = (size.width / artW) < (size.height / artH) ? size.width / artW : size.height / artH;
+  late final Offset origin = Offset((size.width - artW * scale) / 2, (size.height - artH * scale) / 2);
+
+  _SplashLayout(this.size);
+
+  /// A point of the centre composition, in screen coordinates.
+  Offset point(double x, double y) => origin + Offset(x * scale, y * scale);
+
+  Rect rect(Rect r) => Rect.fromLTWH(origin.dx + r.left * scale, origin.dy + r.top * scale, r.width * scale, r.height * scale);
+}
+
+/// Black corner shapes with white swooshes (corner_curves.svg from the splash kit).
+/// [progress] slides each corner in from its side of the screen.
 class _SplashCornersPainter extends CustomPainter {
+  final _SplashLayout layout;
   final double progress;
-  final double swoosh;
-  const _SplashCornersPainter({required this.progress, required this.swoosh});
+  const _SplashCornersPainter({required this.layout, required this.progress});
 
   @override
   void paint(Canvas canvas, Size size) {
-    final double w = size.width, h = size.height;
+    // Corners scale with the screen width, so they cover the same share of every phone.
+    final double s = size.width / _SplashLayout.artW;
     final Paint black = Paint()..color = AppColors.secondary;
     final Paint white = Paint()..color = Colors.white;
+    final double away = 1 - progress;
 
-    // Top-left corner, sliding in from the top-left.
     canvas.save();
-    canvas.translate(-w * 0.5 * (1 - progress), -h * 0.14 * (1 - progress));
-    canvas.drawPath(Path()
-      ..moveTo(0, 0)..lineTo(w * 0.46, 0)
-      ..cubicTo(w * 0.30, h * 0.035, w * 0.12, h * 0.06, 0, h * 0.115)..close(), black);
-    if(swoosh > 0) {
-      canvas.drawPath(_swoosh(
-        Offset(w * 0.18, h * 0.072), Offset(w * 0.30, h * 0.050), Offset(w * 0.40, h * 0.022), Offset(w * 0.47, 0),
-        thickness: h * 0.016, t: swoosh,
-      ), white);
-    }
+    canvas.translate(-200 * s * away, -200 * s * away);
+    canvas.scale(s);
+    canvas.drawPath(Path()..moveTo(0, 0)..lineTo(258, 0)..cubicTo(191, 80, 91, 111, 0, 183)..close(), black);
+    canvas.drawPath(Path()..moveTo(175, 114)..quadraticBezierTo(282, 58, 322, 0)..lineTo(370, 0)
+      ..quadraticBezierTo(287, 76, 175, 114)..close(), white);
     canvas.restore();
 
-    // Bottom-right corner, sliding in from the bottom-right.
     canvas.save();
-    canvas.translate(w * 0.5 * (1 - progress), h * 0.14 * (1 - progress));
-    canvas.drawPath(Path()
-      ..moveTo(w, h)..lineTo(w * 0.66, h)
-      ..cubicTo(w * 0.78, h * 0.965, w * 0.90, h * 0.94, w, h * 0.912)..close(), black);
-    if(swoosh > 0) {
-      canvas.drawPath(_swoosh(
-        Offset(w * 0.56, h), Offset(w * 0.66, h * 0.965), Offset(w * 0.76, h * 0.94), Offset(w * 0.87, h * 0.925),
-        thickness: h * 0.014, t: swoosh,
-      ), white);
-    }
+    canvas.translate(size.width + 200 * s * away, size.height + 200 * s * away);
+    canvas.scale(s);
+    canvas.translate(-_SplashLayout.artW, -_SplashLayout.artH);
+    canvas.drawPath(Path()..moveTo(928, 1504)..quadraticBezierTo(784, 1554, 673, 1648)..lineTo(928, 1648)..close(), black);
+    canvas.drawPath(Path()..moveTo(520, 1648)..quadraticBezierTo(658, 1553, 800, 1519)
+      ..quadraticBezierTo(674, 1570, 594, 1648)..close(), white);
     canvas.restore();
-  }
-
-  /// A tapered crescent along the cubic p0..p3, drawn up to fraction [t] of its length.
-  Path _swoosh(Offset p0, Offset p1, Offset p2, Offset p3, {required double thickness, required double t}) {
-    const int steps = 32;
-    final int n = (steps * t).ceil().clamp(1, steps);
-    final List<Offset> top = [], bottom = [];
-    for(int i = 0; i <= n; i++) {
-      final double u = (i / steps).clamp(0.0, t);
-      final Offset p = _cubic(p0, p1, p2, p3, u);
-      final Offset d = _cubicDerivative(p0, p1, p2, p3, u);
-      final double len = d.distance == 0 ? 1 : d.distance;
-      final Offset normal = Offset(-d.dy / len, d.dx / len);
-      // Thin at both ends, thickest in the middle.
-      final double half = thickness * 0.5 * (4 * u * (1 - u));
-      top.add(p + normal * half);
-      bottom.add(p - normal * half);
-    }
-    final Path path = Path()..moveTo(top.first.dx, top.first.dy);
-    for(final Offset o in top.skip(1)) { path.lineTo(o.dx, o.dy); }
-    for(final Offset o in bottom.reversed) { path.lineTo(o.dx, o.dy); }
-    return path..close();
   }
 
   @override
   bool shouldRepaint(covariant _SplashCornersPainter oldDelegate) =>
-      oldDelegate.progress != progress || oldDelegate.swoosh != swoosh;
+      oldDelegate.progress != progress || oldDelegate.layout.size != layout.size;
 }
 
-/// Origin pin, dashed route and destination pin under the logo.
+/// The animated trip under the logo (route_complete.svg and eBoleia_rota_animada.html):
+/// origin pin, dashed route that keeps flowing towards the destination, a vehicle dot
+/// travelling along it, and a pulsing halo on the destination pin.
 class _SplashRoutePainter extends CustomPainter {
-  final double origin;
-  final double route;
-  final double destination;
-  final double pulse;
-  const _SplashRoutePainter({required this.origin, required this.route, required this.destination, required this.pulse});
+  static const int loopSeconds = 40;
+
+  final _SplashLayout layout;
+  /// Intro progress of the origin pin, the route drawing and the destination pin (0..1).
+  final double origin, route, destination;
+  /// Seconds since the loop started, or null before it starts.
+  final double? seconds;
+
+  const _SplashRoutePainter({required this.layout, required this.origin, required this.route,
+    required this.destination, required this.seconds});
+
+  /// M191 1227 C320 1150 342 1174 420 1188 S548 1207 600 1168 S676 1120 720 1121
+  static Path _routePath() => Path()
+    ..moveTo(191, 1227)
+    ..cubicTo(320, 1150, 342, 1174, 420, 1188)
+    ..cubicTo(498, 1202, 548, 1207, 600, 1168)
+    ..cubicTo(652, 1129, 676, 1120, 720, 1121);
 
   @override
   void paint(Canvas canvas, Size size) {
-    final double w = size.width, h = size.height;
-    final double unit = w.clamp(0.0, 480.0) / 941 * 1.0;
-    final Offset from = Offset(w * 0.185, h * 0.742);
-    final Offset to = Offset(w * 0.805, h * 0.680);
+    canvas.save();
+    canvas.translate(layout.origin.dx, layout.origin.dy);
+    canvas.scale(layout.scale);
 
-    // Dashed route, drawn progressively from the origin to the destination.
+    final double? t = seconds;
+    final PathMetric metric = _routePath().computeMetrics().first;
+
+    // Dashed route (dasharray 16 12), drawn in during the intro, then flowing forward.
     if(route > 0) {
-      final Path path = Path()
-        ..moveTo(from.dx + 20 * unit, from.dy - 4 * unit)
-        ..cubicTo(w * 0.38, h * 0.700, w * 0.58, h * 0.760, to.dx - 24 * unit, to.dy);
       final Paint dash = Paint()
         ..color = Colors.white
         ..style = PaintingStyle.stroke
-        ..strokeWidth = (4 * unit).clamp(1.5, 3.0)
+        ..strokeWidth = (2.4 / layout.scale).clamp(2.4, 6.0) // at least ~2.4 px on screen
         ..strokeCap = StrokeCap.round;
-      for(final PathMetric metric in path.computeMetrics()) {
-        final double total = metric.length * route;
-        final double dashLength = 22 * unit, gap = 14 * unit;
-        double d = 0;
-        while(d < total) {
-          canvas.drawPath(metric.extractPath(d, (d + dashLength).clamp(0, total)), dash);
-          d += dashLength + gap;
-        }
+      const double on = 16, off = 12, period = on + off;
+      final double visible = metric.length * route;
+      // 2 dash periods per second, as in the HTML reference.
+      double d = t == null ? 0 : -((t * period * 2) % period);
+      while(d < visible) {
+        final double a = d.clamp(0.0, visible), b = (d + on).clamp(0.0, visible);
+        if(b > a) canvas.drawPath(metric.extractPath(a, b), dash);
+        d += period;
       }
     }
 
     if(origin > 0) {
-      _drawPin(canvas, from, size: 64 * unit, t: origin, drop: 30 * unit);
+      _drawPin(canvas, const Offset(171, 1199), scale: 0.59, t: origin);
     }
+
     if(destination > 0) {
-      if(pulse > 0) {
-        // Expanding ring under the destination pin while the app loads.
-        final Paint ring = Paint()
-          ..color = Colors.white.withValues(alpha: 0.6 * (1 - pulse))
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2;
-        canvas.drawOval(Rect.fromCenter(center: to, width: 60 * unit + 110 * unit * pulse, height: 16 * unit + 32 * unit * pulse), ring);
+      if(t != null) {
+        // Halo: radius 12→25→12 and opacity .5→0→.5 over 1.6 s (pin head radius 12 in the HTML).
+        final double phase = (t % 1.6) / 1.6;
+        final double k = phase < 0.5 ? phase * 2 : (1 - phase) * 2;
+        canvas.drawCircle(const Offset(746, 1059), 31 * (1 + 13 / 12 * k),
+          Paint()..color = Colors.white.withValues(alpha: 0.5 * (1 - k)));
       }
-      _drawPin(canvas, to, size: 96 * unit, t: destination, drop: 70 * unit);
+      _drawPin(canvas, const Offset(746, 1064), scale: 1, t: destination);
     }
+
+    // Vehicle: a black dot travelling from origin to destination every 2.5 s.
+    if(t != null) {
+      final Tangent? pos = metric.getTangentForOffset(metric.length * ((t % 2.5) / 2.5));
+      if(pos != null) {
+        canvas.drawCircle(pos.position, 10, Paint()..color = AppColors.secondary);
+      }
+    }
+    canvas.restore();
   }
 
-  /// White map pin with a yellow hole, its tip at [tip], dropping in as [t] goes 0..1.
-  void _drawPin(Canvas canvas, Offset tip, {required double size, required double t, required double drop}) {
+  /// White pin with a hole and a ground shadow (location_pin.svg), popping in from its tip.
+  void _drawPin(Canvas canvas, Offset at, {required double scale, required double t}) {
+    canvas.save();
+    canvas.translate(at.dx, at.dy);
+    canvas.scale(scale);
     final Paint white = Paint()..color = Colors.white;
-    final double opacity = t.clamp(0.0, 1.0);
 
-    // Shadow (a flat white ellipse) grows as the pin lands.
-    canvas.drawOval(Rect.fromCenter(center: tip, width: size * 0.62 * opacity, height: size * 0.17 * opacity),
-      Paint()..color = Colors.white.withValues(alpha: 0.85 * opacity));
+    // Shadow grows with the pin.
+    final double grow = t.clamp(0.0, 1.0);
+    canvas.drawOval(Rect.fromCenter(center: const Offset(0, 58), width: 34 * grow, height: 12 * grow), white);
 
-    final Offset pinTip = tip.translate(0, -size * 0.08 - drop * (1 - t));
-    final double r = size * 0.42;
-    final Offset c = pinTip.translate(0, -size * 1.0 + r);
+    // Pin scales up from its tip (0, 46).
+    canvas.translate(0, 46);
+    canvas.scale(t);
+    canvas.translate(0, -46);
     final Path pin = Path()
-      ..moveTo(pinTip.dx, pinTip.dy)
-      ..cubicTo(pinTip.dx - r * 0.35, pinTip.dy - r * 0.6, c.dx - r, c.dy + r * 0.55, c.dx - r, c.dy)
-      ..arcToPoint(Offset(c.dx + r, c.dy), radius: Radius.circular(r))
-      ..cubicTo(c.dx + r, c.dy + r * 0.55, pinTip.dx + r * 0.35, pinTip.dy - r * 0.6, pinTip.dx, pinTip.dy)
-      ..close();
-    canvas.saveLayer(null, Paint()..color = Colors.white.withValues(alpha: opacity));
+      ..fillType = PathFillType.evenOdd
+      ..moveTo(0, -36)
+      ..arcToPoint(const Offset(31, -5), radius: const Radius.circular(31))
+      ..cubicTo(31, 12, 0, 46, 0, 46)
+      ..cubicTo(0, 46, -31, 12, -31, -5)
+      ..arcToPoint(const Offset(0, -36), radius: const Radius.circular(31))
+      ..close()
+      ..addOval(Rect.fromCircle(center: const Offset(0, -6), radius: 15));
     canvas.drawPath(pin, white);
-    canvas.drawCircle(c, r * 0.46, Paint()..color = AppColors.primary);
     canvas.restore();
   }
 
   @override
   bool shouldRepaint(covariant _SplashRoutePainter oldDelegate) =>
-      oldDelegate.origin != origin || oldDelegate.route != route ||
-      oldDelegate.destination != destination || oldDelegate.pulse != pulse;
-}
-
-Offset _cubic(Offset p0, Offset p1, Offset p2, Offset p3, double t) {
-  final double u = 1 - t;
-  return p0 * (u * u * u) + p1 * (3 * u * u * t) + p2 * (3 * u * t * t) + p3 * (t * t * t);
-}
-
-Offset _cubicDerivative(Offset p0, Offset p1, Offset p2, Offset p3, double t) {
-  final double u = 1 - t;
-  return (p1 - p0) * (3 * u * u) + (p2 - p1) * (6 * u * t) + (p3 - p2) * (3 * t * t);
+      oldDelegate.origin != origin || oldDelegate.route != route || oldDelegate.destination != destination ||
+      oldDelegate.seconds != seconds || oldDelegate.layout.size != layout.size;
 }
