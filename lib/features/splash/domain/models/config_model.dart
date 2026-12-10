@@ -262,7 +262,8 @@ class ConfigModel {
     isSmsGateway = json['sms_gateway'] != null ? (bool.tryParse(json['sms_gateway'].toString()) ?? (json['sms_gateway'].toString() == '1')) : null;
     websocketScheme = json['websocket_scheme'];
     parcelWeightUnit = json['parcel_weight_unit'];
-    zoneExtraFare = List<ZoneExtraFare>.from(json["zone_extra_fare"].map((x) => ZoneExtraFare.fromJson(x)));
+    zoneExtraFare = json["zone_extra_fare"] is List
+        ? List<ZoneExtraFare>.from(json["zone_extra_fare"].map((x) => ZoneExtraFare.fromJson(x))) : <ZoneExtraFare>[];
     refundPolicy = json['refund_policy'] != null ? AboutUs.fromJson(json['refund_policy']) : null;
     maximumParcelWeightStatus = json['maximum_parcel_weight_status'] != null ? (bool.tryParse(json['maximum_parcel_weight_status'].toString()) ?? (json['maximum_parcel_weight_status'].toString() == '1')) : null;
     safetyFeatureStatus = json['safety_feature_status'] != null ? (bool.tryParse(json['safety_feature_status'].toString()) ?? (json['safety_feature_status'].toString() == '1')) : null;

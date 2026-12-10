@@ -41,6 +41,15 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     Get.find<ConfigController>().initSharedData();
 
     _checkConnectivity();
+
+    // On web, onConnectivityChanged emits nothing until the connection changes, so the
+    // listener above never starts routing and the app stayed on the splash. Check the
+    // current state once as well; _route() ignores the duplicate call on mobile.
+    Connectivity().checkConnectivity().then((List<ConnectivityResult> result) {
+      if(mounted && result.any((ConnectivityResult r) => r != ConnectivityResult.none)) {
+        _route();
+      }
+    });
   }
 
   /// True once routing has started (and stays true when it succeeded), so connectivity

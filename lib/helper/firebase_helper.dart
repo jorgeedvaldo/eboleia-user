@@ -2,10 +2,13 @@
 import 'dart:io';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:flutter/foundation.dart';
 
 class FirebaseHelper {
 
   void subscribeFirebaseTopic() async{
+    // Topic subscription isn't supported on web, and dart:io Platform throws there.
+    if (kIsWeb) return;
     if (Platform.isIOS) {
       String? apnsToken = await FirebaseMessaging.instance.getAPNSToken();
       if (apnsToken != null) {
