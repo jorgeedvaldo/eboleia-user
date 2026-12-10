@@ -19,7 +19,7 @@ class HelpSupportTypeButtonWidget extends StatelessWidget {
         child: InkWell(
           onTap: ()=> supportController.updateCurrentTabIndex(index, isUpdate: true),
           child: Container(
-            width: MediaQuery.of(context).size.width/2.5,
+            width: double.infinity,
             padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
             decoration: BoxDecoration(
               border: Border.all(
@@ -35,15 +35,15 @@ class HelpSupportTypeButtonWidget extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment : CrossAxisAlignment.center,children: [
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 5),
-                child: Text(
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                child: FittedBox(fit: BoxFit.scaleDown, child: Text(
                   profileTypeName.tr,
-                  textAlign: TextAlign.center,
+                  textAlign: TextAlign.center, maxLines: 1, softWrap: false,
                   style: textSemiBold.copyWith(
                       color : index == supportController.currentTabIndex ?
                       AppColors.secondary:
                       Theme.of(context).hintColor.withValues(alpha:.65), fontSize: Dimensions.fontSizeLarge),
-                ),
+                )),
               ),
             ],
             ),

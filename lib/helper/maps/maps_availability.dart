@@ -36,11 +36,11 @@ class MapsGuard extends StatelessWidget {
         return Container(
           color: theme.colorScheme.surface,
           alignment: Alignment.center,
-          padding: const EdgeInsets.all(AppSpacing.lg),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxl + AppSpacing.xs, vertical: AppSpacing.md),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             AppImage(AppIcons.locationMap, width: 48, height: 48, color: theme.hintColor),
             const SizedBox(height: AppSpacing.sm),
-            Text('map_unavailable'.tr, textAlign: TextAlign.center, style: theme.textTheme.bodyMedium?.copyWith(color: theme.hintColor)),
+            Text('map_unavailable'.tr, textAlign: TextAlign.center, maxLines: 3, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodyMedium?.copyWith(color: theme.hintColor)),
           ]),
         );
       },

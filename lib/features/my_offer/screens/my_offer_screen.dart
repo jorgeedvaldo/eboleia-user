@@ -12,7 +12,6 @@ import 'package:ride_sharing_user_app/features/my_offer/screens/discount_screen.
 import 'package:ride_sharing_user_app/features/my_offer/widgets/discount_cart_widget.dart';
 import 'package:ride_sharing_user_app/features/my_offer/widgets/no_coupon_widget.dart';
 import 'package:ride_sharing_user_app/features/my_offer/widgets/offer_type_button_widget.dart';
-import 'package:ride_sharing_user_app/helper/responsive_helper.dart';
 import 'package:ride_sharing_user_app/localization/localization_controller.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
@@ -69,7 +68,10 @@ class _MyOfferScreenState extends State<MyOfferScreen> {
               body: Padding(
                   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    const SizedBox(height: Dimensions.paddingSizeSignUp),
+                    SizedBox(height: Get.find<LocalizationController>().isLtr ? 45 : 50, child: Row(children: List.generate(offerController.offerType.length, (index) {
+                        return Expanded(child: OfferTypeButtonWidget(offerTypeName : offerController.offerType[index], index: index));
+                      }))),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
 
                     if(offerController.currentTabIndex == 1)...[
                       Text('available_coupon'.tr, style: textSemiBold),
@@ -150,22 +152,6 @@ class _MyOfferScreenState extends State<MyOfferScreen> {
               ),
             ),
 
-            Positioned(top: Get.height * (GetPlatform.isIOS ? ResponsiveHelper.isTab ? 0.08 : 0.15 :  0.11), left: Dimensions.paddingSizeSmall,
-              child: SizedBox(height: Get.find<LocalizationController>().isLtr ? 45 : 50,
-                width: Get.width-Dimensions.paddingSizeDefault,
-                child: ListView.builder(
-                  shrinkWrap: true,
-                  padding: EdgeInsets.zero,
-                  scrollDirection: Axis.horizontal,
-                  itemCount: offerController.offerType.length,
-                  itemBuilder: (context, index){
-                    return SizedBox(width: Get.width/2.2, child: OfferTypeButtonWidget(
-                      offerTypeName : offerController.offerType[index], index: index,
-                    ));
-                  },
-                ),
-              ),
-            ),
           ]);
         })
         ),

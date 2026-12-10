@@ -8,7 +8,6 @@ import 'package:ride_sharing_user_app/features/refer_and_earn/controllers/refer_
 import 'package:ride_sharing_user_app/features/refer_and_earn/screens/referral_details_screen.dart';
 import 'package:ride_sharing_user_app/features/refer_and_earn/screens/referral_earning_screen.dart';
 import 'package:ride_sharing_user_app/features/refer_and_earn/widgets/referral_type_button_widget.dart';
-import 'package:ride_sharing_user_app/helper/responsive_helper.dart';
 import 'package:ride_sharing_user_app/localization/localization_controller.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 
@@ -65,7 +64,10 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
                     },
                   ),
                   body: Column(children: [
-                    const SizedBox(height: Dimensions.paddingSizeSignUp),
+                    Padding(padding: const EdgeInsets.fromLTRB(Dimensions.paddingSizeSmall, Dimensions.paddingSizeSmall, Dimensions.paddingSizeSmall, 0), child: SizedBox(height: Get.find<LocalizationController>().isLtr ? 45 : 50, child: Row(children: List.generate(referAndEarnController.referAndEarnType.length, (index) {
+                        return Expanded(child: ReferralTypeButtonWidget(profileTypeName : referAndEarnController.referAndEarnType[index], index: index));
+                      })))),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
 
                     Expanded(
                         child: referAndEarnController.currentTabIndex == 0 ?
@@ -75,24 +77,6 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
                   ])
               ),
 
-              Positioned(top: Get.height * (GetPlatform.isIOS ? ResponsiveHelper.isTab ? 0.08 : 0.15 :  0.11), left: Dimensions.paddingSizeSmall,
-                child: SizedBox(height: Get.find<LocalizationController>().isLtr? 45 : 50,
-                  width: Get.width-Dimensions.paddingSizeDefault,
-                  child: Center(
-                    child: ListView.builder(
-                        shrinkWrap: true,
-                        padding: EdgeInsets.zero,
-                        scrollDirection: Axis.horizontal,
-                        itemCount: referAndEarnController.referAndEarnType.length,
-                        itemBuilder: (context, index){
-                          return SizedBox(width: Get.width/2.1, child: ReferralTypeButtonWidget(
-                            profileTypeName : referAndEarnController.referAndEarnType[index], index: index,
-                          ));
-                        }
-                    ),
-                  ),
-                ),
-              ),
             ]);
           }),
         ),

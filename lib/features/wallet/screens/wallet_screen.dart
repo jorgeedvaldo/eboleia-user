@@ -5,7 +5,6 @@ import 'package:ride_sharing_user_app/features/dashboard/screens/dashboard_scree
 import 'package:ride_sharing_user_app/features/wallet/controllers/wallet_controller.dart';
 import 'package:ride_sharing_user_app/features/wallet/screens/loyality_point_screen.dart';
 import 'package:ride_sharing_user_app/features/wallet/widget/wallet_money_screen.dart';
-import 'package:ride_sharing_user_app/helper/responsive_helper.dart';
 import 'package:ride_sharing_user_app/localization/localization_controller.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/features/profile/controllers/profile_controller.dart';
@@ -68,7 +67,10 @@ class _WalletScreenState extends State<WalletScreen> {
                       },
                     ),
                     body:Column(children: [
-                      const SizedBox(height: Dimensions.paddingSizeSignUp),
+                      Padding(padding: const EdgeInsets.fromLTRB(Dimensions.paddingSizeSmall, Dimensions.paddingSizeSmall, Dimensions.paddingSizeSmall, 0), child: SizedBox(height: Get.find<LocalizationController>().isLtr ? 45 : 50, child: Row(children: List.generate(walletController.walletType.length, (index) {
+                        return Expanded(child: ProfileTypeButtonWidget(profileTypeName : walletController.walletType[index], index: index));
+                      })))),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
 
                       Expanded(
                           child: walletController.currentTabIndex == 0 ?
@@ -78,23 +80,6 @@ class _WalletScreenState extends State<WalletScreen> {
                     ])
                 ),
 
-                Positioned(top: Get.height * (GetPlatform.isIOS ? ResponsiveHelper.isTab ? 0.08 : 0.15 :  0.11), left: Dimensions.paddingSizeSmall,
-                  child: SizedBox(height: Get.find<LocalizationController>().isLtr? 45 : 50,
-                    width: Get.width-Dimensions.paddingSizeDefault,
-                    child: ListView.builder(
-                      shrinkWrap: true,
-                      padding: EdgeInsets.zero,
-                      scrollDirection: Axis.horizontal,
-                      itemCount: walletController.walletType.length,
-                      itemBuilder: (context, index){
-                        return SizedBox(width: Get.width/2.2, child: ProfileTypeButtonWidget(
-                          profileTypeName : walletController.walletType[index], index: index,
-                        ));
-
-                      },
-                    ),
-                  ),
-                ),
               ]);
             }),
           ),
