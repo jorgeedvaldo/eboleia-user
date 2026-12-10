@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+import 'package:ride_sharing_user_app/helper/maps/maps_availability.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:ride_sharing_user_app/common_widgets/app_bar_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/body_widget.dart';
@@ -62,7 +63,7 @@ class _ScheduleTripMapViewState extends State<ScheduleTripMapView> {
                 background: Stack(children: [GetBuilder<MapController>(id: MapController.mapLayerId, builder: (rideMapController){
                   return Padding(
                     padding:  EdgeInsets.only(bottom: 150),
-                    child: GoogleMap(
+                    child: MapsGuard(child: GoogleMap(
                       style: Get.isDarkMode ?
                       Get.find<ThemeController>().darkMap : Get.find<ThemeController>().lightMap,
                       initialCameraPosition:  CameraPosition(
@@ -88,7 +89,7 @@ class _ScheduleTripMapViewState extends State<ScheduleTripMapView> {
                       // trafficEnabled: mapController.isTrafficEnable,
                       indoorViewEnabled: true,
                       mapToolbarEnabled: true,
-                    ),
+                    )),
                   );
                 }),
 

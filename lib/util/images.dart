@@ -1,10 +1,9 @@
 class Images {
   static const String logo = 'assets/brand/app_icon.png';
-  static const String splashLogo = 'assets/brand/logo_primary.png';
+  static const String splashLogo = 'assets/brand/logo_splash.png';
   static const String eboleiaLogo = 'assets/brand/logo_primary.png';
   static const String eboleiaLogoTagline = 'assets/brand/logo_tagline_light.png';
   static const String eboleiaLogoTaglineDark = 'assets/brand/logo_tagline_dark.png';
-  static const String splashServices = 'assets/image/splash_services.png';
   static const String monogram = 'assets/brand/monogram.png';
   static const String logoMonoWhite = 'assets/brand/logo_mono_white.png';
   static const String eboleiaAppIcon = 'assets/brand/app_icon.png';

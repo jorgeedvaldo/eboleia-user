@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:ride_sharing_user_app/helper/maps/maps_availability.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
@@ -42,7 +43,7 @@ class LocationScreenState extends State<LocationScreen> {
           body: Center(child: GetBuilder<LocationController>(builder: (locationController) {
             return Stack(children: [
 
-              GoogleMap(
+              MapsGuard(child: GoogleMap(
                 minMaxZoomPreference: const MinMaxZoomPreference(0, 15),
                 initialCameraPosition: CameraPosition(target: locationController.initialPosition, zoom: 15),
                 zoomGesturesEnabled: true,
@@ -53,7 +54,7 @@ class LocationScreenState extends State<LocationScreen> {
                 onMapCreated: (controller) {
                   _mapController = controller;
                 },
-              ),
+              )),
 
               Positioned(
                 left: Dimensions.paddingSizeLarge, right: Dimensions.paddingSizeLarge, bottom: Dimensions.paddingSizeLarge,

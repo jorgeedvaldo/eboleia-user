@@ -890,7 +890,7 @@ class LocationController extends GetxController implements GetxService {
       Get.materialDialog(ConfirmationDialogWidget(description: 'you_denied_location_permission'.tr, onYesPressed: () async {
         Get.back();
         await Geolocator.openAppSettings();
-      }, icon: Images.logo), barrierDismissible: false);
+      }, icon: Images.location), barrierDismissible: false);
     }else {
       onTap();
       return true;

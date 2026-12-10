@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:get/get.dart';
+import 'package:ride_sharing_user_app/helper/maps/maps_availability.dart';
 import 'package:ride_sharing_user_app/features/splash/domain/models/config_model.dart';
 import 'package:ride_sharing_user_app/data/api_checker.dart';
 import 'package:ride_sharing_user_app/features/splash/domain/services/config_service_interface.dart';
@@ -24,6 +25,8 @@ class ConfigController extends GetxController implements GetxService {
     try {
       if(response.statusCode == 200 && response.body is Map) {
         _config = ConfigModel.fromJson(response.body);
+        // Web needs the Maps JavaScript API on the page; load it with the backend's key.
+        MapsAvailability.ensureLoaded(_config?.mapApiKey);
         isSuccess = true;
       }else {
         ApiChecker.checkApi(response);

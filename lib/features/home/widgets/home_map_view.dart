@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+import 'package:ride_sharing_user_app/helper/maps/maps_availability.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:ride_sharing_user_app/features/map/controllers/map_controller.dart';
 import 'package:ride_sharing_user_app/features/wallet/widget/custom_title.dart';
@@ -61,7 +62,7 @@ class HomeMapViewState extends State<HomeMapView> {
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
-              child: GoogleMap(
+              child: MapsGuard(child: GoogleMap(
                 style: Get.isDarkMode ?
                 Get.find<ThemeController>().darkMap :
                 Get.find<ThemeController>().lightMap,
@@ -76,7 +77,7 @@ class HomeMapViewState extends State<HomeMapView> {
                 myLocationButtonEnabled: false,
                 zoomControlsEnabled: true,
                 zoomGesturesEnabled: false,
-              ),
+              )),
             ),
           ),
         ]),

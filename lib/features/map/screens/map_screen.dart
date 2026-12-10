@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+import 'package:ride_sharing_user_app/helper/maps/maps_availability.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
@@ -206,7 +207,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver{
             onPointerDown: (_) => _pointerOnMap = true,
             onPointerUp: (_) => _pointerOnMap = false,
             onPointerCancel: (_) => _pointerOnMap = false,
-            child: GoogleMap(
+            child: MapsGuard(child: GoogleMap(
               // The sheet overlaps the bottom 20 px of the map; keep fitted routes clear of it.
               padding: const EdgeInsets.only(bottom: 20),
               style: Get.isDarkMode ?
@@ -257,7 +258,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver{
               trafficEnabled: mapController.isTrafficEnable,
               indoorViewEnabled: true,
               mapToolbarEnabled: true,
-            ),
+            )),
           ),
         );
       }),

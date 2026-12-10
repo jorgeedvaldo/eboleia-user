@@ -1049,5 +1049,6 @@
   "pickup_and_drop_off_are_the_same_place": "مكان الاستلام والتوصيل هو نفسه. اختر مكان توصيل مختلفًا.",
   "could_not_get_a_price": "تعذّر الحصول على سعر لهذه الرحلة. يرجى المحاولة مرة أخرى.",
   "something_went_wrong": "حدث خطأ ما",
-  "account": "الحساب"
+  "account": "الحساب",
+  "map_unavailable": "الخريطة غير متاحة حالياً."
 }

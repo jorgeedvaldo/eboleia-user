@@ -50,14 +50,11 @@ class _ReviewScreenState extends State<ReviewScreen> {
                     child: Text('share_your_feeling_with_us'.tr,
                       style: textRegular.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color, fontSize: Dimensions.fontSizeSmall))),
 
-                  SizedBox(height: context.textScaledHeight(80, textHeight: 17), child: ListView.builder(
-                    shrinkWrap: true,
-                    scrollDirection: Axis.horizontal,
-                    itemCount: paymentController.reviewTypeList.length,
-                    itemBuilder: (context, index) {
-                      return  ReviewItem(index: index, selectedIndex: paymentController.reviewTypeSelectedIndex,
-                        reviewModel: paymentController.reviewTypeList[index]);
-                    },
+                  SizedBox(height: context.textScaledHeight(80, textHeight: 17), child: Row(
+                    children: List.generate(paymentController.reviewTypeList.length, (index) {
+                      return Expanded(child: ReviewItem(index: index, selectedIndex: paymentController.reviewTypeSelectedIndex,
+                        reviewModel: paymentController.reviewTypeList[index]));
+                    }),
                   )),
 
                   Padding(padding: const EdgeInsets.only(top: 45, bottom: Dimensions.paddingSizeSmall),
@@ -118,7 +115,7 @@ class ReviewItem extends StatelessWidget {
     return InkWell(
       onTap: () => Get.find<PaymentController>().setReviewType(index),
       child: SizedBox(
-        width: 75,
+        width: double.infinity,
         child: Column(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.center, children: [
 
           index == selectedIndex ? Container(
@@ -131,11 +128,11 @@ class ReviewItem extends StatelessWidget {
           ) : SizedBox(width: 15,child: AppImage(reviewModel.icon!)),
           const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-          Text(
-            reviewModel.title!.tr, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
-            style: index == selectedIndex ? textMedium.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color)
+          FittedBox(fit: BoxFit.scaleDown, child: Text(
+            reviewModel.title!.tr, maxLines: 1, softWrap: false, textAlign: TextAlign.center,
+            style: index == selectedIndex ? textMedium.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color, fontSize: Dimensions.fontSizeSmall)
                 : textRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall),
-          ),
+          )),
 
         ]),
       ),

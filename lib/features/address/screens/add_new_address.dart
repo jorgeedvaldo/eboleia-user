@@ -3,6 +3,7 @@ import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
+import 'package:ride_sharing_user_app/helper/maps/maps_availability.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:ride_sharing_user_app/common_widgets/custom_text_field.dart';
 import 'package:ride_sharing_user_app/features/address/screens/search_and_pick_location_screen.dart';
@@ -97,7 +98,7 @@ class _AddNewAddressState extends State<AddNewAddress> {
                           topLeft: Radius.circular(Dimensions.paddingSizeExtraLarge),
                           topRight: Radius.circular(Dimensions.paddingSizeExtraLarge),
                         ),
-                        child: SizedBox(height: 170, width: Get.width, child: GoogleMap(
+                        child: SizedBox(height: 170, width: Get.width, child: MapsGuard(child: GoogleMap(
                             initialCameraPosition:  CameraPosition(
                               target: widget.address != null ?
                               LatLng(widget.address!.latitude!, widget.address!.longitude!) :
@@ -132,7 +133,7 @@ class _AddNewAddressState extends State<AddNewAddress> {
                             mapToolbarEnabled: true,
                             style:
                             Get.isDarkMode ? Get.find<ThemeController>().darkMap : Get.find<ThemeController>().lightMap
-                        )),
+                        ))),
                       ),
 
                       Positioned(child: Padding(
