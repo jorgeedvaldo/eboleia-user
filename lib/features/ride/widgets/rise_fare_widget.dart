@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/expandable_bottom_sheet.dart';
 import 'package:ride_sharing_user_app/helper/display_helper.dart';
@@ -13,6 +13,8 @@ import 'package:ride_sharing_user_app/features/ride/controllers/ride_controller.
 import 'package:ride_sharing_user_app/features/splash/controllers/config_controller.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 enum RiseFare{ride, parcel}
 
 class RiseFareWidget extends StatefulWidget {
@@ -75,7 +77,7 @@ class _RiseFareWidgetState extends State<RiseFareWidget> {
                 ),
                 child: Center(
                   child: Text(
-                    '-', style: textRegular.copyWith(color: Theme.of(context).primaryColor),
+                    '-', style: textRegular.copyWith(color: Theme.of(context).accentTextColor),
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -89,7 +91,7 @@ class _RiseFareWidgetState extends State<RiseFareWidget> {
               ),
               child: IntrinsicWidth(child: TextFormField(
                 textAlign: TextAlign.center,
-                style: textRobotoRegular.copyWith(color: Theme.of(context).primaryColor),
+                style: textRobotoRegular.copyWith(color: Theme.of(context).accentTextColor),
                 onTap: () => parcelController.focusOnBottomSheet(widget.expandableKey),
                 controller: riseFareController,
                 textInputAction: TextInputAction.done,
@@ -125,7 +127,7 @@ class _RiseFareWidgetState extends State<RiseFareWidget> {
                 ),
                 child: Center(
                   child: Text(
-                    '+', style: textRegular.copyWith(color: Theme.of(context).cardColor),
+                    '+', style: textRegular.copyWith(color: AppColors.secondary),
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -135,10 +137,9 @@ class _RiseFareWidgetState extends State<RiseFareWidget> {
           const SizedBox(height: Dimensions.paddingSizeDefault),
 
           rideController.isSubmit ?
-          Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0)) :
+          Center(child: const AppLoader(size: 32)) :
           ButtonWidget(
               buttonText: 'rise_fare'.tr,
-              radius: Dimensions.paddingSizeSmall,
               onPressed: () {
                 String newFare = riseFareController.text.trim().replaceAll(Get.find<ConfigController>().config?.currencySymbol ?? '\$', '').replaceAll(' ', '').replaceAll(',', '');
                 if(widget.fromPage == RiseFare.ride) {
@@ -175,7 +176,6 @@ class _RiseFareWidgetState extends State<RiseFareWidget> {
             transparent: true,
             borderWidth: 1,
             showBorder: true,
-            radius: Dimensions.paddingSizeSmall,
             borderColor: Theme.of(Get.context!).primaryColor,
             onPressed: () {
                  if(widget.fromPage == RiseFare.ride) {

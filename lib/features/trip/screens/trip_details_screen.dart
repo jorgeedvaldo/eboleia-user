@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
@@ -30,6 +31,7 @@ import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class TripDetailsScreen extends StatefulWidget {
   final String tripId;
   final bool fromNotification;
@@ -179,7 +181,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                             child: Text(
                               'tap_to_see_safety_details'.tr,
                               style: textRegular.copyWith(
-                                color: Colors.white, fontSize: Dimensions.fontSizeSmall,
+                                color: AppColors.secondary, fontSize: Dimensions.fontSizeSmall,
                               ),
                             ),
                           ),
@@ -189,7 +191,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                               TripSafetySheetDetailsWidget(tripDetails: trip),
                               backgroundColor: Theme.of(context).cardColor,isDismissible: false,
                             ),
-                            child: Image.asset(Images.safelyShieldIcon3,height: 24,width: 24),
+                            child: AppImage(Images.safelyShieldIcon3,height: 24,width: 24),
                           ),
                         ),
                       ),
@@ -206,7 +208,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                               backgroundColor: Theme.of(context).cardColor,isDismissible: false,
                             );
                           },
-                          child: Image.asset(Images.safelyShieldIcon3,height: 40,width: 40),
+                          child: AppImage(Images.safelyShieldIcon3,height: 40,width: 40),
                         ),
                       )
                   ]) :

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
 import 'package:ride_sharing_user_app/features/map/controllers/map_controller.dart';
@@ -117,7 +118,7 @@ class _RideItemWidgetState extends State<RideItemWidget> {
                 )) :
                 Padding(padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                   child: tripDetails?.currentStatus == 'pending' ?
-                  Image.asset(Images.searchImageIcon) :
+                  AppImage(Images.searchImageIcon) :
                   ImageWidget(image: '${tripDetails?.vehicleCategory?.image}'),
                 ),
               ),

@@ -1,7 +1,8 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/custom_text_field.dart';
 import 'package:ride_sharing_user_app/features/auth/controllers/auth_controller.dart';
@@ -14,6 +15,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class PasswordLoginScreen extends StatefulWidget {
   const PasswordLoginScreen({super.key});
 
@@ -74,16 +76,16 @@ class _PasswordLoginScreenState extends State<PasswordLoginScreen> {
                 Text(
                   'enter_your_mobile_and_Password'.tr,
                   style: textMedium.copyWith(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7),fontSize: Dimensions.fontSizeSmall),
-                  maxLines: 2,textAlign: TextAlign.center,
+                  maxLines: 2,textAlign: TextAlign.start,
                 ),
                 const SizedBox(height: Dimensions.paddingSizeSignUp),
 
                 Container(
                   decoration: BoxDecoration(
-                      color: Theme.of(context).hintColor.withValues(alpha: 0.1),
+                      color: Colors.transparent,
                       borderRadius: BorderRadius.circular(Dimensions.paddingSizeDefault)
                   ),
-                  padding: EdgeInsets.all(Dimensions.paddingSizeDefault),
+                  padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
                   child: Column(children: [
                     CustomTextField(
                       isCodePicker: true,
@@ -120,9 +122,9 @@ class _PasswordLoginScreenState extends State<PasswordLoginScreen> {
                           onTap: () => authController.toggleRememberMe(),
                           child: Row(children: [
                             SizedBox(width: 20.0, child: Checkbox(
-                              checkColor: Theme.of(context).primaryColor,
+                              checkColor: AppColors.secondary,
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
-                              activeColor: Theme.of(context).primaryColor.withValues(alpha:.125),
+                              activeColor: AppColors.primary,
                               value: authController.isActiveRememberMe,
                               side: BorderSide(color: Theme.of(context).hintColor.withValues(alpha: 0.3)),
                               onChanged: (bool? isChecked) => authController.toggleRememberMe(),
@@ -145,14 +147,14 @@ class _PasswordLoginScreenState extends State<PasswordLoginScreen> {
                             Get.to(() => const ForgotPasswordScreen(from: VerificationForm.resetPassword));
                           },
                           child: Text('forgot_password'.tr, style: textRegular.copyWith(
-                            fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor,
+                            fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).accentTextColor,
                           )),
                         ),
                       ),
                     ]),
 
                     authController.isLoading ?
-                    Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0)) :
+                    Center(child: const AppLoader(size: 32)) :
                     ButtonWidget(
                       buttonText: 'log_in'.tr,
                       onPressed: () {
@@ -174,7 +176,6 @@ class _PasswordLoginScreenState extends State<PasswordLoginScreen> {
                           authController.login(authController.countryDialCode, phone, password);
                         }
                       },
-                      radius: 50,
                     ),
                   ]),
                 )

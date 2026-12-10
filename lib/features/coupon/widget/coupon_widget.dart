@@ -1,5 +1,6 @@
 import 'package:dotted_line/dotted_line.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
@@ -11,6 +12,8 @@ import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/features/coupon/domain/models/coupon_model.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class CouponWidget extends StatefulWidget {
   final Coupon coupon;
   const CouponWidget({super.key, required this.coupon});
@@ -44,7 +47,7 @@ class _CouponWidgetState extends State<CouponWidget> {
               child: Row(mainAxisAlignment: MainAxisAlignment.start, children: [
                 Padding(
                   padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
-                  child: SizedBox(width: Dimensions.couponIconSize, child: Image.asset(Images.coupon)),
+                  child: SizedBox(width: Dimensions.couponIconSize, child: AppImage(Images.coupon)),
                 ),
 
                 Padding(
@@ -85,7 +88,7 @@ class _CouponWidgetState extends State<CouponWidget> {
                           widget.coupon.name??'',
                           style: textMedium.copyWith(
                             fontSize: Dimensions.fontSizeDefault,
-                            color: Theme.of(context).primaryColor,
+                            color: Theme.of(context).accentTextColor,
                           ),
                         ),
                       ),
@@ -96,7 +99,7 @@ class _CouponWidgetState extends State<CouponWidget> {
                           '${'code'.tr} : ${widget.coupon.couponCode??''}',
                           style: textMedium.copyWith(
                             fontSize: Dimensions.fontSizeDefault,
-                            color: Theme.of(context).primaryColor,
+                            color: Theme.of(context).accentTextColor,
                           ),
                         ),
                       ),
@@ -126,7 +129,7 @@ class _CouponWidgetState extends State<CouponWidget> {
               tailBaseWidth: 20,
               content: Container(width: 90, padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 child: Text('copied'.tr,
-                  style: textRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeDefault),
+                  style: textRegular.copyWith(color: AppColors.secondary, fontSize: Dimensions.fontSizeDefault),
                 ),
               ),
               child: InkWell(

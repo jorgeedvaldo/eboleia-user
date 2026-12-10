@@ -2,7 +2,8 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:image_picker/image_picker.dart';
@@ -21,6 +22,8 @@ import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class RefundRequestScreen extends StatefulWidget {
   final String tripId;
   const RefundRequestScreen({super.key,required this.tripId});
@@ -82,7 +85,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                                   color: Theme.of(context).primaryColor,
                                   borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall)
                               ),
-                              child: const Icon(Icons.check, color: Colors.white,size: 16),
+                              child: const Icon(Icons.check, color: AppColors.secondary,size: 16),
                             ) :
                             Container(
                               height: 16,width: 16,
@@ -198,7 +201,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                                     borderRadius: const BorderRadius.all(Radius.circular(Dimensions.paddingSizeDefault))
                                 ),
                                 child: Column(crossAxisAlignment:CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.center, children: [
-                                  Image.asset(Images.pickImageIcon,height: 24,width: 24,color: Theme.of(context).textTheme.bodyMedium!.color),
+                                  AppImage(Images.pickImageIcon,height: 24,width: 24,color: Theme.of(context).textTheme.bodyMedium!.color),
                                   const SizedBox(height: Dimensions.paddingSizeSmall),
 
                                   Text(refundRequestController.proofImages.isEmpty ? 'upload_media'.tr : 'add_more'.tr,style: textRegular)
@@ -230,7 +233,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                             if(refundRequestController.proofImages[index].path.contains('.mp4'))
                             InkWell(
                               onTap: ()=> Get.to(()=> ImageVideoViewer(proofImages: refundRequestController.proofImages,clickedIndex: index)),
-                              child: Center(child: Image.asset(Images.playButtonIcon)),
+                              child: Center(child: AppImage(Images.playButtonIcon)),
                             ),
 
                             Container(
@@ -246,7 +249,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                                       shape: BoxShape.circle,
                                       color: Theme.of(context).colorScheme.error,
                                     ),
-                                    child: Image.asset(Images.crossIcon,color: Theme.of(context).cardColor),
+                                    child: AppImage(Images.crossIcon,color: Theme.of(context).cardColor),
                                   ),
                                 ),
                               ),
@@ -383,12 +386,12 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                   const SizedBox(height: Dimensions.paddingSizeOverLarge),
 
                   refundRequestController.isLoading ?
-                  SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0) :
+                  AppLoader(size: 32) :
                   Row(children:  [
                     Expanded(
                       child: ButtonWidget(
                         backgroundColor: Theme.of(context).cardColor,
-                        textColor: Theme.of(context).primaryColor,
+                        textColor: Theme.of(context).accentTextColor,
                         showBorder: true,
                         buttonText: 'cancel'.tr,
                         onPressed: ()=> Get.back(),
@@ -454,7 +457,7 @@ class PickImageBottomSheet extends StatelessWidget {
               ),
               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
 
-              child: Image.asset(Images.crossIcon,height: 10,width: 10,color: Theme.of(context).textTheme.bodyMedium!.color),
+              child: AppImage(Images.crossIcon,height: 10,width: 10,color: Theme.of(context).textTheme.bodyMedium!.color),
             ),
           ),
         ),

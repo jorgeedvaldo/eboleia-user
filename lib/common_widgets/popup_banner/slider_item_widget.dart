@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
@@ -123,7 +124,7 @@ class _SliderItemState extends State<SliderItemWidget> {
                 checkFileType(widget.imageList[index]) ?
                 widget.fromNetwork ?
                 Center(child: ImageWidget(image: widget.imageList[index],fit: widget.fit)) :
-                Center(child: Image.asset(widget.imageList[index], fit: widget.fit)) :
+                Center(child: AppImage(widget.imageList[index], fit: widget.fit)) :
                 Center(child: Text(widget.imageList[index].split('/').last)),
 
                 if(widget.showDownloadButton)
@@ -135,7 +136,7 @@ class _SliderItemState extends State<SliderItemWidget> {
                           height: 40, width: 40 ,
                           padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
                           decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).cardColor),
-                          child: Image.asset(Images.downloadIcon),
+                          child: AppImage(Images.downloadIcon),
                         ),
                       )
                   )
@@ -154,14 +155,14 @@ class _SliderItemState extends State<SliderItemWidget> {
                 const SizedBox() :
                 IconTapTarget(semanticLabel: 'previous'.tr,
                   onTap: ()=> _changePage(false),
-                  child: Image.asset(Images.backwardIcon,height: 40,width: 40,color: Theme.of(context).textTheme.bodyMedium!.color),
+                  child: AppImage(Images.backwardIcon,height: 40,width: 40,color: Theme.of(context).textTheme.bodyMedium!.color),
                 ),
 
                 currentIndex == widget.imageList.length -1 ?
                 const SizedBox() :
                 IconTapTarget(semanticLabel: 'next'.tr,
                   onTap: ()=> _changePage(true),
-                  child: Image.asset(Images.forwardIcon,height: 40,width: 40,color: Theme.of(context).textTheme.bodyMedium!.color),
+                  child: AppImage(Images.forwardIcon,height: 40,width: 40,color: Theme.of(context).textTheme.bodyMedium!.color),
                 ),
               ]),
             ),

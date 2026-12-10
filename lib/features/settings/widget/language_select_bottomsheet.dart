@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/localization/localization_controller.dart';
@@ -21,7 +22,7 @@ class LanguageSelectBottomSheet extends StatelessWidget {
             child: SingleChildScrollView(
               child: Container(width: double.infinity,padding: const EdgeInsets.all(Dimensions.paddingSizeExtraLarge),
                 child: Column(children: [
-                  Image.asset(Images.smallIcon,height: 10,width: 40,),
+                  AppImage(Images.smallIcon,height: 10,width: 40,),
             
                   const SizedBox(height: Dimensions.paddingSizeExtraSmall,),
                   Text('select_language'.tr,style: textBold.copyWith(fontSize: Dimensions.fontSizeLarge),),

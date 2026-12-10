@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -14,6 +15,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final bool showBackButton;
@@ -43,8 +45,8 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Text and icons sit on the brand-coloured header, so they stay white (slightly dimmed in dark mode).
-    final Color onHeaderColor = Theme.of(context).brightness == Brightness.dark ? Colors.white.withValues(alpha: 0.85) : Colors.white;
+    // Black on the yellow header (light), white on the dark header.
+    final Color onHeaderColor = Theme.of(context).onHeaderColor;
     return PreferredSize(
       preferredSize: const Size.fromHeight(150.0),
       child: AppBar(
@@ -85,7 +87,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
                   Flexible(
                     child: Text(
                       title.tr,
-                      style: textRegular.copyWith(
+                      style: textBold.copyWith(
                         fontSize: fontSize ??   Dimensions.fontSizeLarge , color: onHeaderColor,
                       ), maxLines: 1,textAlign: TextAlign.start, overflow: TextOverflow.ellipsis,
                     ),
@@ -133,8 +135,9 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
           onPressed: () => onBackPressed != null ? onBackPressed!() : Navigator.canPop(context) ? Get.back() : Get.offAll(()=> const DashboardScreen()),
         ) :
         Padding(
-          padding: const EdgeInsets.all(Dimensions.paddingSize),
-          child: Image.asset(Images.icon,height: Get.height*0.01,width: Get.width*0.01),
+          padding: const EdgeInsetsDirectional.only(start: Dimensions.paddingSizeDefault, top: 18, bottom: 18),
+          child: Semantics(label: 'eBoleia', image: true,
+            child: AppImage(Images.monogram, fit: BoxFit.contain, color: onHeaderColor)),
         ),
 
         actions: [
@@ -177,7 +180,7 @@ class _TripHistoryFilter extends StatelessWidget {
                   color: Theme.of(context).cardColor,
                   shape: BoxShape.circle
               ),
-              child: Icon(Icons.filter_list_sharp, color: Theme.of(context).primaryColor,size: 16),
+              child: Icon(Icons.filter_list_sharp, color: Theme.of(context).accentTextColor,size: 16),
             ),
             maxListHeight: 200,
             items: tripController.filterList.map((item) => CustomDropdownMenuItem<int>(
@@ -185,12 +188,12 @@ class _TripHistoryFilter extends StatelessWidget {
               child: Text(item.tr,
                 style: textRegular.copyWith(
                   color: tripController.filterIndex == tripController.filterList.indexOf(item) ?
-                  Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyLarge!.color,
+                  Theme.of(context).accentTextColor : Theme.of(context).textTheme.bodyLarge!.color,
                 ),
               ),
             )).toList(),
             hintText: tripController.filterList[Get.find<TripController>().filterIndex].tr,
-            borderRadius: 5,
+            borderRadius: 12,
             onChanged: (int selectedItem) {
               if(selectedItem == tripController.filterList.length-1) {
                 showDialog(context: context,
@@ -237,7 +240,7 @@ class _BonusHintWidget extends StatelessWidget {
           ) ,
           backgroundColor: Theme.of(context).cardColor,
         ),
-        child: Icon(Icons.info, color: Theme.of(context).cardColor),
+        child: Icon(Icons.info_outline_rounded, color: Theme.of(context).onHeaderColor),
       ),
     );
   }
@@ -270,7 +273,7 @@ class _DiscountHint extends StatelessWidget {
           ) ,
           backgroundColor: Theme.of(context).cardColor,
         ),
-        child: Icon(Icons.info, color: Theme.of(context).cardColor),
+        child: Icon(Icons.info_outline_rounded, color: Theme.of(context).onHeaderColor),
       ),
     );
   }

@@ -1,10 +1,14 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
+import 'package:ride_sharing_user_app/core/theme/app_radius.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class ConfirmationDialogWidget extends StatelessWidget {
   final String icon;
   final String? title;
@@ -18,55 +22,45 @@ class ConfirmationDialogWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Dialog(surfaceTintColor: Theme.of(context).cardColor,
-      backgroundColor: Theme.of(context).canvasColor,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
-      insetPadding: const EdgeInsets.all(30),
-      clipBehavior: Clip.none,
+    return Dialog(
+      surfaceTintColor: Colors.transparent,
+      backgroundColor: Theme.of(context).cardColor,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.card)),
+      insetPadding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
       child: SizedBox(width: 500, child: Padding(
         padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-        child: Stack(clipBehavior: Clip.none, children: [
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Container(
+            height: 72, width: 72,
+            decoration: const BoxDecoration(color: AppColors.primarySoft, shape: BoxShape.circle),
+            padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+            child: AppImage(icon, color: AppColors.secondary),
+          ),
+          const SizedBox(height: Dimensions.paddingSizeDefault),
 
-            Positioned(top: -70, left: Get.width / 3.8,right: Get.width / 3.8,
-              child: Container(decoration: BoxDecoration(color: Theme.of(context).canvasColor,
-                  borderRadius: BorderRadius.circular(100)),
-                child: Padding(padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-                  child: Image.asset(icon, width: 50, height: 50, color: Theme.of(context).primaryColor),
-                ),
-              ),
-            ),
+          if(title != null)
+            Padding(padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+              child: Text(title ?? '', textAlign: TextAlign.center,
+                style: textBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: AppColors.error))),
 
-            Column(mainAxisSize: MainAxisSize.min, children: [
-              title != null ? Padding(padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-                child: Text(title ?? '', textAlign: TextAlign.center,
-                  style: textMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Colors.red))) : const SizedBox(),
+          Text(description, style: textMedium.copyWith(fontSize: Dimensions.fontSizeLarge), textAlign: TextAlign.center),
+          const SizedBox(height: Dimensions.paddingSizeLarge),
 
+          isLoading ? const Center(child: AppLoader()) :
+          Row(children: [
+            Expanded(child: ButtonWidget(
+              buttonText: isLogOut ? 'yes'.tr : 'no'.tr,
+              transparent: true, showBorder: true,
+              borderColor: Theme.of(context).accentTextColor,
+              textColor: Theme.of(context).accentTextColor,
+              onPressed: () => isLogOut ? onYesPressed() : onNoPressed != null ? onNoPressed!() : Get.back(),
+            )),
+            const SizedBox(width: Dimensions.paddingSizeSmall),
 
-              Padding(padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-                child: Text(description, style: textMedium.copyWith(fontSize: Dimensions.fontSizeLarge), textAlign: TextAlign.center)),
-              const SizedBox(height: Dimensions.paddingSizeLarge),
-
-              isLoading? Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0,)):
-              Row(children: [Expanded(child: TextButton(
-                  onPressed: () => isLogOut ? onYesPressed() : onNoPressed != null ? onNoPressed!() : Get.back(),
-                  style: TextButton.styleFrom(
-                    backgroundColor: Theme.of(context).disabledColor.withValues(alpha:0.3), minimumSize: const Size(Dimensions.webMaxWidth, 40),
-                    padding: EdgeInsets.zero, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall))),
-
-
-                  child: Text(isLogOut ? 'yes'.tr : 'no'.tr, textAlign: TextAlign.center,
-                    style: textBold.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color)))),
-                const SizedBox(width: Dimensions.paddingSizeLarge),
-
-
-                Expanded(child: ButtonWidget(buttonText: isLogOut ? 'no'.tr : 'yes'.tr,
-                  onPressed: () => isLogOut ? Get.back() : onYesPressed(),
-                  radius: Dimensions.radiusSmall, height: 40)),
-              ]),
-
-            ]),
-          ],
-        ),
+            Expanded(child: ButtonWidget(buttonText: isLogOut ? 'no'.tr : 'yes'.tr,
+              onPressed: () => isLogOut ? Get.back() : onYesPressed())),
+          ]),
+        ]),
       )),
     );
   }

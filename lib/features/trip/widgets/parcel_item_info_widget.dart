@@ -1,10 +1,13 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:ride_sharing_user_app/helper/price_converter.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class ParcelItemInfoWidget extends StatefulWidget {
   final String? icon;
   final String title;
@@ -30,7 +33,7 @@ class _ParcelItemInfoWidgetState extends State<ParcelItemInfoWidget> {
     return Padding(padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         if(widget.icon != null)
-          SizedBox(width:Dimensions.iconSizeSmall, child: Image.asset(
+          SizedBox(width:Dimensions.iconSizeSmall, child: AppImage(
             widget.icon!,
             color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
           )),
@@ -56,14 +59,14 @@ class _ParcelItemInfoWidgetState extends State<ParcelItemInfoWidget> {
               content: Container(width: Get.width * 0.45,
                   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                   child: Text(widget.toolTipText!.tr,
-                      style: textRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeDefault))),
+                      style: textRegular.copyWith(color: AppColors.secondary, fontSize: Dimensions.fontSizeDefault))),
               child: InkWell(
                   onTap: () async {
                     tooltipController.showTooltip();
                   },
 
                   child: Padding(padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                      child: Icon(Icons.info,color: Theme.of(context).primaryColor,size: 16,))),
+                      child: Icon(Icons.info,color: Theme.of(context).accentTextColor,size: 16,))),
             ) : const SizedBox()]),
 
           widget.subTitle != null ?
@@ -94,7 +97,7 @@ class _ParcelItemInfoWidgetState extends State<ParcelItemInfoWidget> {
           ),
         ) :
         widget.paymentType != null ?
-        Text(widget.paymentType!,style: textRegular.copyWith(color: Theme.of(context).primaryColor)) :
+        Text(widget.paymentType!,style: textRegular.copyWith(color: Theme.of(context).accentTextColor)) :
         widget.discount ?
         Text(
           '-${PriceConverter.convertPrice(widget.amount)}',

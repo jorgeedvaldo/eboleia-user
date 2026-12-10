@@ -19,6 +19,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class ParcelOngoingBottomSheetWidget extends StatefulWidget {
   final GlobalKey<ExpandableBottomSheetState> expandableKey;
   const ParcelOngoingBottomSheetWidget({super.key, required this.expandableKey});
@@ -45,7 +46,7 @@ class _ParcelOngoingBottomSheetWidgetState extends State<ParcelOngoingBottomShee
 
           const ActivityScreenRiderDetails(),
           Padding(padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-            child: Text('trip_details'.tr,style: textBold.copyWith(fontSize: Dimensions.fontSizeDefault,color: Theme.of(context).primaryColor),),),
+            child: Text('trip_details'.tr,style: textBold.copyWith(fontSize: Dimensions.fontSizeDefault,color: Theme.of(context).accentTextColor),),),
 
           if(rideController.tripDetails != null)
             RouteWidget(totalDistance: rideController.estimatedDistance,
@@ -123,7 +124,6 @@ class _ParcelOngoingBottomSheetWidgetState extends State<ParcelOngoingBottomShee
               backgroundColor: Theme.of(context).primaryColor,
               borderColor: Theme.of(context).primaryColor,
               textColor: Theme.of(context).cardColor,
-              radius: 50,
               onPressed: (){
                 currentState = 2;
                 setState(() {});
@@ -153,7 +153,6 @@ class _ParcelOngoingBottomSheetWidgetState extends State<ParcelOngoingBottomShee
             backgroundColor: Theme.of(context).primaryColor,
             borderColor: Theme.of(context).primaryColor,
             textColor: Theme.of(context).cardColor,
-            radius: Dimensions.paddingSizeSmall,
             onPressed: (){
               currentState = 0;
               setState(() {});
@@ -167,7 +166,6 @@ class _ParcelOngoingBottomSheetWidgetState extends State<ParcelOngoingBottomShee
             width: Get.width * 0.7,
             textColor: Theme.of(context).textTheme.bodyMedium?.color,
             borderColor: Theme.of(context).primaryColor,
-            radius: Dimensions.paddingSizeSmall,
             onPressed: (){
               Get.find<RideController>().stopLocationRecord();
               rideController.tripStatusUpdate(

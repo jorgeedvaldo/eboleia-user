@@ -8,6 +8,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/helper/text_scale_helper.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class DiscountCartWidget extends StatelessWidget {
   final OfferModel offerModel;
   const DiscountCartWidget({super.key, required this.offerModel});
@@ -99,7 +100,7 @@ class DiscountCartWidget extends StatelessWidget {
               ]),
             ),
 
-            Icon(Icons.arrow_forward_ios_outlined,color: Theme.of(context).primaryColor)
+            Icon(Icons.arrow_forward_ios_outlined,color: Theme.of(context).accentTextColor)
           ]),
         ),
         const SizedBox(height: Dimensions.paddingSizeSmall)

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
@@ -21,7 +22,7 @@ class CustomTitle extends StatelessWidget {
 
           if(icon!=null)
             Padding(padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSeven),
-              child: Image.asset(icon!,height: 15,width: 15))])),
+              child: AppImage(icon!,height: 15,width: 15))])),
 
 
           if(count!=null)

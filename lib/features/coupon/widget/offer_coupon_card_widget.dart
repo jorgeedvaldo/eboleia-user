@@ -1,8 +1,9 @@
 import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
 import 'package:dotted_line/dotted_line.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:ride_sharing_user_app/features/coupon/controllers/coupon_controller.dart';
@@ -16,6 +17,8 @@ import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class OfferCouponCardWidget extends StatelessWidget {
   final bool fromCouponScree;
   final Coupon coupon;
@@ -61,7 +64,7 @@ class OfferCouponCardWidget extends StatelessWidget {
                     ),
 
                     if(coupon.categoryCoupon?.length == 1 && coupon.categoryCoupon?[0] != 'all')
-                    Image.asset(Images.discountCouponIcon, height: 20, width: 20)
+                    AppImage(Images.discountCouponIcon, height: 20, width: 20)
                   ]),
                   const SizedBox(width: Dimensions.paddingSizeSmall),
 
@@ -72,7 +75,7 @@ class OfferCouponCardWidget extends StatelessWidget {
                     const SizedBox(height: Dimensions.paddingSizeThree),
 
                     Row(children: [
-                      Text('${coupon.couponCode}',style: textBold.copyWith(color: Theme.of(context).primaryColor, fontSize: 16), overflow: TextOverflow.ellipsis),
+                      Text('${coupon.couponCode}',style: textBold.copyWith(color: Theme.of(context).accentTextColor, fontSize: 16), overflow: TextOverflow.ellipsis),
                       const SizedBox(width: Dimensions.paddingSizeDefault),
 
                       IconTapTarget(semanticLabel: 'copy'.tr,
@@ -80,7 +83,7 @@ class OfferCouponCardWidget extends StatelessWidget {
                           Clipboard.setData(ClipboardData(text: '${coupon.couponCode}'));
                           showCustomSnackBar('copied'.tr, isError: false);
                         },
-                          child: Image.asset(Images.copyIcon, height: 14, width: 14)
+                          child: AppImage(Images.copyIcon, height: 14, width: 14)
                       )
                     ]),
                     const SizedBox(height: Dimensions.paddingSizeThree),
@@ -121,7 +124,7 @@ class OfferCouponCardWidget extends StatelessWidget {
                   '${coupon.coupon}%' :
                   PriceConverter.convertPrice(double.parse(coupon.coupon ?? '0'))} ${'off'.tr} ',
                   style: textBold.copyWith(
-                    color: Theme.of(context).primaryColor,
+                    color: Theme.of(context).accentTextColor,
                     fontSize: Dimensions.fontSizeLarge ,
                   ),
                 )),
@@ -131,7 +134,7 @@ class OfferCouponCardWidget extends StatelessWidget {
                       Get.find<CouponController>().customerAppliedCoupon(coupon.id!, index);
                     },
                     child: couponController.couponModel!.data![index].isLoading ?
-                    SpinKitCircle(color: Theme.of(context).primaryColor.withValues(alpha:0.50), size: 30.0) :
+                    AppLoader(size: 24) :
                     Container(
                       padding: const EdgeInsets.symmetric(
                         vertical: Dimensions.paddingSizeExtraSmall,
@@ -147,7 +150,7 @@ class OfferCouponCardWidget extends StatelessWidget {
                         'applied'.tr : 'apply'.tr,
                         style: textRegular.copyWith(
                           color: couponController.couponModel!.data![index].isApplied! ?
-                          Theme.of(context).primaryColor : Theme.of(context).cardColor,
+                          Theme.of(context).accentTextColor : AppColors.secondary,
                         ),
                       ),
                     ) ,
@@ -201,7 +204,7 @@ class CouponDetailsBottomSheet extends StatelessWidget {
               borderRadius: BorderRadius.circular(50),
             ),
             padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-            child: Image.asset(
+            child: AppImage(
               Images.crossIcon,
               height: Dimensions.paddingSizeSmall,
               width: Dimensions.paddingSizeSmall,
@@ -210,7 +213,7 @@ class CouponDetailsBottomSheet extends StatelessWidget {
           )),
         ),
 
-        Image.asset(Images.coupon,height: Dimensions.paddingSizeLarge,width: Dimensions.paddingSizeLarge,),
+        AppImage(Images.coupon,height: Dimensions.paddingSizeLarge,width: Dimensions.paddingSizeLarge,),
 
         Row(mainAxisSize: MainAxisSize.min, children: [
           Text(coupon.couponCode ?? '',style: textBold),
@@ -221,7 +224,7 @@ class CouponDetailsBottomSheet extends StatelessWidget {
               Clipboard.setData(ClipboardData(text: coupon.couponCode ?? ''));
               showCustomSnackBar('copied'.tr,isError: false);
             },
-              child: Icon(Icons.copy, color: Theme.of(context).primaryColor,size: 16,),
+              child: Icon(Icons.copy, color: Theme.of(context).accentTextColor,size: 16,),
           )
         ]),
 

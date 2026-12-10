@@ -17,6 +17,7 @@ import 'package:ride_sharing_user_app/localization/localization_controller.dart'
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class MyOfferScreen extends StatefulWidget {
   final bool fromDashboard;
   final bool isCoupon;
@@ -244,7 +245,7 @@ class _CategoryList extends StatelessWidget {
                   index == 1 ?
                   'parcel'.tr :
                   categoryController.couponCategory?[index - 2].name ?? '',
-                  style: textRegular.copyWith(color: categoryController.couponFilterCategory == _getCategoryId(index, categoryController) ? Theme.of(context).cardColor : null),
+                  style: textRegular.copyWith(color: categoryController.couponFilterCategory == _getCategoryId(index, categoryController) ? AppColors.secondary : null),
                 )),
               ),
             );

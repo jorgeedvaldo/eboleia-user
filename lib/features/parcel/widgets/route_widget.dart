@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
@@ -8,6 +9,7 @@ import 'package:ride_sharing_user_app/features/parcel/controllers/parcel_control
 import 'package:ride_sharing_user_app/features/ride/controllers/ride_controller.dart';
 import 'package:ride_sharing_user_app/common_widgets/divider_widget.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class RouteWidget extends StatefulWidget {
   final String totalDistance;
   final String fromAddress;
@@ -48,7 +50,7 @@ class _RouteWidgetState extends State<RouteWidget> {
               child: Column(children:  [
                 SizedBox(
                   width: Dimensions.iconSizeMedium,
-                  child: Image.asset(Images.currentLocation, color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7)),
+                  child: AppImage(Images.currentLocation, color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7)),
                 ),
 
                 SizedBox(height:75 , width: 10, child: CustomDivider(
@@ -57,7 +59,7 @@ class _RouteWidgetState extends State<RouteWidget> {
 
                 SizedBox(
                   width: Dimensions.iconSizeMedium,
-                  child: Image.asset(Images.activityDirection, color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7), height: 14, width: 14),
+                  child: AppImage(Images.activityDirection, color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7), height: 14, width: 14),
                 ),
               ]),
             ),
@@ -70,7 +72,7 @@ class _RouteWidgetState extends State<RouteWidget> {
               )),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              Text('to'.tr,style: textRegular.copyWith(color: Theme.of(context).primaryColor)),
+              Text('to'.tr,style: textRegular.copyWith(color: Theme.of(context).accentTextColor)),
 
               SizedBox(height: widget.extraOneAddress.isNotEmpty ? Dimensions.paddingSizeSmall : 0),
 
@@ -120,7 +122,7 @@ class _RouteWidgetState extends State<RouteWidget> {
 
               if(widget.entrance.isNotEmpty)
                 Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                  SizedBox(height: 25, child: Image.asset(Images.curvedArrow, matchTextDirection: true, color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7))),
+                  SizedBox(height: 25, child: AppImage(Images.curvedArrow, matchTextDirection: true, color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7))),
                   const SizedBox(width: Dimensions.paddingSizeSmall),
 
                   Container(
@@ -144,7 +146,7 @@ class _RouteWidgetState extends State<RouteWidget> {
                     Flexible(child: Row(children: [
                       SizedBox(
                         width: Dimensions.iconSizeMedium,
-                        child: Image.asset(Images.distanceCalculated, color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7)),
+                        child: AppImage(Images.distanceCalculated, color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7)),
                       ),
                       const SizedBox(width: Dimensions.paddingSizeSmall),
 

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/splash/controllers/config_controller.dart';
 import 'package:ride_sharing_user_app/helper/price_converter.dart';
@@ -9,6 +10,8 @@ import 'package:ride_sharing_user_app/features/payment/controllers/payment_contr
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class TipsWidget extends StatefulWidget {
   const TipsWidget({super.key});
 
@@ -45,7 +48,7 @@ class _TipsWidgetState extends State<TipsWidget> {
                   borderRadius: BorderRadius.circular(50),
                 ),
                 padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                child: Image.asset(
+                child: AppImage(
                   Images.crossIcon,
                   height: Dimensions.paddingSizeSmall,
                   width: Dimensions.paddingSizeSmall,
@@ -79,7 +82,7 @@ class _TipsWidgetState extends State<TipsWidget> {
                       color: Theme.of(context).hintColor.withValues(alpha:0.0)),
                 ),
               ),
-              style: textRobotoBold.copyWith(color: Theme.of(context).primaryColor),
+              style: textRobotoBold.copyWith(color: Theme.of(context).accentTextColor),
               onChanged: (String amount){
                 amountController.text = '${Get.find<ConfigController>().config?.currencySymbol ?? '\$'}'
                     '${amount.replaceAll(Get.find<ConfigController>().config?.currencySymbol ?? '\$', '')}';
@@ -124,7 +127,7 @@ class _TipsWidgetState extends State<TipsWidget> {
                             index == 0 ? 'not_now'.tr :
                             '${Get.find<ConfigController>().config!.currencySymbol} ${_suggestedAmount[index]}',
                             style: textRegular.copyWith(color: index == selectedIndex
-                                ? Theme.of(context).cardColor
+                                ? AppColors.secondary
                                 : Theme.of(context).textTheme.bodyLarge!.color,
                             ),
                           ),
@@ -140,7 +143,7 @@ class _TipsWidgetState extends State<TipsWidget> {
                               color: Theme.of(context).primaryColor,
                             ),
                             child: Center(child: Text('popular'.tr, style: textRegular.copyWith(
-                              fontSize: Dimensions.fontSizeExtraSmall,color: Colors.white,
+                              fontSize: Dimensions.fontSizeExtraSmall,color: AppColors.secondary,
                             ))),
                           ) : const SizedBox(height: 5,width: 70,)
 
@@ -161,7 +164,6 @@ class _TipsWidgetState extends State<TipsWidget> {
                 top: Dimensions.paddingSizeExtraLarge,
               ),
               child: SizedBox(width: 100, child: ButtonWidget(buttonText: 'give_tips'.tr,
-                radius: 10,
                 onPressed: (){
                   Get.find<PaymentController>().setTipAmount(
                       amountController.text.trim().replaceAll(

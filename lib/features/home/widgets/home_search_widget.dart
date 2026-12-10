@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:ride_sharing_user_app/features/home/widgets/voice_search_dialog.dart';
@@ -70,7 +71,7 @@ class HomeSearchWidget extends StatelessWidget {
             onPressed: () {
               Get.materialDialog(const VoiceSearchDialog(),barrierDismissible: false);
             },
-            icon:Image.asset(
+            icon:AppImage(
               Images.microPhoneIcon,
               color: Get.isDarkMode? Theme.of(context).hintColor : null ,
               height: 20, width: 20,
@@ -79,7 +80,7 @@ class HomeSearchWidget extends StatelessWidget {
           prefixIcon: IconButton(tooltip: 'search'.tr,
             color: Theme.of(context).hintColor,
             onPressed: () => Get.to(() => const SetDestinationScreen()),
-            icon:Image.asset(
+            icon:AppImage(
               Images.homeSearchIcon,
               color: Get.isDarkMode? Theme.of(context).hintColor : null ,
               height: 20, width: 20,

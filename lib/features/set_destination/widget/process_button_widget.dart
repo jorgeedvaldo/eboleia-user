@@ -1,6 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/features/location/controllers/location_controller.dart';
@@ -62,7 +62,7 @@ class ProcessButtonWidget extends StatelessWidget {
               ),
 
             rideController.loading ?
-            SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0) :
+            AppLoader(size: 32) :
             ButtonWidget(
               onPressed: () {
                 if(Get.find<ConfigController>().config!.maintenanceMode != null &&

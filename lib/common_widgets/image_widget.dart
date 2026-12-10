@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 
 class ImageWidget extends StatelessWidget {
@@ -24,11 +25,11 @@ class ImageWidget extends StatelessWidget {
 
     return ClipRRect(borderRadius: BorderRadius.circular(radius),
       child: CachedNetworkImage(
-        placeholder: (context, url) => Image.asset(placeholder?? Images.placeholder, height: height, width: width, fit: fit?? BoxFit.cover),
+        placeholder: (context, url) => AppImage(placeholder?? Images.placeholder, height: height, width: width, fit: fit?? BoxFit.cover),
         imageUrl: image, fit: fit?? BoxFit.cover,
         height: height,width: width,
         memCacheWidth: memCacheWidth,
-        errorWidget: (c, o, s) => Image.asset(placeholder?? Images.placeholder, height: height, width: width, fit: fit?? BoxFit.cover),
+        errorWidget: (c, o, s) => AppImage(placeholder?? Images.placeholder, height: height, width: width, fit: fit?? BoxFit.cover),
       ),
     );
   }

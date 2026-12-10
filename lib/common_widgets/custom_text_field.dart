@@ -1,11 +1,16 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/country_picker_widget.dart';
 import 'package:ride_sharing_user_app/localization/localization_controller.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
+import 'package:ride_sharing_user_app/core/theme/app_radius.dart';
+import 'package:ride_sharing_user_app/core/theme/app_spacing.dart';
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 
 class CustomTextField extends StatefulWidget {
   final String? hintText;
@@ -61,7 +66,7 @@ class CustomTextField extends StatefulWidget {
     this.capitalization = TextCapitalization.none,
     this.isPassword = false,
     this.isAmount = false,
-    this.borderRadius=50,
+    this.borderRadius = AppRadius.field,
     this.showBorder = true,
     this.prefixHeight = 50,
     this.countryDialCode,
@@ -101,12 +106,12 @@ class _CustomTextFieldState extends State<CustomTextField> {
       maxLines: widget.maxLines,
       controller: widget.controller,
       focusNode: widget.focusNode,
-      style: textRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: widget.textColor),
+      style: textMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: widget.textColor ?? Theme.of(context).textTheme.bodyMedium?.color),
       textInputAction: widget.inputAction,
       keyboardType: (widget.isAmount || widget.inputType == TextInputType.phone)
           ? const TextInputType.numberWithOptions(signed: false, decimal: true)
           : widget.inputType,
-      cursorColor: Theme.of(context).primaryColor,
+      cursorColor: Theme.of(context).accentTextColor,
       textCapitalization: widget.capitalization,
       enabled: widget.isEnabled,
       autofocus: widget.autoFocus,
@@ -125,25 +130,25 @@ class _CustomTextFieldState extends State<CustomTextField> {
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(widget.borderRadius),
           borderSide:  BorderSide(
-            width: widget.showBorder? 0.5 : 0.5,
-            color: Theme.of(context).hintColor.withValues(alpha:widget.showBorder ?0.5 : 0.0),
+            width: 1,
+            color: widget.showBorder ? Theme.of(context).dividerColor : Colors.transparent,
           ),
         ),
         disabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(widget.borderRadius),
-          borderSide:  BorderSide(width: widget.showBorder ? 0.5 : 0.5, color: Theme.of(context).hintColor.withValues(alpha:.25)),
+          borderSide:  BorderSide(width: 1, color: Theme.of(context).dividerColor.withValues(alpha: 0.6)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(widget.borderRadius),
-          borderSide:  BorderSide(width: widget.showBorder ? 0.5 : 0.5, color: widget.focusBorderColor ?? Theme.of(context).primaryColor),
+          borderSide:  BorderSide(width: 1.6, color: widget.focusBorderColor ?? AppColors.primary),
         ),
         hintText: widget.hintText,
-        fillColor: widget.fillColor ?? Theme.of(context).cardColor,
+        fillColor: widget.fillColor ?? (widget.isEnabled ? Theme.of(context).cardColor : Theme.of(context).colorScheme.surface),
         hintStyle: textRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).hintColor),
         filled: true,
         contentPadding: widget.contentPadding ?? EdgeInsets.symmetric(
           horizontal: widget.prefix ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeDefault,
-          vertical: !widget.isEnabled ? 12 : 0,
+          vertical: AppSpacing.md,
         ),
         prefixIcon:
         widget.isCodePicker
@@ -200,9 +205,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
               bottomLeft: Get.find<LocalizationController>().isLtr ? Radius.circular(widget.borderRadius) : const Radius.circular(0),
             ),
           ),
-          child: Center(child: Image.asset(
+          child: Center(child: AppImage(
             widget.prefixIcon!, height: 20, width: 20,
-            color: widget.prefixIconColor ?? Theme.of(context).hintColor,
+            color: widget.prefixIconColor ?? Theme.of(context).textTheme.bodySmall?.color,
           )),
         )
             : null,
@@ -214,13 +219,13 @@ class _CustomTextFieldState extends State<CustomTextField> {
             width: 40,
             padding: const EdgeInsets.all(1),
             decoration: BoxDecoration(
-              color:  widget.fillColor !=null ? Colors.transparent : Theme.of(context).primaryColor.withValues(alpha:0.1),
+              color: Colors.transparent,
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(widget.borderRadius),
                 bottomLeft: Radius.circular(widget.borderRadius),
               ),
             ),
-            child: Center(child: Image.asset(widget.suffixIcon!, height: 20, width: 20)),
+            child: Center(child: AppImage(widget.suffixIcon!, height: 20, width: 20)),
           ),
         )
             : widget.isPassword
@@ -229,23 +234,21 @@ class _CustomTextFieldState extends State<CustomTextField> {
             _obscureText
                 ? Icons.visibility_off
                 : Icons.visibility,
-            color: Theme.of(context).hintColor.withValues(alpha:0.5),
+            color: Theme.of(context).textTheme.bodySmall?.color,
+            size: AppSpacing.iconSize,
           ),
           onPressed: _toggle,
         )
             : null,
         errorText: _validate? widget.errorText : '',
-        errorStyle: textRegular.copyWith(fontSize: Dimensions.fontSizeSmall, height: 0.1),
+        errorStyle: textRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: AppColors.error),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(widget.borderRadius),
-          borderSide:  BorderSide(
-            width: widget.showBorder? 0.5 : 0.5,
-            color: Theme.of(context).hintColor.withValues(alpha:widget.showBorder ? 0.5 : 0.0),
-          ),
+          borderSide: const BorderSide(width: 1, color: AppColors.error),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(widget.borderRadius),
-          borderSide:  BorderSide(width: widget.showBorder? 0.5 : 0.5, color: Theme.of(context).primaryColor),
+          borderSide: const BorderSide(width: 1.6, color: AppColors.error),
         ),
       ),
       onSubmitted: (text) {

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
@@ -19,7 +20,7 @@ class NoCouponWidget extends StatelessWidget {
         children: [
           const SizedBox(height: Dimensions.paddingSizeLarge),
 
-          Image.asset(Images.noDiscountIcon,height: 100,width: 100),
+          AppImage(Images.noDiscountIcon,height: 100,width: 100),
 
           Text(
             title.tr ,

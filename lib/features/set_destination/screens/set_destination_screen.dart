@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/custom_text_field.dart';
@@ -32,6 +33,8 @@ import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import '../../../helper/extensin_helper.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class SetDestinationScreen extends StatefulWidget {
   final Address? address;
   final String? searchText;
@@ -183,7 +186,7 @@ class _SetDestinationScreenState extends State<SetDestinationScreen> {
                                   ]),
                                 )),
                                 ],
-                              ) : Text('+  ${"add_pickup_note".tr}', style: textRegular.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall)),
+                              ) : Text('+  ${"add_pickup_note".tr}', style: textRegular.copyWith(color: Theme.of(context).accentTextColor, fontSize: Dimensions.fontSizeSmall)),
                             ),
 
                             Padding(
@@ -264,7 +267,7 @@ class _SetDestinationScreenState extends State<SetDestinationScreen> {
                                       color: Theme.of(context).primaryColor,
                                       borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
                                     ),
-                                    child: const Icon(Icons.add, color: Colors.white),
+                                    child: const Icon(Icons.add, color: AppColors.secondary),
                                   ),
                                 ),
                             ]),
@@ -288,18 +291,18 @@ class _SetDestinationScreenState extends State<SetDestinationScreen> {
                                   transform: Get.find<LocalizationController>().isLtr ?
                                   Matrix4.rotationY(0) :
                                   Matrix4.rotationY(math.pi),
-                                  child: Image.asset(Images.curvedArrow,color: Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha: 0.7)),
+                                  child: AppImage(Images.curvedArrow,color: Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha: 0.7)),
                                 )),
                                 const SizedBox(width: Dimensions.paddingSizeSmall),
 
                                 Row(crossAxisAlignment: CrossAxisAlignment.end,children: [
-                                  Icon(Icons.add, color: Theme.of(context).primaryColor,size: 16),
+                                  Icon(Icons.add, color: Theme.of(context).accentTextColor,size: 16),
 
                                   Padding(
                                     padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
                                     child: Text(
                                       'add_entrance'.tr,
-                                      style: textRegular.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall,),
+                                      style: textRegular.copyWith(color: Theme.of(context).accentTextColor, fontSize: Dimensions.fontSizeSmall,),
                                     ),
                                   ),
                                 ]),
@@ -473,7 +476,6 @@ class _SetDestinationScreenState extends State<SetDestinationScreen> {
             const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 
             ButtonWidget(
-              radius: Dimensions.paddingSizeSmall,
               buttonText: rideController.pickupNoteText.isEmpty ? 'save'.tr : 'update'.tr,
               onPressed: () {
                 rideController.setPickupNote();
@@ -500,7 +502,7 @@ class _LocationFromToWidget extends StatelessWidget {
           child: Column(children: [
             SizedBox(
               width: Dimensions.iconSizeLarge,
-              child: Image.asset(
+              child: AppImage(
                 Images.currentLocation,
                 color: Theme.of(context).textTheme.bodyMedium!.color,
               ),
@@ -519,7 +521,7 @@ class _LocationFromToWidget extends StatelessWidget {
                 transform: Get.find<LocalizationController>().isLtr ?
                 Matrix4.rotationY(0) :
                 Matrix4.rotationY(math.pi),
-                child: Image.asset(
+                child: AppImage(
                   Images.activityDirection,
                   color: Theme.of(context).textTheme.bodyMedium!.color,
                 ),

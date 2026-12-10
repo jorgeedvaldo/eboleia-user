@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/dashboard/screens/dashboard_screen.dart';
 import 'package:ride_sharing_user_app/features/parcel/widgets/route_widget.dart';
@@ -23,6 +24,7 @@ import 'package:ride_sharing_user_app/common_widgets/app_bar_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/body_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class PaymentScreen extends StatefulWidget {
   final bool fromParcel;
   const PaymentScreen({super.key,  this.fromParcel = false});
@@ -137,7 +139,7 @@ class _PaymentScreenState extends State<PaymentScreen> with WidgetsBindingObserv
 
                                 const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                                 SizedBox(width: Dimensions.iconSizeSmall,
-                                  child: Image.asset(Images.cash),
+                                  child: AppImage(Images.cash),
                                 ),
                               ]),
                             ),
@@ -162,7 +164,7 @@ class _PaymentScreenState extends State<PaymentScreen> with WidgetsBindingObserv
                                   rideController.finalFare!.paidFare! + double.parse(paymentController.tipAmount),
                                 ),
                                 style: textBold.copyWith(fontSize: Dimensions.fontSizeOverLarge,
-                                  color: Theme.of(context).primaryColor,
+                                  color: Theme.of(context).accentTextColor,
                                 ),
                               ),
 
@@ -371,9 +373,8 @@ class _PaymentScreenState extends State<PaymentScreen> with WidgetsBindingObserv
               ),
 
               child: paymentController.isLoading ?
-              Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0,)) :
+              Center(child: const AppLoader(size: 32)) :
               ButtonWidget(buttonText: 'pay_now'.tr,
-                radius: Dimensions.radiusDefault,
                 onPressed: !fareReady ? null : () {
                   if(paymentController.paymentTypeIndex == 1 && paymentController.paymentGatewayIndex != -1)
                   {

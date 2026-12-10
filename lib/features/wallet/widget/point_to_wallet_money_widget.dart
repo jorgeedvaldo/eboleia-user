@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/features/profile/controllers/profile_controller.dart';
@@ -13,6 +14,8 @@ import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class PointToWalletMoneyWidget extends StatefulWidget {
   const PointToWalletMoneyWidget({super.key});
 
@@ -47,7 +50,7 @@ class _PointToWalletMoneyWidgetState extends State<PointToWalletMoneyWidget> {
                     borderRadius: BorderRadius.circular(50),
                   ),
                   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                  child: Image.asset(
+                  child: AppImage(
                     Images.crossIcon,
                     height: Dimensions.paddingSizeSmall,
                     width: Dimensions.paddingSizeSmall,
@@ -77,7 +80,7 @@ class _PointToWalletMoneyWidgetState extends State<PointToWalletMoneyWidget> {
                 keyboardType: TextInputType.number,
                 inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9]'))],
                 decoration: InputDecoration(
-                  prefixStyle: TextStyle(color: Theme.of(context).primaryColor),
+                  prefixStyle: TextStyle(color: Theme.of(context).accentTextColor),
                   hintText: 'enter_point'.tr,
                   hintStyle: textRegular.copyWith(
                     color: Theme.of(context).hintColor.withValues(alpha:.5),
@@ -94,7 +97,7 @@ class _PointToWalletMoneyWidgetState extends State<PointToWalletMoneyWidget> {
                   color:
                   (Get.find<ProfileController>().profileModel?.data?.loyaltyPoints ?? 0) >=
                       _convertDouble(amountController.text) ?
-                  Theme.of(context).primaryColor :
+                  Theme.of(context).accentTextColor :
                   Theme.of(context).colorScheme.error,
                 ),
                 onChanged: (String value) {
@@ -137,7 +140,7 @@ class _PointToWalletMoneyWidgetState extends State<PointToWalletMoneyWidget> {
                           child: Center(
                             child: Text('${_suggestedAmount[index]}',
                               style: textRegular.copyWith(color: index == selectedIndex
-                                  ? Theme.of(context).cardColor
+                                  ? AppColors.secondary
                                   : Theme.of(context).textTheme.bodyLarge!.color,
                               ),
                             ),
@@ -163,14 +166,13 @@ class _PointToWalletMoneyWidgetState extends State<PointToWalletMoneyWidget> {
                 ),
                 margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSignUp),
                 child: walletController.isLoading ?
-                SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0) :
+                AppLoader(size: 32) :
                 ButtonWidget(buttonText: 'convert_point'.tr, width: 145,
                   backgroundColor:
                   (Get.find<ProfileController>().profileModel?.data?.loyaltyPoints ?? 0) >=
                       _convertDouble(amountController.text) ?
                   Theme.of(context).primaryColor :
                   Theme.of(context).hintColor,
-                  radius: 10,
                   onPressed: (){
                     String point = amountController.text;
                     if(point.isEmpty) {

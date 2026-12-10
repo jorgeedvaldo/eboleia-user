@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/expandable_bottom_sheet.dart';
@@ -26,6 +26,7 @@ import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/helper/duration_helper.dart';
 
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class OtpSentBottomSheet extends StatefulWidget {
   final String firstRoute;
   final String secondRoute;
@@ -141,7 +142,7 @@ class _OtpSentBottomSheetState extends State<OtpSentBottomSheet> {
         const Column(children: [BannerShimmer(), BannerShimmer()]) :
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const SizedBox(height: Dimensions.paddingSizeSmall,),
-          Text('rider_arrived'.tr,style: textSemiBold.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall),),
+          Text('rider_arrived'.tr,style: textSemiBold.copyWith(color: Theme.of(context).accentTextColor, fontSize: Dimensions.fontSizeSmall),),
 
           const SizedBox(height: Dimensions.paddingSizeSmall,),
 
@@ -149,7 +150,7 @@ class _OtpSentBottomSheetState extends State<OtpSentBottomSheet> {
 
           const SizedBox(height: Dimensions.paddingSizeLarge),
           rideController.isStatusUpdating ?
-          SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0) :
+          AppLoader(size: 32) :
           Row(children: [
             Expanded(child: ButtonWidget(buttonText: 'no_continue_ride'.tr,
                 showBorder: true,
@@ -157,7 +158,6 @@ class _OtpSentBottomSheetState extends State<OtpSentBottomSheet> {
                 backgroundColor: Theme.of(context).primaryColor,
                 borderColor: Theme.of(context).primaryColor,
                 textColor: Theme.of(context).cardColor,
-                radius: Dimensions.paddingSizeSmall,
                 onPressed: (){
                   currentState = 0;
                   setState(() {});
@@ -169,7 +169,6 @@ class _OtpSentBottomSheetState extends State<OtpSentBottomSheet> {
                 transparent: true,
                 textColor: Theme.of(context).colorScheme.error,
                 borderColor: Theme.of(context).colorScheme.error,
-                radius: Dimensions.paddingSizeSmall,
                 onPressed: (){
                   rideController.tripStatusUpdate(rideController.tripDetails!.id!, 'cancelled', 'ride_request_cancelled_successfully',
                       (Get.find<TripController>().rideCancellationReasonList!.data!.acceptedRide!.length - 1) == Get.find<TripController>().rideCancellationCauseCurrentIndex ?

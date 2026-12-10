@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
@@ -20,6 +21,7 @@ import 'package:ride_sharing_user_app/features/splash/controllers/config_control
 import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 bool _isAudioFile(String? fileType) {
   return fileType != null && AppConstants.allowedAudioExtensionsForFile.contains(fileType.toLowerCase());
 }
@@ -206,7 +208,7 @@ class _ConversationBubbleState extends State<ConversationBubble> {
                                   color: Theme.of(context).hoverColor,
                                 ),
                                 child: Stack(children: [
-                                  Center(child: SizedBox(width: 50, child: Image.asset(Images.folder))),
+                                  Center(child: SizedBox(width: 50, child: AppImage(Images.folder))),
 
                                   Center(child: Text(
                                     '${otherFiles[index].fileName}'.substring(
@@ -410,7 +412,7 @@ class _AudioMessageBubbleState extends State<AudioMessageBubble> {
               shape: BoxShape.circle,
               color: isPlaying ? Theme.of(context).hintColor : Theme.of(context).primaryColor,
             ),
-            child: Icon(isPlaying ? Icons.pause : Icons.play_arrow, color: Colors.white, size: 18),
+            child: Icon(isPlaying ? Icons.pause : Icons.play_arrow, color: AppColors.secondary, size: 18),
           ),
         ),
         const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -450,7 +452,7 @@ class _AudioMessageBubbleState extends State<AudioMessageBubble> {
           onTap: _download,
           child: _isDownloading ?
           const SizedBox(height: 18, width: 18, child: CircularProgressIndicator(strokeWidth: 2)) :
-          Image.asset(Images.downloadIcon, height: 18, width: 18),
+          AppImage(Images.downloadIcon, height: 18, width: 18),
         ),
       ]),
     );

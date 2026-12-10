@@ -1,5 +1,6 @@
 import 'package:dotted_border/dotted_border.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/map/screens/map_screen.dart';
 import 'package:ride_sharing_user_app/helper/display_helper.dart';
@@ -8,6 +9,7 @@ import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/features/parcel/controllers/parcel_controller.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class DottedBorderCard extends StatelessWidget {
   const DottedBorderCard({super.key});
 
@@ -34,11 +36,11 @@ class DottedBorderCard extends StatelessWidget {
                 child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,children: [
 
                   Column(crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [Text('send'.tr,style: textMedium.copyWith(color: Theme.of(context).primaryColor,fontSize: Dimensions.fontSizeOverLarge),),
+                    children: [Text('send'.tr,style: textMedium.copyWith(color: Theme.of(context).accentTextColor,fontSize: Dimensions.fontSizeOverLarge),),
                       Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
                         child: Text('safest_delivery'.tr,style: textMedium.copyWith(color: Theme.of(context).hintColor,fontSize: Dimensions.fontSizeDefault)))]),
                   const Spacer(),
-                  Image.asset(Images.parcelDeliveryman,height: 60,),
+                  AppImage(Images.parcelDeliveryman,height: 60,),
                   const SizedBox()
 
 

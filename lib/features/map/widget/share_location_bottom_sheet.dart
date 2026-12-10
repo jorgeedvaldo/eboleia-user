@@ -1,5 +1,6 @@
 import 'package:dotted_border/dotted_border.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/custom_snackbar.dart';
@@ -12,6 +13,7 @@ import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class ShareLocationBottomSheet extends StatelessWidget {
   const ShareLocationBottomSheet({super.key});
 
@@ -56,7 +58,7 @@ class ShareLocationBottomSheet extends StatelessWidget {
             ),
           ),
           // Icon
-          Image.asset(Images.mapShareLocation, height: 60, width: 60),
+          AppImage(Images.mapShareLocation, height: 60, width: 60),
           const SizedBox(height: Dimensions.paddingSizeDefault),
 
           Padding(
@@ -113,7 +115,7 @@ class ShareLocationBottomSheet extends StatelessWidget {
                       await Clipboard.setData(ClipboardData(text: rideController.tripDetails?.customerLocationUrl ?? ''));
                       customSnackBar('link_copied'.tr, isError: false);
                     },
-                    child: Center(child: Image.asset(Images.copyIcon, width: 18, height: 18, fit: BoxFit.contain, color: Theme.of(context).cardColor)),
+                    child: Center(child: AppImage(Images.copyIcon, width: 18, height: 18, fit: BoxFit.contain, color: AppColors.secondary)),
                   ),
                 ),
               ]),
@@ -164,10 +166,10 @@ class ShareLocationBottomSheet extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               spacing: Dimensions.paddingSizeSmall,
               children: [
-                Image.asset(Images.shareLocationBtn, width: 18, height: 18, color: Theme.of(context).cardColor),
+                AppImage(Images.shareLocationBtn, width: 18, height: 18, color: AppColors.secondary),
                 Text(
                   'share_location'.tr,
-                  style: textMedium.copyWith(color: Theme.of(context).cardColor),
+                  style: textMedium.copyWith(color: AppColors.secondary),
                 ),
               ],
             ),

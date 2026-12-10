@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
@@ -35,6 +36,7 @@ import 'package:ride_sharing_user_app/features/ride/controllers/ride_controller.
 import 'package:ride_sharing_user_app/common_widgets/app_bar_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/body_widget.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -263,7 +265,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Text(
                   'parcel_delivery'.tr,
                   style: textRegular.copyWith(
-                    color: Colors.white, fontSize: Dimensions.fontSizeDefault,
+                    color: AppColors.secondary, fontSize: Dimensions.fontSizeDefault,
                   ),
                 ),
               ),
@@ -277,7 +279,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         shape: BoxShape.circle,
                         color: Theme.of(context).primaryColor
                     ),
-                    child: Image.asset(Images.parcelDeliveryIcon),
+                    child: AppImage(Images.parcelDeliveryIcon),
                   ),
 
                   Positioned(right: 0,top: 0,
@@ -295,7 +297,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           child: Center(child: Text(
                             '${Get.find<ParcelController>().parcelListModel?.totalSize}',
-                            style: textRegular.copyWith(color: Theme.of(context).cardColor,fontSize: Dimensions.fontSizeSmall),
+                            style: textRegular.copyWith(color: AppColors.secondary,fontSize: Dimensions.fontSizeSmall),
                           )),
                         ),
                       ),
@@ -324,7 +326,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Text(
                   'ride_share'.tr,
                   style: textRegular.copyWith(
-                    color: Colors.white, fontSize: Dimensions.fontSizeDefault,
+                    color: AppColors.secondary, fontSize: Dimensions.fontSizeDefault,
                   ),
                 ),
               ),
@@ -338,7 +340,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         shape: BoxShape.circle,
                         color: Theme.of(context).primaryColor
                     ),
-                    child: Image.asset(Images.rideShareIcon),
+                    child: AppImage(Images.rideShareIcon),
                   ),
 
                   Positioned(right: 0,top: 0,
@@ -356,7 +358,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           child: Center(child: Text(
                             '${rideController.runningRideList?.data?.length}',
-                            style: textRegular.copyWith(color: Theme.of(context).cardColor,fontSize: Dimensions.fontSizeSmall),
+                            style: textRegular.copyWith(color: AppColors.secondary,fontSize: Dimensions.fontSizeSmall),
                           )),
                         ),
                       ),
@@ -397,7 +399,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       shape: BoxShape.circle,
                       color: Theme.of(context).primaryColor
                   ),
-                  child: Image.asset(Images.biddingIcon),
+                  child: AppImage(Images.biddingIcon),
                 ),
 
                 Positioned(right: 0,top: 6,

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'dart:io';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
@@ -196,7 +197,7 @@ class RefundDetailsWidget extends StatelessWidget {
                         ),
 
                         if((rideController.viewedTripDetails?.parcelRefund?.attachments?[index].file ?? '').contains('.mp4'))
-                          Align(alignment: Alignment.center, child: Image.asset(Images.playButtonIcon))
+                          Align(alignment: Alignment.center, child: AppImage(Images.playButtonIcon))
                       ]),
                     );
                   }

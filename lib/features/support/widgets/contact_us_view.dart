@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/svg_image_helper.dart';
@@ -8,6 +9,7 @@ import 'package:ride_sharing_user_app/features/splash/controllers/config_control
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class ContactUsView extends StatelessWidget {
   const ContactUsView({super.key});
 
@@ -59,10 +61,10 @@ class ContactUsView extends StatelessWidget {
 
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Row(children: [
-                  Image.asset(Images.call, color: Theme.of(context).primaryColor, height: 14, width: 14),
+                  AppImage(Images.call, color: Theme.of(context).accentTextColor, height: 14, width: 14),
                   const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                  Text(Get.find<ConfigController>().config!.businessContactPhone ?? '', style: textMedium.copyWith(color: Theme.of(context).primaryColor))
+                  Text(Get.find<ConfigController>().config!.businessContactPhone ?? '', style: textMedium.copyWith(color: Theme.of(context).accentTextColor))
                 ]),
 
                 Container(
@@ -72,7 +74,7 @@ class ContactUsView extends StatelessWidget {
                     boxShadow: [BoxShadow(color: Theme.of(context).hintColor.withValues(alpha: 0.1), blurRadius: 6, offset: Offset(0, 1))],
                   ),
                   padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
-                  child: Image.asset(Images.callNewIcon, height: 16, width: 16),
+                  child: AppImage(Images.callNewIcon, height: 16, width: 16),
                 )
               ])
             ]),
@@ -100,10 +102,10 @@ class ContactUsView extends StatelessWidget {
 
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                   Row(children: [
-                    Icon(Icons.email, color: Theme.of(context).primaryColor, size: 14),
+                    Icon(Icons.email, color: Theme.of(context).accentTextColor, size: 14),
                     const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                    Text(Get.find<ConfigController>().config!.businessContactEmail ?? '', style: textMedium.copyWith(color: Theme.of(context).primaryColor))
+                    Text(Get.find<ConfigController>().config!.businessContactEmail ?? '', style: textMedium.copyWith(color: Theme.of(context).accentTextColor))
                   ]),
 
                   Container(
@@ -113,7 +115,7 @@ class ContactUsView extends StatelessWidget {
                       boxShadow: [BoxShadow(color: Theme.of(context).hintColor.withValues(alpha: 0.1), blurRadius: 6, offset: Offset(0, 1))],
                     ),
                     padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
-                    child: Image.asset(Images.gmailIcon, height: 16, width: 16),
+                    child: AppImage(Images.gmailIcon, height: 16, width: 16),
                   )
                 ])
               ]),

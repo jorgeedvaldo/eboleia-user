@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:ride_sharing_user_app/common_widgets/confirmation_bottomsheet_widget.dart';
@@ -28,6 +29,7 @@ import 'package:ride_sharing_user_app/common_widgets/body_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -129,7 +131,7 @@ class ProfileScreen extends StatelessWidget {
                     onTap: () => Get.to(() => const EditProfileScreen()),
                     child: Padding(
                       padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                      child: SizedBox(width: 20,child: Image.asset(Images.editIcon)),
+                      child: SizedBox(width: 20,child: AppImage(Images.editIcon)),
                     ),
                   )))
 
@@ -261,7 +263,7 @@ class ProfileScreen extends StatelessWidget {
 
   Column _buildColumnItem(String title,String value,BuildContext context) {
     return Column(children: [
-      Text(value,style: textBold.copyWith(color: Theme.of(context).primaryColor,
+      Text(value,style: textBold.copyWith(color: Theme.of(context).accentTextColor,
         fontSize: Dimensions.fontSizeExtraLarge,
       )),
 

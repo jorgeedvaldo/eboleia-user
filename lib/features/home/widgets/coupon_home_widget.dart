@@ -1,6 +1,6 @@
 import 'package:dotted_line/dotted_line.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/coupon/controllers/coupon_controller.dart';
 import 'package:ride_sharing_user_app/features/home/widgets/coupon_home_shimmer.dart';
@@ -10,6 +10,8 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/helper/text_scale_helper.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class HomeCouponWidget extends StatelessWidget {
   const HomeCouponWidget({super.key});
 
@@ -33,7 +35,7 @@ class HomeCouponWidget extends StatelessWidget {
                 onTap: () => Get.to(() => MyOfferScreen(isCoupon: true, fromDashboard: true)),
                 child: Text('see_all'.tr,style: textRegular.copyWith(
                   color: Get.isDarkMode ?
-                  Theme.of(context).primaryColor :
+                  Theme.of(context).accentTextColor :
                   Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha:0.75),
                 )),
               ),
@@ -95,7 +97,7 @@ class HomeCouponWidget extends StatelessWidget {
                           couponController.customerAppliedCoupon(couponController.couponModel!.data![index].id!, index);
                         },
                         child: couponController.couponModel!.data![index].isLoading ?
-                        SpinKitCircle(color: Theme.of(context).primaryColor.withValues(alpha:0.50), size: 40.0) :
+                        AppLoader(size: 32) :
                         Container(
                           padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall,horizontal: Dimensions.paddingSizeSmall),
                           decoration: BoxDecoration(
@@ -108,7 +110,7 @@ class HomeCouponWidget extends StatelessWidget {
                               color: Get.isDarkMode ?
                               Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha:0.9) :
                               couponController.couponModel!.data![index].isApplied! ?
-                              Theme.of(context).primaryColor : Theme.of(context).cardColor,
+                              Theme.of(context).accentTextColor : AppColors.secondary,
                             ),
                           ),
                         ) ,

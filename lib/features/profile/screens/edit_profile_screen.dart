@@ -12,6 +12,7 @@ import 'package:ride_sharing_user_app/common_widgets/app_bar_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/body_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class EditProfileScreen extends StatefulWidget {
   final bool fromLogin;
   const EditProfileScreen({super.key,  this.fromLogin = false});
@@ -78,7 +79,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           child: Container(
                             decoration: BoxDecoration(color: Theme.of(context).primaryColor, shape: BoxShape.circle),
                             padding: const EdgeInsets.all(5),
-                            child: const Icon(Icons.camera_enhance_rounded, color: Colors.white,size: 13),
+                            child: const Icon(Icons.camera_enhance_rounded, color: AppColors.secondary,size: 13),
                           ),
                         )
                       ]),

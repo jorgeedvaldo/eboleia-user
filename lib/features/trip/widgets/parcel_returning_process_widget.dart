@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/swipable_button_widget/slider_button_widget.dart';
 import 'package:ride_sharing_user_app/features/ride/controllers/ride_controller.dart';
@@ -10,6 +11,7 @@ import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class ParcelReturningProcessWidget extends StatelessWidget {
   const ParcelReturningProcessWidget({super.key});
 
@@ -49,7 +51,7 @@ class ParcelReturningProcessWidget extends StatelessWidget {
           const SizedBox(height: Dimensions.paddingSizeDefault),
 
           rideController.isStatusUpdating ?
-          SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0) :
+          AppLoader(size: 32) :
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
             child: Center(child: SliderButton(
@@ -62,7 +64,7 @@ class ParcelReturningProcessWidget extends StatelessWidget {
                   }
                 });
               },
-              label: Text('parcel_received'.tr,style: TextStyle(color: Theme.of(context).primaryColor)),
+              label: Text('parcel_received'.tr,style: TextStyle(color: Theme.of(context).accentTextColor)),
               dismissThresholds: 0.5, dismissible: false, shimmer: false,
               width: 1170, height: 40, buttonSize: 40, radius: 20,
               icon: Center(child: Container(
@@ -107,7 +109,7 @@ Widget parcelReceivedDialog(BuildContext context){
                 borderRadius: BorderRadius.circular(50),
               ),
               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-              child: Image.asset(
+              child: AppImage(
                 Images.crossIcon,
                 height: Dimensions.paddingSizeSmall,
                 width: Dimensions.paddingSizeSmall,
@@ -116,14 +118,14 @@ Widget parcelReceivedDialog(BuildContext context){
             )),
           ),
 
-          Image.asset(Images.parcelReturnSuccessIcon,height: 80,width: 80),
+          AppImage(Images.parcelReturnSuccessIcon,height: 80,width: 80),
           const SizedBox(height: Dimensions.paddingSizeDefault),
 
           Padding(
             padding: EdgeInsets.symmetric(horizontal: Get.width * 0.2),
             child: Text(
               'your_parcel_returned_successfully'.tr,
-              style: textSemiBold.copyWith(color: Theme.of(context).primaryColor),
+              style: textSemiBold.copyWith(color: Theme.of(context).accentTextColor),
               textAlign: TextAlign.center,
             ),
           ),

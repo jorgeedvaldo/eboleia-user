@@ -1,0 +1,164 @@
+/// eBoleia icon set (assets/icons, Font Awesome Free based, CC BY 4.0).
+/// Each icon exists in black, yellow and white; [black], [yellow] and [white] build the path.
+abstract final class AppIcons {
+  static const String blackRoot = 'assets/icons/black/';
+  static String black(String category, String name) => 'assets/icons/black/$category/$name.svg';
+  static String yellow(String category, String name) => 'assets/icons/yellow/$category/$name.svg';
+  static String white(String category, String name) => 'assets/icons/white/$category/$name.svg';
+
+  // auth
+  static const String authCall = 'assets/icons/black/auth/call.svg';
+  static const String authCamera = 'assets/icons/black/auth/camera.svg';
+  static const String authChangePassword = 'assets/icons/black/auth/change_password.svg';
+  static const String authEdit = 'assets/icons/black/auth/edit.svg';
+  static const String authEmail = 'assets/icons/black/auth/email.svg';
+  static const String authEye = 'assets/icons/black/auth/eye.svg';
+  static const String authEyeOff = 'assets/icons/black/auth/eye_off.svg';
+  static const String authIdentity = 'assets/icons/black/auth/identity.svg';
+  static const String authLock = 'assets/icons/black/auth/lock.svg';
+  static const String authPassword = 'assets/icons/black/auth/password.svg';
+  static const String authPerson = 'assets/icons/black/auth/person.svg';
+  static const String authUpload = 'assets/icons/black/auth/upload.svg';
+  static const String authVerification = 'assets/icons/black/auth/verification.svg';
+  // brands
+  static const String brandsApple = 'assets/icons/black/brands/apple.svg';
+  static const String brandsFacebook = 'assets/icons/black/brands/facebook.svg';
+  static const String brandsGoogle = 'assets/icons/black/brands/google.svg';
+  // communication
+  static const String communicationAttachment = 'assets/icons/black/communication/attachment.svg';
+  static const String communicationCameraImage = 'assets/icons/black/communication/camera_image.svg';
+  static const String communicationCameraVideo = 'assets/icons/black/communication/camera_video.svg';
+  static const String communicationCopy = 'assets/icons/black/communication/copy.svg';
+  static const String communicationDelete = 'assets/icons/black/communication/delete.svg';
+  static const String communicationDownload = 'assets/icons/black/communication/download.svg';
+  static const String communicationFile = 'assets/icons/black/communication/file.svg';
+  static const String communicationFileDoc = 'assets/icons/black/communication/file_doc.svg';
+  static const String communicationFileImage = 'assets/icons/black/communication/file_image.svg';
+  static const String communicationFilePdf = 'assets/icons/black/communication/file_pdf.svg';
+  static const String communicationFileXls = 'assets/icons/black/communication/file_xls.svg';
+  static const String communicationFolder = 'assets/icons/black/communication/folder.svg';
+  static const String communicationGallery = 'assets/icons/black/communication/gallery.svg';
+  static const String communicationMessage = 'assets/icons/black/communication/message.svg';
+  static const String communicationMicrophone = 'assets/icons/black/communication/microphone.svg';
+  static const String communicationPlay = 'assets/icons/black/communication/play.svg';
+  static const String communicationSendMessage = 'assets/icons/black/communication/send_message.svg';
+  static const String communicationShare = 'assets/icons/black/communication/share.svg';
+  static const String communicationSupport = 'assets/icons/black/communication/support.svg';
+  static const String communicationVideo = 'assets/icons/black/communication/video.svg';
+  static const String communicationVolume = 'assets/icons/black/communication/volume.svg';
+  // empty
+  static const String emptyNoCoupon = 'assets/icons/black/empty/no_coupon.svg';
+  static const String emptyNoData = 'assets/icons/black/empty/no_data.svg';
+  static const String emptyNoDiscount = 'assets/icons/black/empty/no_discount.svg';
+  static const String emptyNoLocation = 'assets/icons/black/empty/no_location.svg';
+  static const String emptyNoMessage = 'assets/icons/black/empty/no_message.svg';
+  static const String emptyNoNotification = 'assets/icons/black/empty/no_notification.svg';
+  static const String emptyNoPoint = 'assets/icons/black/empty/no_point.svg';
+  static const String emptyNoTransaction = 'assets/icons/black/empty/no_transaction.svg';
+  static const String emptyNoTrip = 'assets/icons/black/empty/no_trip.svg';
+  // location
+  static const String locationAddLocation = 'assets/icons/black/location/add_location.svg';
+  static const String locationCurrentLocation = 'assets/icons/black/location/current_location.svg';
+  static const String locationDestination = 'assets/icons/black/location/destination.svg';
+  static const String locationFrom = 'assets/icons/black/location/from.svg';
+  static const String locationHomeAddress = 'assets/icons/black/location/home_address.svg';
+  static const String locationLocation = 'assets/icons/black/location/location.svg';
+  static const String locationMap = 'assets/icons/black/location/map.svg';
+  static const String locationOffice = 'assets/icons/black/location/office.svg';
+  static const String locationOtherAddress = 'assets/icons/black/location/other_address.svg';
+  static const String locationPickLocation = 'assets/icons/black/location/pick_location.svg';
+  static const String locationShareLocation = 'assets/icons/black/location/share_location.svg';
+  static const String locationTargetLocation = 'assets/icons/black/location/target_location.svg';
+  static const String locationTrafficOffline = 'assets/icons/black/location/traffic_offline.svg';
+  static const String locationTrafficOnline = 'assets/icons/black/location/traffic_online.svg';
+  // mobility
+  static const String mobilityBidding = 'assets/icons/black/mobility/bidding.svg';
+  static const String mobilityBike = 'assets/icons/black/mobility/bike.svg';
+  static const String mobilityBikeTop = 'assets/icons/black/mobility/bike_top.svg';
+  static const String mobilityBus = 'assets/icons/black/mobility/bus.svg';
+  static const String mobilityCalendar = 'assets/icons/black/mobility/calendar.svg';
+  static const String mobilityCancelRide = 'assets/icons/black/mobility/cancel_ride.svg';
+  static const String mobilityCar = 'assets/icons/black/mobility/car.svg';
+  static const String mobilityCarTop = 'assets/icons/black/mobility/car_top.svg';
+  static const String mobilityClock = 'assets/icons/black/mobility/clock.svg';
+  static const String mobilityDelivery = 'assets/icons/black/mobility/delivery.svg';
+  static const String mobilityDeliveryman = 'assets/icons/black/mobility/deliveryman.svg';
+  static const String mobilityDistance = 'assets/icons/black/mobility/distance.svg';
+  static const String mobilityDriver = 'assets/icons/black/mobility/driver.svg';
+  static const String mobilityFare = 'assets/icons/black/mobility/fare.svg';
+  static const String mobilityFindRider = 'assets/icons/black/mobility/find_rider.svg';
+  static const String mobilityParcel = 'assets/icons/black/mobility/parcel.svg';
+  static const String mobilityPlane = 'assets/icons/black/mobility/plane.svg';
+  static const String mobilityRideShare = 'assets/icons/black/mobility/ride_share.svg';
+  static const String mobilityRoad = 'assets/icons/black/mobility/road.svg';
+  static const String mobilityRoute = 'assets/icons/black/mobility/route.svg';
+  static const String mobilityScheduleTrip = 'assets/icons/black/mobility/schedule_trip.svg';
+  static const String mobilityTaxi = 'assets/icons/black/mobility/taxi.svg';
+  static const String mobilityTicket = 'assets/icons/black/mobility/ticket.svg';
+  static const String mobilityWaiting = 'assets/icons/black/mobility/waiting.svg';
+  // navigation
+  static const String navigationActivity = 'assets/icons/black/navigation/activity.svg';
+  static const String navigationBack = 'assets/icons/black/navigation/back.svg';
+  static const String navigationCheck = 'assets/icons/black/navigation/check.svg';
+  static const String navigationChevronDown = 'assets/icons/black/navigation/chevron_down.svg';
+  static const String navigationChevronRight = 'assets/icons/black/navigation/chevron_right.svg';
+  static const String navigationClose = 'assets/icons/black/navigation/close.svg';
+  static const String navigationFilter = 'assets/icons/black/navigation/filter.svg';
+  static const String navigationForward = 'assets/icons/black/navigation/forward.svg';
+  static const String navigationHome = 'assets/icons/black/navigation/home.svg';
+  static const String navigationLogout = 'assets/icons/black/navigation/logout.svg';
+  static const String navigationMenu = 'assets/icons/black/navigation/menu.svg';
+  static const String navigationMinus = 'assets/icons/black/navigation/minus.svg';
+  static const String navigationMore = 'assets/icons/black/navigation/more.svg';
+  static const String navigationNotification = 'assets/icons/black/navigation/notification.svg';
+  static const String navigationPlus = 'assets/icons/black/navigation/plus.svg';
+  static const String navigationProfile = 'assets/icons/black/navigation/profile.svg';
+  static const String navigationRefresh = 'assets/icons/black/navigation/refresh.svg';
+  static const String navigationSearch = 'assets/icons/black/navigation/search.svg';
+  static const String navigationSettings = 'assets/icons/black/navigation/settings.svg';
+  // payment
+  static const String paymentAddFund = 'assets/icons/black/payment/add_fund.svg';
+  static const String paymentAward = 'assets/icons/black/payment/award.svg';
+  static const String paymentBonus = 'assets/icons/black/payment/bonus.svg';
+  static const String paymentCard = 'assets/icons/black/payment/card.svg';
+  static const String paymentCash = 'assets/icons/black/payment/cash.svg';
+  static const String paymentCoupon = 'assets/icons/black/payment/coupon.svg';
+  static const String paymentDiscount = 'assets/icons/black/payment/discount.svg';
+  static const String paymentEarnings = 'assets/icons/black/payment/earnings.svg';
+  static const String paymentLevel = 'assets/icons/black/payment/level.svg';
+  static const String paymentLoyalty = 'assets/icons/black/payment/loyalty.svg';
+  static const String paymentPaymentVoucher = 'assets/icons/black/payment/payment_voucher.svg';
+  static const String paymentReferral = 'assets/icons/black/payment/referral.svg';
+  static const String paymentRefund = 'assets/icons/black/payment/refund.svg';
+  static const String paymentTransaction = 'assets/icons/black/payment/transaction.svg';
+  static const String paymentWallet = 'assets/icons/black/payment/wallet.svg';
+  // preferences
+  static const String preferencesDarkTheme = 'assets/icons/black/preferences/dark_theme.svg';
+  static const String preferencesFavorite = 'assets/icons/black/preferences/favorite.svg';
+  static const String preferencesGood = 'assets/icons/black/preferences/good.svg';
+  static const String preferencesLanguage = 'assets/icons/black/preferences/language.svg';
+  static const String preferencesLightTheme = 'assets/icons/black/preferences/light_theme.svg';
+  static const String preferencesLovely = 'assets/icons/black/preferences/lovely.svg';
+  static const String preferencesNotGood = 'assets/icons/black/preferences/not_good.svg';
+  static const String preferencesRain = 'assets/icons/black/preferences/rain.svg';
+  static const String preferencesReview = 'assets/icons/black/preferences/review.svg';
+  static const String preferencesSatisfied = 'assets/icons/black/preferences/satisfied.svg';
+  static const String preferencesSuperb = 'assets/icons/black/preferences/superb.svg';
+  static const String preferencesUmbrella = 'assets/icons/black/preferences/umbrella.svg';
+  // safety
+  static const String safetyAlarm = 'assets/icons/black/safety/alarm.svg';
+  static const String safetyEmergency = 'assets/icons/black/safety/emergency.svg';
+  static const String safetyFailed = 'assets/icons/black/safety/failed.svg';
+  static const String safetyInfo = 'assets/icons/black/safety/info.svg';
+  static const String safetyMaintenance = 'assets/icons/black/safety/maintenance.svg';
+  static const String safetyOngoing = 'assets/icons/black/safety/ongoing.svg';
+  static const String safetyPrivacy = 'assets/icons/black/safety/privacy.svg';
+  static const String safetyReturn = 'assets/icons/black/safety/return.svg';
+  static const String safetySelected = 'assets/icons/black/safety/selected.svg';
+  static const String safetyShield = 'assets/icons/black/safety/shield.svg';
+  static const String safetyShieldCheck = 'assets/icons/black/safety/shield_check.svg';
+  static const String safetySuccess = 'assets/icons/black/safety/success.svg';
+  static const String safetyTerms = 'assets/icons/black/safety/terms.svg';
+  static const String safetyUpdate = 'assets/icons/black/safety/update.svg';
+  static const String safetyWarning = 'assets/icons/black/safety/warning.svg';
+}

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:ride_sharing_user_app/common_widgets/confirmation_bottomsheet_widget.dart';
@@ -13,6 +14,7 @@ import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/features/address/domain/models/address_model.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class MyAddressScreen extends StatefulWidget {
   const MyAddressScreen({super.key});
 
@@ -34,22 +36,22 @@ class _MyAddressScreenState extends State<MyAddressScreen> {
       top: false,
       child: Scaffold(
 
-          appBar:AppBar(title: Text('my_address'.tr, style: textRegular.copyWith(
+          appBar:AppBar(title: Text('my_address'.tr, style: textBold.copyWith(
               fontSize: Dimensions.fontSizeLarge,
-              color: Colors.white), maxLines: 1,textAlign: TextAlign.start, overflow: TextOverflow.ellipsis),
+              color: Theme.of(context).onHeaderColor), maxLines: 1,textAlign: TextAlign.start, overflow: TextOverflow.ellipsis),
               backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               toolbarHeight: 90,
               automaticallyImplyLeading: false,
               excludeHeaderSemantics: true,
               titleSpacing: 0,
               leading: IconButton(tooltip: 'back'.tr, icon: const Icon(Icons.arrow_back),
-                color: Colors.white, onPressed: () => Get.back(),),),
+                color: Theme.of(context).onHeaderColor, onPressed: () => Get.back(),),),
 
 
           body: Container(height: Get.height,
               width: Dimensions.webMaxWidth,
               decoration:  BoxDecoration(borderRadius: const BorderRadius.only(
-                  topRight: Radius.circular(25), topLeft: Radius.circular(25)),
+                  topRight: Radius.circular(24), topLeft: Radius.circular(24)),
                   color: Theme.of(context).cardColor),
             child: GetBuilder<AddressController>(builder: (addressController) {
               return addressController.addressList != null ? addressController.addressList!.isNotEmpty ? Column(
@@ -65,13 +67,13 @@ class _MyAddressScreenState extends State<MyAddressScreen> {
                     ),
                   ),
                 ],
-              ) : const NoDataWidget(title: 'no_address_found',) : Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0,));
+              ) : const NoDataWidget(title: 'no_address_found',) : Center(child: const AppLoader(size: 32));
             }),
           ),
 
         floatingActionButton: FloatingActionButton(
           backgroundColor: Theme.of(context).cardColor,
-          child: Icon(Icons.add_circle, color: Theme.of(context).primaryColor,size: Dimensions.iconSizeExtraLarge,),
+          child: Icon(Icons.add_circle, color: Theme.of(context).accentTextColor,size: Dimensions.iconSizeExtraLarge,),
           onPressed: () {
             Get.to(() =>  const AddNewAddress());
           }
@@ -97,10 +99,10 @@ class AddressCard extends StatelessWidget {
             Container(decoration: BoxDecoration(borderRadius: BorderRadius.circular(100),
               border: Border.all(color: Theme.of(context).hintColor.withValues(alpha:0.5))),
               child: Padding(padding: const EdgeInsets.all(8.0),
-                child: SizedBox(width: Dimensions.iconSizeLarge, child: Image.asset(
+                child: SizedBox(width: Dimensions.iconSizeLarge, child: AppImage(
                   address.addressLabel == 'home' ? Images.homeIcon : address.addressLabel == 'office'
                       ? Images.workIcon: Images.otherIcon,
-                  color: Get.find<ThemeController>().darkTheme ? Theme.of(context).primaryColor : Theme.of(context).hintColor,
+                  color: Get.find<ThemeController>().darkTheme ? Theme.of(context).accentTextColor : Theme.of(context).hintColor,
                 )),
               ),
             ),
@@ -108,7 +110,7 @@ class AddressCard extends StatelessWidget {
             Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(address.addressLabel!.tr,
-                  style: textBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor)),
+                  style: textBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).accentTextColor)),
                 Text(address.address!),
               ]),
             )),
@@ -116,7 +118,7 @@ class AddressCard extends StatelessWidget {
             IconTapTarget(semanticLabel: 'edit'.tr,
               onTap: ()=> Get.to(() =>  AddNewAddress(address: address)),
               child: SizedBox(width: Dimensions.iconSizeLarge,
-                child: Image.asset(Images.editIcon)),
+                child: AppImage(Images.editIcon)),
             ),
             const SizedBox(width: Dimensions.paddingSizeDefault),
 
@@ -133,7 +135,7 @@ class AddressCard extends StatelessWidget {
               ));
 
             },
-              child: SizedBox(width: Dimensions.iconSizeLarge, child: Image.asset(Images.delete))),
+              child: SizedBox(width: Dimensions.iconSizeLarge, child: AppImage(Images.delete))),
 
           ]),
         ),

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
@@ -9,6 +10,7 @@ import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class SafetyAlertDelayWidget extends StatelessWidget {
   const SafetyAlertDelayWidget({super.key});
 
@@ -38,11 +40,11 @@ class SafetyAlertDelayWidget extends StatelessWidget {
                     borderRadius: BorderRadius.circular(50),
                   ),
                   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                  child: Image.asset(Images.crossIcon,height: 10,width: 10,color: Get.isDarkMode ? Colors.white : null),
+                  child: AppImage(Images.crossIcon,height: 10,width: 10,color: Get.isDarkMode ? Colors.white : null),
                 ),
               ),
             ),
-            Image.asset(Images.safetyAlarmIcon,height: 70,width: 70),
+            AppImage(Images.safetyAlarmIcon,height: 70,width: 70),
 
             Text('safety_check_in'.tr,style: textSemiBold),
 
@@ -68,7 +70,7 @@ class SafetyAlertDelayWidget extends StatelessWidget {
 
             ButtonWidget(
               buttonText: 'skip_for_now'.tr,
-              textColor: Theme.of(context).primaryColor,
+              textColor: Theme.of(context).accentTextColor,
               onPressed: () => Get.back(),
               backgroundColor: Theme.of(context).cardColor,
               borderColor: Theme.of(context).primaryColor,

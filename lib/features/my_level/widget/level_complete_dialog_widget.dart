@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/helper/price_converter.dart';
@@ -33,7 +34,7 @@ class LevelCompleteDialogWidget extends StatelessWidget {
               ),
               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
               margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-              child: Image.asset(
+              child: AppImage(
                 Images.crossIcon,
                 height: Dimensions.paddingSizeSmall,
                 width: Dimensions.paddingSizeSmall,
@@ -51,7 +52,7 @@ class LevelCompleteDialogWidget extends StatelessWidget {
                 )),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                Image.asset(Images.levelUpAwardIcon, height: 70, width: 70),
+                AppImage(Images.levelUpAwardIcon, height: 70, width: 70),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 if(rewardType == 'wallet' || rewardType == 'loyalty_points')...[

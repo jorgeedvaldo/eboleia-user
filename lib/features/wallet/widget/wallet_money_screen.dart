@@ -1,5 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:ride_sharing_user_app/features/wallet/widget/transaction_card_widget.dart';
@@ -18,6 +19,7 @@ import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class WalletMoneyScreen extends StatefulWidget {
   const WalletMoneyScreen({super.key});
   @override
@@ -93,7 +95,7 @@ class _WalletMoneyScreenState extends State<WalletMoneyScreen> {
                     Row(children: [
                       Spacer(),
 
-                      Image.asset(Images.addFundBonusImage, height: 100, width: 150)
+                      AppImage(Images.addFundBonusImage, height: 100, width: 150)
                     ]),
                   ]),
                 ),
@@ -144,7 +146,7 @@ class _WalletMoneyScreenState extends State<WalletMoneyScreen> {
                       shape: BoxShape.circle,
                       border: Border.all(color: Theme.of(context).primaryColor)
                   ),
-                  child: Icon(Icons.filter_list_sharp, color: Theme.of(context).primaryColor,size: 16),
+                  child: Icon(Icons.filter_list_sharp, color: Theme.of(context).accentTextColor,size: 16),
                 ),
               )
             ],

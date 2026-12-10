@@ -6,6 +6,8 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 class PagerContent extends StatelessWidget {
   const PagerContent({super.key, required this.image, required this.text1, required this.text2, required this.text3, required this.text4, required this.index});
   final String image;
@@ -29,10 +31,10 @@ class PagerContent extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraLarge),
               child: RichText(text: TextSpan(
                   children: [
-                    TextSpan(text: text1, style: textMedium.copyWith(fontSize: Dimensions.fontSizeThirty, color: Theme.of(context).primaryColor)),
-                    TextSpan(text: text2, style: textMedium.copyWith(fontSize: Dimensions.fontSizeThirty, color: Theme.of(context).textTheme.bodyMedium?.color)),
-                    TextSpan(text: text3, style: textMedium.copyWith(fontSize: Dimensions.fontSizeThirty, color: Theme.of(context).primaryColor)),
-                    TextSpan(text: text4, style: textMedium.copyWith(fontSize: Dimensions.fontSizeThirty, color: Theme.of(context).textTheme.bodyMedium?.color)),
+                    TextSpan(text: text1, style: textBold.copyWith(fontSize: 28, height: 1.25, color: Theme.of(context).accentTextColor)),
+                    TextSpan(text: text2, style: textRegular.copyWith(fontSize: 28, height: 1.25, color: Theme.of(context).textTheme.bodyMedium?.color)),
+                    TextSpan(text: text3, style: textBold.copyWith(fontSize: 28, height: 1.25, color: Theme.of(context).accentTextColor)),
+                    TextSpan(text: text4, style: textRegular.copyWith(fontSize: 28, height: 1.25, color: Theme.of(context).textTheme.bodyMedium?.color)),
                   ]
               ))
             ),
@@ -73,7 +75,7 @@ class PagerContent extends StatelessWidget {
                      snapshot.data!
                  );
                }
-               return const SizedBox(height: 150, child: Center(child: CircularProgressIndicator()));
+               return const SizedBox(height: 150, child: Center(child: AppLoader()));
              }
          ),
          const SizedBox(height: Dimensions.paddingSizeExtraLarge),
@@ -82,10 +84,10 @@ class PagerContent extends StatelessWidget {
            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraLarge),
            child: RichText(text: TextSpan(
                children: [
-                 TextSpan(text: text1, style: textMedium.copyWith(fontSize: Dimensions.fontSizeThirty, color: Theme.of(context).primaryColor)),
-                 TextSpan(text: text2, style: textMedium.copyWith(fontSize: Dimensions.fontSizeThirty, color: Theme.of(context).textTheme.bodyMedium?.color)),
-                 TextSpan(text: text3, style: textMedium.copyWith(fontSize: Dimensions.fontSizeThirty, color: Theme.of(context).primaryColor)),
-                 TextSpan(text: text4, style: textMedium.copyWith(fontSize: Dimensions.fontSizeThirty, color: Theme.of(context).textTheme.bodyMedium?.color)),
+                 TextSpan(text: text1, style: textBold.copyWith(fontSize: 28, height: 1.25, color: Theme.of(context).accentTextColor)),
+                 TextSpan(text: text2, style: textRegular.copyWith(fontSize: 28, height: 1.25, color: Theme.of(context).textTheme.bodyMedium?.color)),
+                 TextSpan(text: text3, style: textBold.copyWith(fontSize: 28, height: 1.25, color: Theme.of(context).accentTextColor)),
+                 TextSpan(text: text4, style: textRegular.copyWith(fontSize: 28, height: 1.25, color: Theme.of(context).textTheme.bodyMedium?.color)),
                ]
            )),
          ),

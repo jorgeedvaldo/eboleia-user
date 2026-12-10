@@ -1,6 +1,6 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/auth/domain/models/sign_up_body.dart';
 import 'package:ride_sharing_user_app/features/auth/domain/models/social_log_in_body.dart';
@@ -94,10 +94,10 @@ class _OtpSignUpScreenState extends State<OtpSignupScreen> {
       
             Flexible(child: Container(
               decoration: BoxDecoration(
-                    color: Theme.of(context).hintColor.withValues(alpha: 0.1),
+                    color: Colors.transparent,
                     borderRadius: BorderRadius.circular(Dimensions.paddingSizeDefault)
                 ),
-              padding: EdgeInsets.all(Dimensions.paddingSizeDefault).copyWith(top: 0),
+              padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
               margin: EdgeInsets.all(Dimensions.paddingSizeDefault),
               child: SingleChildScrollView(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -182,10 +182,9 @@ class _OtpSignUpScreenState extends State<OtpSignupScreen> {
               return Padding(
                 padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                 child: authController.isLoading
-                    ? Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0))
+                    ? Center(child: const AppLoader(size: 32))
                     : ButtonWidget(
                   buttonText: 'done'.tr,
-                  radius: 50,
                   onPressed: () {
                     final String fName = fNameController.text.trim();
       

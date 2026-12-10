@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class SavedAndRecentItem extends StatelessWidget {
   final String title;
   final String icon;
@@ -15,7 +17,7 @@ class SavedAndRecentItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Padding(padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-        child: Text(title.tr, style: textMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge))),
+        child: Text(title.tr, style: textMedium.copyWith(color: Theme.of(context).accentTextColor, fontSize: Dimensions.fontSizeLarge))),
 
       GestureDetector(onTap: onTap,
         child: Padding(padding: const EdgeInsets.fromLTRB(Dimensions.paddingSizeDefault, 0,
@@ -27,13 +29,13 @@ class SavedAndRecentItem extends StatelessWidget {
               decoration: BoxDecoration(color: Theme.of(context).hintColor.withValues(alpha:.08),
                   borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall)),
               child: SizedBox(width: Dimensions.iconSizeMedium,
-                  child: Image.asset(icon, color: Theme.of(context).primaryColor))),
+                  child: AppImage(icon, color: Theme.of(context).accentTextColor))),
             const SizedBox(width: Dimensions.paddingSizeSmall,),
 
 
 
             Column(crossAxisAlignment: CrossAxisAlignment.start,
-              children: [Text(subTitle.tr, style: textRegular.copyWith(color: Theme.of(context).primaryColor),),
+              children: [Text(subTitle.tr, style: textRegular.copyWith(color: Theme.of(context).accentTextColor),),
                 isSeeMore?
                 Padding(padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
                   child: Container(padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall,

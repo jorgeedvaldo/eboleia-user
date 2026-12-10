@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/date_converter.dart';
 import 'package:ride_sharing_user_app/helper/price_converter.dart';
@@ -22,7 +23,7 @@ class TransactionCard extends StatelessWidget {
             return Column(children: [
               Padding(padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
                 child: Row(children: [
-                  Image.asset(
+                  AppImage(
                     Images.myEarnIcon,
                     height: Dimensions.paddingSizeExtraLarge,
                     width: Dimensions.paddingSizeExtraLarge,

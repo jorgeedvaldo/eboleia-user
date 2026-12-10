@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/custom_pop_scope_widget.dart';
 import 'package:ride_sharing_user_app/features/message/widget/message_bubble.dart';
@@ -21,6 +22,8 @@ import 'dart:math' as math;
 import 'package:ride_sharing_user_app/helper/text_scale_helper.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class MessageScreen extends StatefulWidget {
   final String channelId;
   final String tripId;
@@ -120,7 +123,7 @@ class _MessageScreenState extends State<MessageScreen> {
                         return Center(child: Padding(
                           padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                           child: _isPaginating ?
-                          SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0) :
+                          AppLoader(size: 32) :
                           InkWell(
                             onTap: _loadNextPage,
                             child: Container(
@@ -129,7 +132,7 @@ class _MessageScreenState extends State<MessageScreen> {
                                 borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                 color: Theme.of(context).primaryColor,
                               ),
-                              child: Text('view_more'.tr, style: textMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Colors.white)),
+                              child: Text('view_more'.tr, style: textMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: AppColors.secondary)),
                             ),
                           ),
                         ));
@@ -240,7 +243,7 @@ class _MessageScreenState extends State<MessageScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                           child: IconTapTarget(semanticLabel: 'attach_image'.tr,
                             onTap: () => messageController.pickMultipleImage(false),
-                            child: Image.asset(
+                            child: AppImage(
                               Images.pickImage, color: Theme.of(context).textTheme.bodyMedium?.color,
                             ),
                           ),
@@ -265,17 +268,17 @@ class _MessageScreenState extends State<MessageScreen> {
                       margin: EdgeInsetsDirectional.only(bottom: Dimensions.paddingSizeDefault, end: Dimensions.paddingSizeDefault),
                       padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                       child: messageController.isSending ?
-                      SpinKitCircle(color: showMicButton ? Theme.of(context).primaryColor : Theme.of(context).cardColor, size: 20) :
+                      AppLoader(size: 20, strokeWidth: 2.5) :
                       messageController.isImagePicked ?
-                      SpinKitCircle(color: showMicButton ? Theme.of(context).primaryColor : Theme.of(context).primaryColor, size: 20) :
+                      AppLoader(size: 20, strokeWidth: 2.5) :
                       showMicButton ?
                       IconTapTarget(semanticLabel: 'record_voice_message'.tr,
                         onTap: () => messageController.startVoiceRecording(),
-                        child: Image.asset(
+                        child: AppImage(
                           Images.microphone,
                           width: Dimensions.iconSizeMedium,
                           height: Dimensions.iconSizeMedium,
-                          color: Theme.of(context).primaryColor,
+                          color: Theme.of(context).accentTextColor,
                         ),
                       ) :
                       IconTapTarget(semanticLabel: 'send'.tr,
@@ -295,7 +298,7 @@ class _MessageScreenState extends State<MessageScreen> {
                           transform: Get.find<LocalizationController>().isLtr ?
                           Matrix4.rotationY(0) :
                           Matrix4.rotationY(math.pi),
-                          child: Image.asset(
+                          child: AppImage(
                             Images.sendMessage,
                             width: Dimensions.iconSizeMedium,
                             height: Dimensions.iconSizeMedium,
@@ -368,7 +371,7 @@ class _VoiceRecordingRow extends StatelessWidget {
           builder: (messageController) => Row(children: [
             Text(
               _formatDuration(messageController.recordDuration),
-              style: textMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeDefault),
+              style: textMedium.copyWith(color: Theme.of(context).accentTextColor, fontSize: Dimensions.fontSizeDefault),
             ),
             const SizedBox(width: Dimensions.paddingSizeSmall),
             Expanded(child: _VoiceWaveform(amplitudes: messageController.voiceAmplitudes, color: Theme.of(context).primaryColor)),
@@ -389,11 +392,11 @@ class _VoiceRecordingRow extends StatelessWidget {
           child: Transform(
             alignment: Alignment.center,
             transform: Get.find<LocalizationController>().isLtr ? Matrix4.rotationY(0) : Matrix4.rotationY(math.pi),
-            child: Image.asset(
+            child: AppImage(
               Images.sendMessage,
               width: Dimensions.iconSizeMedium,
               height: Dimensions.iconSizeMedium,
-              color: Theme.of(context).cardColor,
+              color: AppColors.secondary,
             ),
           ),
         ),

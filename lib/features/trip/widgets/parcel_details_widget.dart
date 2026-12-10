@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
@@ -95,7 +96,7 @@ class ParcelDetailsWidget extends StatelessWidget {
 
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Flexible(child: Row(children: [
-              Image.asset(Images.profileMyWallet,height: 15,width: 15, color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7)),
+              AppImage(Images.profileMyWallet,height: 15,width: 15, color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7)),
               const SizedBox(width: Dimensions.paddingSizeSmall),
 
               Flexible(child: Text('payment'.tr,style: textRegular.copyWith(color: Theme.of(context).textTheme.bodyMedium?.color, fontSize: Dimensions.fontSizeSmall)))
@@ -160,8 +161,7 @@ class _ParcelTrackWidget extends StatelessWidget {
           ButtonWidget(
             fontSize: Dimensions.fontSizeSmall,
             buttonText: 'track_now'.tr,
-            width: 80, height: 32,
-            onPressed: ()=> launchUrl(Uri.parse(_getParcelTrackUrl(tripDetails.refId))),
+            width: 80, onPressed: ()=> launchUrl(Uri.parse(_getParcelTrackUrl(tripDetails.refId))),
           ),
         ]),
       ),

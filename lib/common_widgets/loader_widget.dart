@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 
 class LoaderWidget extends StatelessWidget {
@@ -8,12 +8,13 @@ class LoaderWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(child: Container(
-        height: 100,
-        width: 100,
+        height: 88,
+        width: 88,
         decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
-            borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
+            border: Border.all(color: Theme.of(context).dividerColor),
+            borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
         alignment: Alignment.center,
-        child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0,)));
+        child: const AppLoader()));
   }
 }

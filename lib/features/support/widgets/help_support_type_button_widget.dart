@@ -5,6 +5,7 @@ import 'package:ride_sharing_user_app/features/support/controllers/help_support_
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class HelpSupportTypeButtonWidget extends StatelessWidget {
   final int index;
   final String profileTypeName;
@@ -40,7 +41,7 @@ class HelpSupportTypeButtonWidget extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: textSemiBold.copyWith(
                       color : index == supportController.currentTabIndex ?
-                      Colors.white:
+                      AppColors.secondary:
                       Theme.of(context).hintColor.withValues(alpha:.65), fontSize: Dimensions.fontSizeLarge),
                 ),
               ),

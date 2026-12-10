@@ -1,6 +1,6 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
@@ -17,6 +17,7 @@ import 'package:ride_sharing_user_app/features/splash/controllers/config_control
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/custom_text_field.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
 
@@ -241,7 +242,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   child: Text('login'.tr, style: textRegular.copyWith(
-                      decoration: TextDecoration.underline, color: Theme.of(context).primaryColor,
+                      decoration: TextDecoration.underline, color: Theme.of(context).accentTextColor,
                       decorationColor: Theme.of(context).primaryColor
                   )),
                 ),
@@ -268,10 +269,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
             return Padding(
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
               child: authController.isLoading ?
-              Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0)) :
+              Center(child: const AppLoader(size: 32)) :
               ButtonWidget(
                 buttonText: 'submit'.tr,
-                radius: 50,
                 onPressed: () {
                   String fName = authController.fNameController.text.trim();
                   String lName = authController.lNameController.text.trim();

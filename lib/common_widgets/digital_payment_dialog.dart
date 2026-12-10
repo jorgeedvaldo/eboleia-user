@@ -4,6 +4,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class DigitalPaymentDialog extends StatelessWidget {
   final bool isFailed;
   final double rotateAngle;
@@ -27,7 +28,7 @@ class DigitalPaymentDialog extends StatelessWidget {
               width: 80,
               alignment: Alignment.center,
               decoration: BoxDecoration(color: isFailed ? Theme.of(context).colorScheme.error : Theme.of(context).primaryColor, shape: BoxShape.circle),
-              child: Transform.rotate(angle: rotateAngle, child: Icon(icon, size: 40, color: Colors.white)),
+              child: Transform.rotate(angle: rotateAngle, child: Icon(icon, size: 40, color: AppColors.secondary)),
             ),
           ),
 

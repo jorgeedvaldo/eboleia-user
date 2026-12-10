@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/parcel/controllers/parcel_controller.dart';
 import 'package:ride_sharing_user_app/features/payment/widget/payment_item_info_widget.dart';
@@ -12,6 +13,7 @@ import 'package:ride_sharing_user_app/features/coupon/controllers/coupon_control
 import 'package:ride_sharing_user_app/features/payment/controllers/payment_controller.dart';
 import 'package:ride_sharing_user_app/features/ride/controllers/ride_controller.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class TripFareSummery extends StatelessWidget {
   final bool fromPayment;
   final bool fromParcel;
@@ -122,7 +124,7 @@ class TripFareSummery extends StatelessWidget {
                   return !parcelController.payReceiver ?
                   Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                     Expanded(child: Row(children: [
-                      Image.asset(Images.paymentTypeIcon, height: 15, width: 15, color: Theme.of(context).textTheme.bodyMedium?.color),
+                      AppImage(Images.paymentTypeIcon, height: 15, width: 15, color: Theme.of(context).textTheme.bodyMedium?.color),
                       const SizedBox(width: Dimensions.paddingSizeSmall),
 
                       Text('payment'.tr, style: textRegular.copyWith(
@@ -144,7 +146,7 @@ class TripFareSummery extends StatelessWidget {
                           return DropdownMenuItem<String>(
                             value: value,
                             child: Text(value.tr,
-                              style: textRegular.copyWith(fontSize: Dimensions.fontSizeDefault,color: Theme.of(context).primaryColor),
+                              style: textRegular.copyWith(fontSize: Dimensions.fontSizeDefault,color: Theme.of(context).accentTextColor),
                               textAlign: TextAlign.right,
                             ),
                           );
@@ -196,7 +198,7 @@ class _FarePriceRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
       Flexible(child: Row(children: [
-        Image.asset(Images.farePrice, height: 15, width: 15, color: Theme.of(context).textTheme.bodyMedium?.color),
+        AppImage(Images.farePrice, height: 15, width: 15, color: Theme.of(context).textTheme.bodyMedium?.color),
         const SizedBox(width: Dimensions.paddingSizeSmall),
 
         Flexible(child: Text(priceTitle.tr, style: textRegular.copyWith(

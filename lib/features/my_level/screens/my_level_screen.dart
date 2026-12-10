@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/app_bar_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/body_widget.dart';
@@ -13,6 +14,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class MyLevelScreen extends StatefulWidget {
   const MyLevelScreen({super.key});
 
@@ -139,7 +141,7 @@ class _MyLevelScreenState extends State<MyLevelScreen> {
                               levelController.levelModel?.data?.completedCurrentLevelTarget?.cancellationRatePoint ?? 0,
                               levelController.levelModel?.data?.completedCurrentLevelTarget?.reviewGivenPoint ?? 0,
                             )).toInt()} ',
-                            style: textMedium.copyWith(color: Theme.of(context).primaryColor),
+                            style: textMedium.copyWith(color: Theme.of(context).accentTextColor),
                           ),
                           TextSpan(
                             text: 'points_away_from_the_next_level'.tr,
@@ -159,7 +161,7 @@ class _MyLevelScreenState extends State<MyLevelScreen> {
                         levelController.levelModel?.data?.currentLevel?.targetedCancelPoint ?? 0,
                         levelController.levelModel?.data?.currentLevel?.targetedReviewPoint ?? 0,
                       ).toInt()} ',
-                      style: textRegular.copyWith(color: Theme.of(context).primaryColor),
+                      style: textRegular.copyWith(color: Theme.of(context).accentTextColor),
                     ),
                   ],
                 ),
@@ -219,7 +221,7 @@ class _MyLevelScreenState extends State<MyLevelScreen> {
                                 backgroundColor: Theme.of(context).hintColor.withValues(alpha:0.25),
                               )),
 
-                              Image.asset(height: 30,width: 30,
+                              AppImage(height: 30,width: 30,
                                 _targetCompleteIcon(
                                   levelController.levelModel?.data?.completedCurrentLevelTarget?.rideComplete ?? 0,
                                   levelController.levelModel?.data?.currentLevel?.targetedRide ?? 0,
@@ -295,7 +297,7 @@ class _MyLevelScreenState extends State<MyLevelScreen> {
                                 backgroundColor: Theme.of(context).hintColor.withValues(alpha:0.25),
                               )),
 
-                              Image.asset(height: 30,width: 30,
+                              AppImage(height: 30,width: 30,
                                 _targetCompleteIcon(
                                   levelController.levelModel?.data?.completedCurrentLevelTarget?.reviewGiven ?? 0,
                                   levelController.levelModel?.data?.currentLevel?.targetedReview ?? 0,
@@ -371,7 +373,7 @@ class _MyLevelScreenState extends State<MyLevelScreen> {
                                 backgroundColor: Theme.of(context).hintColor.withValues(alpha:0.25),
                               )),
 
-                              Image.asset(height: 30,width: 30,
+                              AppImage(height: 30,width: 30,
                                 _targetCompleteIcon(
                                   levelController.levelModel?.data?.completedCurrentLevelTarget?.spendAmount ?? 0,
                                   levelController.levelModel?.data?.currentLevel?.targetedAmount ?? 0,
@@ -449,7 +451,7 @@ class _MyLevelScreenState extends State<MyLevelScreen> {
                                 backgroundColor: Theme.of(context).hintColor.withValues(alpha:0.25),
                               )),
 
-                              Image.asset(height: 30,width: 30,
+                              AppImage(height: 30,width: 30,
                                 _targetCompleteIcon(
                                   levelController.levelModel?.data?.completedCurrentLevelTarget?.cancellationRate ?? 0,
                                   levelController.levelModel?.data?.currentLevel?.targetedCancel ?? 0,
@@ -538,7 +540,7 @@ class TargetNotificationTitle extends StatelessWidget {
     ) :
     completedValue == targetValue ?
     Text('${'congrats'.tr}!',
-      style: textBold.copyWith(color: Theme.of(context).primaryColor,
+      style: textBold.copyWith(color: Theme.of(context).accentTextColor,
         fontSize: Dimensions.fontSizeDefault,
       ),
     ) :

@@ -29,7 +29,7 @@
     </queries>
 
    <application
-       android:label="DriveMond"
+       android:label="eBoleia"
        android:requestLegacyExternalStorage="true"
        android:name="${applicationName}"
        android:icon="@mipmap/ic_launcher"

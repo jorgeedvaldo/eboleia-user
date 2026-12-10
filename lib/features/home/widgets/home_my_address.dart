@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/address/widgets/address_item_card.dart';
 import 'package:ride_sharing_user_app/features/home/widgets/address_shimmer.dart';
@@ -8,6 +9,7 @@ import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/features/address/controllers/address_controller.dart';
 import 'package:ride_sharing_user_app/features/address/screens/add_new_address.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 enum AddressPage{home, sender, receiver}
 
 class HomeMyAddress extends StatefulWidget {
@@ -108,7 +110,7 @@ class _HomeMyAddressState extends State<HomeMyAddress> {
                       Theme.of(context).primaryColor.withValues(alpha:.07),
                       borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
                     ),
-                    child: Center(child: Icon(Icons.add, color: Theme.of(context).primaryColor)),
+                    child: Center(child: Icon(Icons.add, color: Theme.of(context).accentTextColor)),
                   ),
                 ),
 
@@ -129,7 +131,7 @@ class _HomeMyAddressState extends State<HomeMyAddress> {
 
                 Padding(
                   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                  child: SizedBox(width: 100, child: Image.asset(Images.addNewAddress)),
+                  child: SizedBox(width: 100, child: AppImage(Images.addNewAddress)),
                 ),
               ]),
             ),

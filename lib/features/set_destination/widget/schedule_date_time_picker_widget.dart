@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
@@ -13,6 +14,7 @@ import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class ScheduleDateTimePickerWidget extends StatefulWidget {
   final bool fromSetDestinationScreen;
   final String? tripId;
@@ -87,7 +89,7 @@ class _ScheduleDateTimePickerWidgetState extends State<ScheduleDateTimePickerWid
               ),
               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
 
-              child: Image.asset(Images.crossIcon,height: 10,width: 10),
+              child: AppImage(Images.crossIcon,height: 10,width: 10),
             ),
           ),
         ]),
@@ -116,7 +118,7 @@ class _ScheduleDateTimePickerWidgetState extends State<ScheduleDateTimePickerWid
               selectionMode: DateRangePickerSelectionMode.single,
               todayHighlightColor: Theme.of(context).primaryColor,
               selectionShape: DateRangePickerSelectionShape.circle,
-              selectionTextStyle: textRegular.copyWith(color: Theme.of(context).cardColor),
+              selectionTextStyle: textRegular.copyWith(color: AppColors.secondary),
               selectionColor: Theme.of(context).primaryColor,
               headerHeight: 50,
               toggleDaySelection: true,

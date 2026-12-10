@@ -20,19 +20,19 @@ class CustomThemeColors extends ThemeExtension<CustomThemeColors> {
 
   // Predefined themes for light and dark modes
   factory CustomThemeColors.light() => const CustomThemeColors(
-      blackColor: Color(0xFF000000),
-      infoColor:  Color(0xFF0177CD),
-      shimmerBaseColor: Color(0xFFEEEEEE),
-      shimmerHighlightColor: Color(0xFFFAFAFA),
-      tileColor: Color(0xFFF2F2F2),
+      blackColor: Color(0xFF111111),
+      infoColor:  Color(0xFF2196F3),
+      shimmerBaseColor: Color(0xFFEDEDED),
+      shimmerHighlightColor: Color(0xFFF8F8F8),
+      tileColor: Color(0xFFF5F5F5),
   );
 
   factory CustomThemeColors.dark() => const CustomThemeColors(
-      blackColor: Color(0xFF000000),
-      infoColor:  Color(0xFF0177CD),
-      shimmerBaseColor: Color(0xFF2F2F2F),
-      shimmerHighlightColor: Color(0xFF3D3D3D),
-      tileColor: Color(0x14FFFFFF),
+      blackColor: Color(0xFF111111),
+      infoColor:  Color(0xFF2196F3),
+      shimmerBaseColor: Color(0xFF262626),
+      shimmerHighlightColor: Color(0xFF333333),
+      tileColor: Color(0xFF262626),
   );
 
   @override

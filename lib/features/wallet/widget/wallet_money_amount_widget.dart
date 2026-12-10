@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:ride_sharing_user_app/features/wallet/widget/add_fund_dialog.dart';
@@ -13,6 +14,8 @@ import 'package:ride_sharing_user_app/features/splash/controllers/config_control
 import 'package:ride_sharing_user_app/features/wallet/controllers/wallet_controller.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class WalletMoneyAmountWidget extends StatelessWidget {
   final bool walletMoney;
   const  WalletMoneyAmountWidget({super.key,  this.walletMoney = false});
@@ -50,7 +53,7 @@ class WalletMoneyAmountWidget extends StatelessWidget {
                   child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,children: [
 
                     Row(children: [
-                      Image.asset(walletMoney ? Images.walletMoney : Images.loyaltyPoint, height: 25, width: 25),
+                      AppImage(walletMoney ? Images.walletMoney : Images.loyaltyPoint, height: 25, width: 25),
 
                       if(!walletMoney)...[
                         const SizedBox(width: Dimensions.paddingSizeDefault),
@@ -62,7 +65,7 @@ class WalletMoneyAmountWidget extends StatelessWidget {
                       Text(
                         walletMoney ? PriceConverter.convertPrice(profileController.profileModel?.data?.wallet?.walletBalance ?? 0)
                             : (profileController.profileModel?.data?.loyaltyPoints ?? '0').toString(),
-                        style: textRobotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Theme.of(context).primaryColor),
+                        style: textRobotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Theme.of(context).accentTextColor),
                       ),
                       const SizedBox(width: Dimensions.paddingSizeDefault),
                     ]),
@@ -75,12 +78,12 @@ class WalletMoneyAmountWidget extends StatelessWidget {
                           color: Theme.of(context).primaryColor,
                           borderRadius: BorderRadius.circular(50)
                         ),
-                        child: Icon(Icons.add, color: Theme.of(context).cardColor),
+                        child: Icon(Icons.add, color: AppColors.secondary),
                       ),
                     ) : const SizedBox() :
                     Icon(
                       Icons.arrow_forward_ios,size: Dimensions.iconSizeMedium,
-                      color: Theme.of(context).primaryColor,
+                      color: Theme.of(context).accentTextColor,
                     ),
 
                   ]),

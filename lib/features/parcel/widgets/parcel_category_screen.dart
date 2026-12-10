@@ -9,6 +9,7 @@ import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
 import 'package:shimmer/shimmer.dart';
 import 'package:ride_sharing_user_app/helper/extensin_helper.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class ParcelCategoryView extends StatelessWidget {
   final bool isDetails;
   const ParcelCategoryView({super.key,  this.isDetails = false});
@@ -47,7 +48,7 @@ class ParcelCategoryView extends StatelessWidget {
 
                 parcelController.selectedParcelCategory == index ? Padding(
                   padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
-                  child: Icon(Icons.check_circle, color: Theme.of(context).primaryColor),
+                  child: Icon(Icons.check_circle, color: Theme.of(context).accentTextColor),
                 ) : const SizedBox(),
               ]));
             },

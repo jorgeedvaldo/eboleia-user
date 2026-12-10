@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
 import 'package:ride_sharing_user_app/features/ride/domain/models/trip_details_model.dart';
@@ -12,6 +13,7 @@ import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class TripDetailsTopSectionWidget extends StatelessWidget {
   final TripDetails? tripDetails;
   const TripDetailsTopSectionWidget({super.key, required this.tripDetails});
@@ -50,7 +52,7 @@ class TripDetailsTopSectionWidget extends StatelessWidget {
                       image : '${tripDetails?.vehicleCategory?.image!}',
                       fit: BoxFit.cover,
                     ) :
-                    Image.asset(Images.parcel,height: 60,width: 30)
+                    AppImage(Images.parcel,height: 60,width: 30)
                 ),
 
                 Text(
@@ -85,14 +87,14 @@ class TripDetailsTopSectionWidget extends StatelessWidget {
                     shape: BoxShape.circle
                 ),
                 child: tripDetails?.currentStatus == 'cancelled' ?
-                Image.asset(Images.crossIcon,color: Theme.of(context).colorScheme.error) :
+                AppImage(Images.crossIcon,color: Theme.of(context).colorScheme.error) :
                 tripDetails?.currentStatus == 'completed' ?
-                Image.asset(Images.selectedIcon,color: Theme.of(context).colorScheme.surfaceTint) :
+                AppImage(Images.selectedIcon,color: Theme.of(context).colorScheme.surfaceTint) :
                 tripDetails?.currentStatus == 'returning' ?
-                Image.asset(Images.returnIcon,color: Theme.of(context).colorScheme.surfaceContainer) :
+                AppImage(Images.returnIcon,color: Theme.of(context).colorScheme.surfaceContainer) :
                 tripDetails?.currentStatus == 'returned' ?
-                Image.asset(Images.returnIcon,color: Theme.of(context).colorScheme.surfaceTint) :
-                Image.asset(Images.ongoingMarkerIcon,color: Theme.of(context).colorScheme.tertiaryContainer),
+                AppImage(Images.returnIcon,color: Theme.of(context).colorScheme.surfaceTint) :
+                AppImage(Images.ongoingMarkerIcon,color: Theme.of(context).colorScheme.tertiaryContainer),
               ),
             )
           ]),
@@ -154,7 +156,7 @@ class TripDetailsTopSectionWidget extends StatelessWidget {
           ( tripDetails!.discountActualFare! > 0 ? tripDetails!.discountActualFare! : tripDetails!.actualFare!),
         ),
         style: textSemiBold.copyWith(
-            color: Theme.of(context).primaryColor,
+            color: Theme.of(context).accentTextColor,
             fontSize: Dimensions.fontSizeOverLarge
         ),
       ),
@@ -206,7 +208,7 @@ class TripDetailsTopSectionWidget extends StatelessWidget {
       Row(mainAxisAlignment: MainAxisAlignment.center, children: [
         SizedBox(
           width: Dimensions.iconSizeMedium,
-          child: Image.asset(Images.distanceCalculated, color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7)),
+          child: AppImage(Images.distanceCalculated, color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7)),
         ),
         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 

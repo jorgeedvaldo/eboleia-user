@@ -1,7 +1,8 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/auth/domain/enums/verification_from_enum.dart';
@@ -21,6 +22,7 @@ import 'package:ride_sharing_user_app/common_widgets/custom_text_field.dart';
 
 import '../../support/screens/support_screen.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class ForgotPasswordScreen extends StatefulWidget {
   final String? phoneNumber;
   final VerificationForm from;
@@ -103,7 +105,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                       ),
                       const SizedBox(height: Dimensions.paddingSizeExtraLarge),
                       authController.isOtpSending
-                          ? Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0))
+                          ? Center(child: const AppLoader(size: 32))
                           : ButtonWidget(
                               buttonText: 'get_otp'.tr,
                               onPressed: () {
@@ -130,7 +132,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                                   }
                                 }
                               },
-                              radius: 50,
                             ),
                       const SizedBox(height: Dimensions.paddingSizeDefault),
 
@@ -152,10 +153,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                               ),
                               child: Text('sign_up'.tr, style: textMedium.copyWith(
-                                color: Theme.of(context).primaryColor,
+                                color: Theme.of(context).accentTextColor,
                                 fontSize: Dimensions.fontSizeSmall,
                                 decoration: TextDecoration.underline,
-                                decorationColor: Theme.of(context).primaryColor,
+                                decorationColor: Theme.of(context).accentTextColor,
                               )),
                             ),
                           ],
@@ -195,7 +196,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           ),
                           child: Column(
                             children: [
-                              Image.asset(Images.warning, height: 40, width: 40),
+                              AppImage(Images.warning, height: 40, width: 40),
                               const SizedBox(height: Dimensions.paddingSizeLarge),
                               Text.rich(
                                 TextSpan(children: [
@@ -220,10 +221,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                                   TextSpan(
                                     text: 'support'.tr,
                                     style: textMedium.copyWith(
-                                      color: Theme.of(context).primaryColor,
+                                      color: Theme.of(context).accentTextColor,
                                       fontSize: Dimensions.fontSizeSmall,
                                       decoration: TextDecoration.underline,
-                                      decorationColor: Theme.of(context).primaryColor,
+                                      decorationColor: Theme.of(context).accentTextColor,
                                     ),
                                     recognizer: TapGestureRecognizer()
                                       ..onTap = () => Get.to(() => const HelpAndSupportScreen()),
@@ -250,7 +251,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           borderWidth: 1,
                           buttonText: 'contact_support'.tr,
                           onPressed: () => Get.to(() => const HelpAndSupportScreen()),
-                          radius: 50,
                         ),
                         const SizedBox(height: Dimensions.paddingSizeDefault),
                       ],

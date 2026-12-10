@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/responsive_helper.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
@@ -25,7 +26,7 @@ void showCustomSnackBar(String message, {bool isError = true, int seconds = 3,St
     backgroundColor: Get.isDarkMode ? Colors.white : Theme.of(Get.context!).textTheme.titleMedium!.color!,
     borderRadius: Dimensions.paddingSizeSmall,
     messageText: Row(children: [
-      Image.asset(isError ? Images.errorMessageIcon : Images.successMessageIcon,height: 20,width: 20,),
+      AppImage(isError ? Images.errorMessageIcon : Images.successMessageIcon,height: 20,width: 20,),
 
       const SizedBox(width: Dimensions.paddingSize,),
       Expanded(child: SizedBox(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

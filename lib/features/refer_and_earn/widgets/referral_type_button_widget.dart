@@ -4,6 +4,7 @@ import 'package:ride_sharing_user_app/features/refer_and_earn/controllers/refer_
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class ReferralTypeButtonWidget extends StatelessWidget {
   final int index;
   final String profileTypeName;
@@ -39,7 +40,7 @@ class ReferralTypeButtonWidget extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: textSemiBold.copyWith(
                       color : index == referAndEarnController.currentTabIndex ?
-                      Colors.white:
+                      AppColors.secondary:
                       Theme.of(context).hintColor.withValues(alpha:.65), fontSize: Dimensions.fontSizeLarge),
                 ),
               ),

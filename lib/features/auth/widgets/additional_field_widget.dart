@@ -1,6 +1,7 @@
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 import 'package:ride_sharing_user_app/common_widgets/custom_text_field.dart';
 import 'package:ride_sharing_user_app/features/auth/controllers/auth_controller.dart';
 import 'package:ride_sharing_user_app/features/auth/domain/models/additional_field_model.dart';
@@ -273,8 +274,8 @@ class _CheckBox extends StatelessWidget {
       child: Checkbox(
         value: value,
         onChanged: onChanged,
-        checkColor: Theme.of(context).primaryColor,
-        activeColor: Theme.of(context).primaryColor.withValues(alpha: .125),
+        checkColor: AppColors.secondary,
+        activeColor: AppColors.primary,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
         side: BorderSide(
           color: Theme.of(context).hintColor.withValues(alpha: 0.5),

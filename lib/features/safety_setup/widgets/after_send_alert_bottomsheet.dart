@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
@@ -119,7 +120,7 @@ class _AfterSendAlertBottomSheetState extends State<AfterSendAlertBottomSheet> {
 
             if(safetyAlertController.customerAlertDetails?.data?.status != 'solved')
               safetyAlertController.isLoading ?
-              SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0) :
+              AppLoader(size: 32) :
               ButtonWidget(
                 buttonText: 'make_as_solved'.tr,
                 onPressed: ()=> safetyAlertController.marAsSolveSafetyAlert(),
@@ -127,7 +128,7 @@ class _AfterSendAlertBottomSheetState extends State<AfterSendAlertBottomSheet> {
 
             if(safetyAlertController.customerAlertDetails?.data?.status != 'solved')
               safetyAlertController.isStoring ?
-              SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0) :
+              AppLoader(size: 32) :
               ButtonWidget(
                 buttonText: 'resend_alert'.tr,
                 textColor: Theme.of(context).textTheme.bodyMedium!.color,
@@ -141,7 +142,7 @@ class _AfterSendAlertBottomSheetState extends State<AfterSendAlertBottomSheet> {
             InkWell(
               onTap: ()=> launchUrl(Uri.parse("tel: ${Get.find<ConfigController>().config?.safetyFeatureEmergencyGovtNumber}")),
               child: Row(mainAxisSize:MainAxisSize.min, spacing: Dimensions.paddingSizeExtraSmall, children: [
-                Image.asset(Images.customerCall,height: 18,width: 18,color: Theme.of(context).colorScheme.surfaceContainer),
+                AppImage(Images.customerCall,height: 18,width: 18,color: Theme.of(context).colorScheme.surfaceContainer),
 
                 Text(
                   '${'call'.tr} (${Get.find<ConfigController>().config?.safetyFeatureEmergencyGovtNumber})',
@@ -172,7 +173,7 @@ class _AfterSendAlertBottomSheetState extends State<AfterSendAlertBottomSheet> {
                                 borderRadius: BorderRadius.circular(50),
                               ),
                               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                              child: Image.asset(Images.crossIcon,height: 10,width: 10,color: Get.isDarkMode ? Colors.white : null),
+                              child: AppImage(Images.crossIcon,height: 10,width: 10,color: Get.isDarkMode ? Colors.white : null),
                             ),
                           ),
                         ),

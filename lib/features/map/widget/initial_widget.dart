@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
@@ -23,6 +23,8 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class InitialWidget extends StatefulWidget {
   final GlobalKey<ExpandableBottomSheetState> expandableKey;
   const InitialWidget({super.key, required this.expandableKey});
@@ -90,10 +92,10 @@ class _InitialWidgetState extends State<InitialWidget> {
                   rideController.toggleInitialWidgetExpansion();
                 },
                 child: Row(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.center, children: [
-                  Text('view_details'.tr, style: textRegular.copyWith(color: Theme.of(context).primaryColor)),
+                  Text('view_details'.tr, style: textRegular.copyWith(color: Theme.of(context).accentTextColor)),
                   const SizedBox(width: 1),
 
-                  Icon(rideController.isInitialWidgetRoutesExpand ? Icons.keyboard_arrow_down_outlined : Icons.keyboard_arrow_up_outlined, size: 22, color: Theme.of(context).primaryColor)
+                  Icon(rideController.isInitialWidgetRoutesExpand ? Icons.keyboard_arrow_down_outlined : Icons.keyboard_arrow_up_outlined, size: 22, color: Theme.of(context).accentTextColor)
                 ]),
               )
             ]),
@@ -125,7 +127,7 @@ class _InitialWidgetState extends State<InitialWidget> {
                     color: Theme.of(context).primaryColor.withValues(alpha:0.15),
                     borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
                   ),
-                  child: Text('coupon_applied'.tr,style: textBold.copyWith(color: Theme.of(context).primaryColor))
+                  child: Text('coupon_applied'.tr,style: textBold.copyWith(color: Theme.of(context).accentTextColor))
               ),
             ),
             const SizedBox(height: Dimensions.paddingSizeLarge),
@@ -150,7 +152,7 @@ class _InitialWidgetState extends State<InitialWidget> {
                     padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                     child: Text(
                       'female_rider_tooltip'.tr,
-                      style: textRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeDefault),
+                      style: textRegular.copyWith(color: AppColors.secondary, fontSize: Dimensions.fontSizeDefault),
                     ),
                   ),
                   child: InkWell(
@@ -167,7 +169,7 @@ class _InitialWidgetState extends State<InitialWidget> {
                   value: rideController.isFemaleDriverSelected,
                   onChanged: (value)=> rideController.toggleFemaleDriverSelection(value!),
                   activeColor: Theme.of(context).primaryColor,
-                  checkColor: Theme.of(context).cardColor,
+                  checkColor: AppColors.secondary,
                   side: BorderSide(color: Theme.of(context).hintColor),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
                 ),
@@ -177,7 +179,7 @@ class _InitialWidgetState extends State<InitialWidget> {
           ],
 
           rideController.isDetailsLoading || rideController.isSubmit ?
-          Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0)) :
+          Center(child: const AppLoader(size: 32)) :
           (Get.find<ConfigController>().config!.bidOnFare! && rideController.rideType != RideType.scheduled) ?
           FareInputWidget(
             expandableKey: widget.expandableKey,

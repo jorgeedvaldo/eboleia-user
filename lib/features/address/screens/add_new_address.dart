@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -21,6 +22,7 @@ import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/helper/text_scale_helper.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class AddNewAddress extends StatefulWidget {
   final Address? address;
   const AddNewAddress({super.key, this.address});
@@ -137,7 +139,7 @@ class _AddNewAddressState extends State<AddNewAddress> {
                         padding: const EdgeInsets.only(top: 55),
                         child: Align(
                           alignment: Alignment.center,
-                          child: SizedBox(width: 50,height: 50, child: Image.asset(Images.pickLocation)),
+                          child: SizedBox(width: 50,height: 50, child: AppImage(Images.pickLocation)),
                         ),
                       )),
 
@@ -208,10 +210,10 @@ class _AddNewAddressState extends State<AddNewAddress> {
                                         ? Theme.of(context).primaryColor : Theme.of(context).hintColor,
                                   ),
                                 ),
-                                child: Image.asset(
+                                child: AppImage(
                                   addressController.addressTypeList[index].icon,
                                   color: addressController.selectAddressIndex == index ?
-                                  Colors.white :
+                                  AppColors.secondary :
                                   Theme.of(context).hintColor,
                                   scale: 0.5,
                                 ),
@@ -327,7 +329,7 @@ class _AddNewAddressState extends State<AddNewAddress> {
                     }
                   },
                 ) :
-                Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0)),
+                Center(child: const AppLoader(size: 32)),
               ),
             );
           });

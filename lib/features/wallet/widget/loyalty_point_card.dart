@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/divider_widget.dart';
 import 'package:ride_sharing_user_app/features/wallet/controllers/wallet_controller.dart';
@@ -8,6 +9,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class LoyaltyPointCard extends StatelessWidget {
   final Points points;
   const LoyaltyPointCard({super.key, required this.points});
@@ -23,7 +25,7 @@ class LoyaltyPointCard extends StatelessWidget {
           Padding(padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
             child: Row(children: [
               Expanded(child: Row( children: [
-                Image.asset(
+                AppImage(
                   Images.moneyTimeIcon,
                   height: Dimensions.paddingSizeExtraLarge,
                   width: Dimensions.paddingSizeExtraLarge,
@@ -31,7 +33,7 @@ class LoyaltyPointCard extends StatelessWidget {
                 const SizedBox(width: Dimensions.paddingSizeSmall),
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(' ${points.model!.tr}',
-                    style: textSemiBold.copyWith(color: Theme.of(context).primaryColor),
+                    style: textSemiBold.copyWith(color: Theme.of(context).accentTextColor),
                   ),
 
                   Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
@@ -47,7 +49,7 @@ class LoyaltyPointCard extends StatelessWidget {
                   '${points.points!}',
                 style: textBold.copyWith(
                     color:points.type == 'debit' ?
-                    Theme.of(context).colorScheme.error : Theme.of(context).primaryColor),
+                    Theme.of(context).colorScheme.error : Theme.of(context).accentTextColor),
               ),
             ]),
           ),

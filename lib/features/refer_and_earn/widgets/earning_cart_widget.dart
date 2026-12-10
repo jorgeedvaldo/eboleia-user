@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/divider_widget.dart';
 import 'package:ride_sharing_user_app/features/wallet/domain/models/transaction_model.dart';
@@ -8,6 +9,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class EarningCartWidget extends StatelessWidget {
   final Transaction transaction;
   const EarningCartWidget({super.key,required this.transaction});
@@ -19,7 +21,7 @@ class EarningCartWidget extends StatelessWidget {
       child:Column(children: [
         Padding(padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
           child: Row(children: [
-            Image.asset(
+            AppImage(
               Images.myEarnIcon,
               height: Dimensions.paddingSizeExtraLarge,
               width: Dimensions.paddingSizeExtraLarge,
@@ -43,7 +45,7 @@ class EarningCartWidget extends StatelessWidget {
 
             Text(
               '+${PriceConverter.convertPrice(transaction.credit ?? 0)}',
-              style: textRobotoBold.copyWith(color: Theme.of(context).primaryColor),
+              style: textRobotoBold.copyWith(color: Theme.of(context).accentTextColor),
             ),
 
           ]),

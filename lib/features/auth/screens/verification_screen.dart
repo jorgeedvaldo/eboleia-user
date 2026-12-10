@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
@@ -16,6 +16,7 @@ import 'package:ride_sharing_user_app/common_widgets/app_bar_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/body_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class VerificationScreen extends StatefulWidget {
   final String number;
   final VerificationForm form;
@@ -148,7 +149,6 @@ class VerificationScreenState extends State<VerificationScreen> {
                     padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
                     child: ButtonWidget(
                       buttonText: 'verify'.tr,
-                      radius: 50,
                       textColor: authController.verificationCode.length == 6 ? Theme.of(context).cardColor : Theme.of(context).textTheme.bodyMedium?.color,
                       onPressed: authController.verificationCode.length == 6 ? () {
                         authController.otpVerification(
@@ -163,7 +163,7 @@ class VerificationScreenState extends State<VerificationScreen> {
                       } : null,
                     ),
                   ) :
-                  SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0),
+                  AppLoader(size: 32),
                   const SizedBox(height: Dimensions.paddingSizeSmall),
 
                   Row(
@@ -200,7 +200,7 @@ class VerificationScreenState extends State<VerificationScreen> {
                           '${'resend_it'.tr} ',
                         ),
 
-                        Text('(${_seconds}s)', style: textRegular.copyWith(color: Theme.of(context).primaryColor)),
+                        Text('(${_seconds}s)', style: textRegular.copyWith(color: Theme.of(context).accentTextColor)),
                       ])
                     ],
                   ),

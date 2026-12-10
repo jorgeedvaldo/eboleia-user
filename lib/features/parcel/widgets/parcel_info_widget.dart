@@ -1,5 +1,6 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/expandable_bottom_sheet.dart';
 import 'package:ride_sharing_user_app/features/address/controllers/address_controller.dart';
@@ -19,6 +20,7 @@ import 'package:ride_sharing_user_app/common_widgets/custom_text_field.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class ParcelInfoWidget extends StatefulWidget {
   final bool isSender;
   final GlobalKey<ExpandableBottomSheetState> expandableKey;
@@ -181,11 +183,11 @@ class _ParcelInfoWidgetState extends State<ParcelInfoWidget> {
                         borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
                       ),
                       child: Row(mainAxisAlignment: MainAxisAlignment.start, children: [
-                        Image.asset(
+                        AppImage(
                           addressController.addressList?[index].addressLabel == 'home' ? Images.homeIcon :
                           addressController.addressList?[index].addressLabel == 'office' ? Images.workIcon : Images.otherIcon,
                           color: Get.find<ThemeController>().darkTheme ?
-                          Theme.of(context).primaryColor :
+                          Theme.of(context).accentTextColor :
                           Theme.of(context).hintColor,
                           height: 16,width: 16,
                         ),

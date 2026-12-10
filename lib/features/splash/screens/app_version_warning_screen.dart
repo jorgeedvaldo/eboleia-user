@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/features/splash/controllers/config_controller.dart';
@@ -25,10 +26,10 @@ class AppVersionWarningScreen extends StatelessWidget {
             child: Column(children: [
               const SizedBox(height: Dimensions.topSpace),
 
-              Image.asset(Images.logoWithName, height: 75),
+              AppImage(Images.logoWithName, height: 75),
               const SizedBox(height: Dimensions.paddingSizeLarge),
 
-              Image.asset(Images.appVersionWarningIcon, height: 150),
+              AppImage(Images.appVersionWarningIcon, height: 150),
               const SizedBox(height: Dimensions.paddingSizeLarge),
 
               Text('new_update_is_available'.tr,style: textSemiBold.copyWith(fontSize: Dimensions.fontSizeLarge)),

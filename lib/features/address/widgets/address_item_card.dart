@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/location/controllers/location_controller.dart';
 import 'package:ride_sharing_user_app/helper/display_helper.dart';
@@ -38,7 +39,7 @@ class AddressItemCard extends StatelessWidget {
           borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
         ),
         child: Row(mainAxisAlignment: MainAxisAlignment.start, children: [
-          Image.asset(
+          AppImage(
             address.addressLabel == 'home' ? Images.homeIcon :
             address.addressLabel == 'office' ? Images.workIcon : Images.otherIcon,
             color: Get.find<ThemeController>().darkTheme ?

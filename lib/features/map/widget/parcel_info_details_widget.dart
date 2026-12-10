@@ -12,6 +12,7 @@ import 'package:ride_sharing_user_app/features/ride/controllers/ride_controller.
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class ParcelInfoDetailsWidget extends StatefulWidget {
   final GlobalKey<ExpandableBottomSheetState> expandableKey;
   const ParcelInfoDetailsWidget({super.key, required this.expandableKey});
@@ -48,7 +49,7 @@ class _ParcelInfoDetailsWidgetState extends State<ParcelInfoDetailsWidget> {
                   ),
                   child: Text(
                     'coupon_applied'.tr,
-                    style: textBold.copyWith(color: Theme.of(context).primaryColor),
+                    style: textBold.copyWith(color: Theme.of(context).accentTextColor),
                   )
               ),
           ]),

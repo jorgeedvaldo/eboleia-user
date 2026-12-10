@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/auth/domain/enums/refund_status_enum.dart';
 import 'package:ride_sharing_user_app/features/map/screens/map_screen.dart';
@@ -60,7 +61,7 @@ class _TripItemViewState extends State<TripItemView> {
                       image : '${widget.tripDetails.vehicleCategory?.image!}',
                       fit: BoxFit.cover,
                     ) :
-                    Image.asset(Images.parcel,height: 60,width: 30)
+                    AppImage(Images.parcel,height: 60,width: 30)
                 ),
 
                 Text(
@@ -102,14 +103,14 @@ class _TripItemViewState extends State<TripItemView> {
                     shape: BoxShape.circle
                 ),
                 child: widget.tripDetails.currentStatus == AppConstants.cancelled ?
-                Image.asset(Images.crossIcon,color: Theme.of(context).colorScheme.error) :
+                AppImage(Images.crossIcon,color: Theme.of(context).colorScheme.error) :
                 widget.tripDetails.currentStatus == AppConstants.completed ?
-                Image.asset(Images.selectedIcon,color: Theme.of(context).colorScheme.surfaceTint) :
+                AppImage(Images.selectedIcon,color: Theme.of(context).colorScheme.surfaceTint) :
                 widget.tripDetails.currentStatus == 'returning' ?
-                Image.asset(Images.returnIcon,color: Theme.of(context).colorScheme.surfaceContainer) :
+                AppImage(Images.returnIcon,color: Theme.of(context).colorScheme.surfaceContainer) :
                 widget.tripDetails.currentStatus == 'returned' ?
-                Image.asset(Images.returnIcon,color: Theme.of(context).colorScheme.surfaceTint) :
-                Image.asset(Images.ongoingMarkerIcon,color: Theme.of(context).colorScheme.tertiaryContainer),
+                AppImage(Images.returnIcon,color: Theme.of(context).colorScheme.surfaceTint) :
+                AppImage(Images.ongoingMarkerIcon,color: Theme.of(context).colorScheme.tertiaryContainer),
               ),
             )
           ]),
@@ -144,7 +145,7 @@ class _TripItemViewState extends State<TripItemView> {
 
             Row(spacing: Dimensions.paddingSizeSmall, children: [
               if(widget.tripDetails.type != AppConstants.parcel)
-              Image.asset(
+              AppImage(
                 Images.activityDirection,
                 color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7),height: 14,width: 14,
               ),
@@ -184,10 +185,10 @@ class _TripItemViewState extends State<TripItemView> {
               const SizedBox(),
 
               if((widget.tripDetails.parcelRefund?.status == RefundStatus.pending || widget.tripDetails.parcelRefund?.status == RefundStatus.approved))
-                Image.asset(Images.tripDetailsRefundIcon,height: 16,width: 16),
+                AppImage(Images.tripDetailsRefundIcon,height: 16,width: 16),
 
               if(widget.tripDetails.customerSafetyAlert != null)
-                Image.asset(Images.safelyShieldIcon1,height: 16,width: 16)
+                AppImage(Images.safelyShieldIcon1,height: 16,width: 16)
 
             ]))
           ])),

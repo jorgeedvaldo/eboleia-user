@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
@@ -25,7 +26,7 @@ class PickButtonWidget extends StatelessWidget {
           Text(title,style: textRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
           const SizedBox(width: Dimensions.paddingSizeDefault),
 
-          Image.asset(image,height: 18,width: 18,color: Theme.of(context).textTheme.bodyMedium!.color)
+          AppImage(image,height: 18,width: 18,color: Theme.of(context).textTheme.bodyMedium!.color)
         ]),
       ),
     );
