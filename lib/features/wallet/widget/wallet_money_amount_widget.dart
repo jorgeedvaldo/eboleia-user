@@ -13,6 +13,7 @@ import 'package:ride_sharing_user_app/features/splash/controllers/config_control
 import 'package:ride_sharing_user_app/features/wallet/controllers/wallet_controller.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class WalletMoneyAmountWidget extends StatelessWidget {
   final bool walletMoney;
   const  WalletMoneyAmountWidget({super.key,  this.walletMoney = false});
@@ -62,7 +63,7 @@ class WalletMoneyAmountWidget extends StatelessWidget {
                       Text(
                         walletMoney ? PriceConverter.convertPrice(profileController.profileModel?.data?.wallet?.walletBalance ?? 0)
                             : (profileController.profileModel?.data?.loyaltyPoints ?? '0').toString(),
-                        style: textRobotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Theme.of(context).primaryColor),
+                        style: textRobotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Theme.of(context).accentTextColor),
                       ),
                       const SizedBox(width: Dimensions.paddingSizeDefault),
                     ]),
@@ -80,7 +81,7 @@ class WalletMoneyAmountWidget extends StatelessWidget {
                     ) : const SizedBox() :
                     Icon(
                       Icons.arrow_forward_ios,size: Dimensions.iconSizeMedium,
-                      color: Theme.of(context).primaryColor,
+                      color: Theme.of(context).accentTextColor,
                     ),
 
                   ]),

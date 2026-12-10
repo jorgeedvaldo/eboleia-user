@@ -8,6 +8,7 @@ import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/features/address/controllers/address_controller.dart';
 import 'package:ride_sharing_user_app/features/address/screens/add_new_address.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 enum AddressPage{home, sender, receiver}
 
 class HomeMyAddress extends StatefulWidget {
@@ -108,7 +109,7 @@ class _HomeMyAddressState extends State<HomeMyAddress> {
                       Theme.of(context).primaryColor.withValues(alpha:.07),
                       borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
                     ),
-                    child: Center(child: Icon(Icons.add, color: Theme.of(context).primaryColor)),
+                    child: Center(child: Icon(Icons.add, color: Theme.of(context).accentTextColor)),
                   ),
                 ),
 

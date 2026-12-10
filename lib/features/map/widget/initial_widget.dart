@@ -23,6 +23,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class InitialWidget extends StatefulWidget {
   final GlobalKey<ExpandableBottomSheetState> expandableKey;
   const InitialWidget({super.key, required this.expandableKey});
@@ -90,10 +91,10 @@ class _InitialWidgetState extends State<InitialWidget> {
                   rideController.toggleInitialWidgetExpansion();
                 },
                 child: Row(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.center, children: [
-                  Text('view_details'.tr, style: textRegular.copyWith(color: Theme.of(context).primaryColor)),
+                  Text('view_details'.tr, style: textRegular.copyWith(color: Theme.of(context).accentTextColor)),
                   const SizedBox(width: 1),
 
-                  Icon(rideController.isInitialWidgetRoutesExpand ? Icons.keyboard_arrow_down_outlined : Icons.keyboard_arrow_up_outlined, size: 22, color: Theme.of(context).primaryColor)
+                  Icon(rideController.isInitialWidgetRoutesExpand ? Icons.keyboard_arrow_down_outlined : Icons.keyboard_arrow_up_outlined, size: 22, color: Theme.of(context).accentTextColor)
                 ]),
               )
             ]),
@@ -125,7 +126,7 @@ class _InitialWidgetState extends State<InitialWidget> {
                     color: Theme.of(context).primaryColor.withValues(alpha:0.15),
                     borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
                   ),
-                  child: Text('coupon_applied'.tr,style: textBold.copyWith(color: Theme.of(context).primaryColor))
+                  child: Text('coupon_applied'.tr,style: textBold.copyWith(color: Theme.of(context).accentTextColor))
               ),
             ),
             const SizedBox(height: Dimensions.paddingSizeLarge),

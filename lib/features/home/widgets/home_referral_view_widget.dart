@@ -15,6 +15,7 @@ import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class HomeReferralViewWidget extends StatelessWidget {
   const HomeReferralViewWidget({super.key});
 
@@ -142,7 +143,7 @@ class ReferralViewBottomSheetWidget extends StatelessWidget {
                       color: Theme.of(context).highlightColor.withValues(alpha:0.2),
                       borderRadius: const BorderRadius.only(topRight: Radius.circular(Dimensions.radiusDefault), bottomRight: Radius.circular(Dimensions.radiusDefault)),
                     ),
-                    child: Icon(Icons.copy_rounded,color: Theme.of(context).primaryColor),
+                    child: Icon(Icons.copy_rounded,color: Theme.of(context).accentTextColor),
                   ),
                 )
               ]),

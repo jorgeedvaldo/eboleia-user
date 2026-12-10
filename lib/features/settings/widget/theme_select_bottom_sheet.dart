@@ -4,6 +4,7 @@ import 'package:ride_sharing_user_app/theme/theme_controller.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 /// Lets the rider pick light, dark, or follow the phone's setting.
 class ThemeSelectBottomSheet extends StatelessWidget {
   const ThemeSelectBottomSheet({super.key});
@@ -36,7 +37,7 @@ class ThemeSelectBottomSheet extends StatelessWidget {
                 selectedColor: Theme.of(context).primaryColor,
                 leading: Icon(_modeIcon(mode)),
                 title: Text(modeName(mode), style: textRegular.copyWith(fontSize: Dimensions.fontSizeDefault)),
-                trailing: themeController.themeMode == mode ? Icon(Icons.check_circle, color: Theme.of(context).primaryColor) : null,
+                trailing: themeController.themeMode == mode ? Icon(Icons.check_circle, color: Theme.of(context).accentTextColor) : null,
                 onTap: () {
                   themeController.setThemeMode(mode);
                   Navigator.of(context).pop();

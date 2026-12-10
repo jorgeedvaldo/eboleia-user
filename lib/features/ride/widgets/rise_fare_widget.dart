@@ -13,6 +13,7 @@ import 'package:ride_sharing_user_app/features/ride/controllers/ride_controller.
 import 'package:ride_sharing_user_app/features/splash/controllers/config_controller.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 enum RiseFare{ride, parcel}
 
 class RiseFareWidget extends StatefulWidget {
@@ -75,7 +76,7 @@ class _RiseFareWidgetState extends State<RiseFareWidget> {
                 ),
                 child: Center(
                   child: Text(
-                    '-', style: textRegular.copyWith(color: Theme.of(context).primaryColor),
+                    '-', style: textRegular.copyWith(color: Theme.of(context).accentTextColor),
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -89,7 +90,7 @@ class _RiseFareWidgetState extends State<RiseFareWidget> {
               ),
               child: IntrinsicWidth(child: TextFormField(
                 textAlign: TextAlign.center,
-                style: textRobotoRegular.copyWith(color: Theme.of(context).primaryColor),
+                style: textRobotoRegular.copyWith(color: Theme.of(context).accentTextColor),
                 onTap: () => parcelController.focusOnBottomSheet(widget.expandableKey),
                 controller: riseFareController,
                 textInputAction: TextInputAction.done,

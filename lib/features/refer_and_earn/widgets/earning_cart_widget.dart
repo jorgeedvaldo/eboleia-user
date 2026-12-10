@@ -8,6 +8,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class EarningCartWidget extends StatelessWidget {
   final Transaction transaction;
   const EarningCartWidget({super.key,required this.transaction});
@@ -43,7 +44,7 @@ class EarningCartWidget extends StatelessWidget {
 
             Text(
               '+${PriceConverter.convertPrice(transaction.credit ?? 0)}',
-              style: textRobotoBold.copyWith(color: Theme.of(context).primaryColor),
+              style: textRobotoBold.copyWith(color: Theme.of(context).accentTextColor),
             ),
 
           ]),

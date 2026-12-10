@@ -32,6 +32,7 @@ import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import '../../../helper/extensin_helper.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class SetDestinationScreen extends StatefulWidget {
   final Address? address;
   final String? searchText;
@@ -183,7 +184,7 @@ class _SetDestinationScreenState extends State<SetDestinationScreen> {
                                   ]),
                                 )),
                                 ],
-                              ) : Text('+  ${"add_pickup_note".tr}', style: textRegular.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall)),
+                              ) : Text('+  ${"add_pickup_note".tr}', style: textRegular.copyWith(color: Theme.of(context).accentTextColor, fontSize: Dimensions.fontSizeSmall)),
                             ),
 
                             Padding(
@@ -293,13 +294,13 @@ class _SetDestinationScreenState extends State<SetDestinationScreen> {
                                 const SizedBox(width: Dimensions.paddingSizeSmall),
 
                                 Row(crossAxisAlignment: CrossAxisAlignment.end,children: [
-                                  Icon(Icons.add, color: Theme.of(context).primaryColor,size: 16),
+                                  Icon(Icons.add, color: Theme.of(context).accentTextColor,size: 16),
 
                                   Padding(
                                     padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
                                     child: Text(
                                       'add_entrance'.tr,
-                                      style: textRegular.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall,),
+                                      style: textRegular.copyWith(color: Theme.of(context).accentTextColor, fontSize: Dimensions.fontSizeSmall,),
                                     ),
                                   ),
                                 ]),

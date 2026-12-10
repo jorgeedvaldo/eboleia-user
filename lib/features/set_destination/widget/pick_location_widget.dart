@@ -7,6 +7,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 import 'package:ride_sharing_user_app/helper/text_scale_helper.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class PickLocationWidget extends StatelessWidget {
   final TripDetails? rideDetails;
   final FocusNode? focusNode;
@@ -55,13 +56,13 @@ class PickLocationWidget extends StatelessWidget {
 
         IconTapTarget(semanticLabel: 'pick_on_map'.tr,
           onTap: locationIconTap,
-          child: Icon(Icons.place_outlined, color: Theme.of(context).primaryColor),
+          child: Icon(Icons.place_outlined, color: Theme.of(context).accentTextColor),
         ),
 
         if(isShowCrossButton)
         IconTapTarget(semanticLabel: 'remove'.tr,
           onTap: ()=> Get.find<LocationController>().setExtraRoute(remove: true),
-          child: Icon(Icons.clear, color: Theme.of(context).primaryColor),
+          child: Icon(Icons.clear, color: Theme.of(context).accentTextColor),
         ),
 
       ]),

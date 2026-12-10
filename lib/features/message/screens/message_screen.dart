@@ -21,6 +21,7 @@ import 'dart:math' as math;
 import 'package:ride_sharing_user_app/helper/text_scale_helper.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class MessageScreen extends StatefulWidget {
   final String channelId;
   final String tripId;
@@ -275,7 +276,7 @@ class _MessageScreenState extends State<MessageScreen> {
                           Images.microphone,
                           width: Dimensions.iconSizeMedium,
                           height: Dimensions.iconSizeMedium,
-                          color: Theme.of(context).primaryColor,
+                          color: Theme.of(context).accentTextColor,
                         ),
                       ) :
                       IconTapTarget(semanticLabel: 'send'.tr,
@@ -368,7 +369,7 @@ class _VoiceRecordingRow extends StatelessWidget {
           builder: (messageController) => Row(children: [
             Text(
               _formatDuration(messageController.recordDuration),
-              style: textMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeDefault),
+              style: textMedium.copyWith(color: Theme.of(context).accentTextColor, fontSize: Dimensions.fontSizeDefault),
             ),
             const SizedBox(width: Dimensions.paddingSizeSmall),
             Expanded(child: _VoiceWaveform(amplitudes: messageController.voiceAmplitudes, color: Theme.of(context).primaryColor)),

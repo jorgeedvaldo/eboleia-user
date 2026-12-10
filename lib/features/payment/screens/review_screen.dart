@@ -11,6 +11,7 @@ import 'package:ride_sharing_user_app/common_widgets/body_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/helper/text_scale_helper.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class ReviewScreen extends StatefulWidget {
   final String tripId;
   const ReviewScreen({super.key, required this.tripId});
@@ -41,9 +42,9 @@ class _ReviewScreenState extends State<ReviewScreen> {
 
                   Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeOverLarge),
                     child: Center(child: Text('payment_successful'.tr,
-                      style: textSemiBold.copyWith(color: Theme.of(context).primaryColor)))),
+                      style: textSemiBold.copyWith(color: Theme.of(context).accentTextColor)))),
 
-                  Text('review'.tr, style: textSemiBold.copyWith(color: Theme.of(context).primaryColor),),
+                  Text('review'.tr, style: textSemiBold.copyWith(color: Theme.of(context).accentTextColor),),
                   Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
                     child: Text('share_your_feeling_with_us'.tr,
                       style: textRegular.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color, fontSize: Dimensions.fontSizeSmall))),

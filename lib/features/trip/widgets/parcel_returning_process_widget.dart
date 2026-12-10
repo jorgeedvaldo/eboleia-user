@@ -10,6 +10,7 @@ import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class ParcelReturningProcessWidget extends StatelessWidget {
   const ParcelReturningProcessWidget({super.key});
 
@@ -62,7 +63,7 @@ class ParcelReturningProcessWidget extends StatelessWidget {
                   }
                 });
               },
-              label: Text('parcel_received'.tr,style: TextStyle(color: Theme.of(context).primaryColor)),
+              label: Text('parcel_received'.tr,style: TextStyle(color: Theme.of(context).accentTextColor)),
               dismissThresholds: 0.5, dismissible: false, shimmer: false,
               width: 1170, height: 40, buttonSize: 40, radius: 20,
               icon: Center(child: Container(
@@ -123,7 +124,7 @@ Widget parcelReceivedDialog(BuildContext context){
             padding: EdgeInsets.symmetric(horizontal: Get.width * 0.2),
             child: Text(
               'your_parcel_returned_successfully'.tr,
-              style: textSemiBold.copyWith(color: Theme.of(context).primaryColor),
+              style: textSemiBold.copyWith(color: Theme.of(context).accentTextColor),
               textAlign: TextAlign.center,
             ),
           ),

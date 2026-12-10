@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>DriveMond</string>
+	<string>eBoleia</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>DriveMond</string>
+	<string>eBoleia</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -33,19 +33,19 @@
 	<key>UIMainStoryboardFile</key>
 	<string>Main</string>
 	<key>NSCameraUsageDescription</key>
-    <string>This app need camera access for taking photo for user profile picture.</string>
+    <string>A eBoleia precisa de aceder à câmara para tirar a fotografia do seu perfil.</string>
     <key>NSPrivacyAccessedAPITypes</key>
     <string>This app need location permission for tracking driver start to destination trip.</string>
     <key>NSLocationWhenInUseUsageDescription</key>
-    <string>This app needs access to location for pick location for creating a ride request, Then driver can pickup you.</string>
+    <string>A eBoleia precisa da sua localização para definir o ponto de recolha da viagem, para que o motorista o possa ir buscar.</string>
     <key>NSLocationAlwaysUsageDescription</key>
-        <string>This app needs access to location for pick location for creating a ride request, Then driver can pickup you</string>
+        <string>A eBoleia precisa da sua localização para definir o ponto de recolha da viagem, para que o motorista o possa ir buscar.</string>
     <key>NSPhotoLibraryUsageDescription</key>
-    <string>This app need photo gallery access for taking photo for user profile picture.</string>
+    <string>A eBoleia precisa de aceder à galeria para escolher a fotografia do seu perfil.</string>
     <key>NSMicrophoneUsageDescription</key>
-    <string>This app needs microphone access for voice search and sending voice messages in chat.</string>
+    <string>A eBoleia precisa de aceder ao microfone para a pesquisa por voz e para enviar mensagens de voz no chat.</string>
     <key>NSSpeechRecognitionUsageDescription</key>
-    <string>Permission required to record audio for speech recognition</string>
+    <string>Permissão necessária para gravar áudio para o reconhecimento de voz.</string>
     <key>UIBackgroundModes</key>
     <array>
         <string>fetch</string>

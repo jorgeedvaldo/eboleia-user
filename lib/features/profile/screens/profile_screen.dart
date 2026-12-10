@@ -28,6 +28,7 @@ import 'package:ride_sharing_user_app/common_widgets/body_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -261,7 +262,7 @@ class ProfileScreen extends StatelessWidget {
 
   Column _buildColumnItem(String title,String value,BuildContext context) {
     return Column(children: [
-      Text(value,style: textBold.copyWith(color: Theme.of(context).primaryColor,
+      Text(value,style: textBold.copyWith(color: Theme.of(context).accentTextColor,
         fontSize: Dimensions.fontSizeExtraLarge,
       )),
 

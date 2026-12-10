@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- eBoleia design system (keep in sync with lib/core/theme/app_colors.dart) -->
+    <color name="eboleia_primary">#FFC300</color>
+    <color name="eboleia_secondary">#111111</color>
+    <color name="eboleia_background">#FFFFFF</color>
+</resources>

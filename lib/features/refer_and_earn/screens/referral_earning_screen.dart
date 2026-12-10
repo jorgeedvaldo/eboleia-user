@@ -12,6 +12,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class ReferralEarningScreen extends StatelessWidget {
   const ReferralEarningScreen({super.key});
 
@@ -35,7 +36,7 @@ class ReferralEarningScreen extends StatelessWidget {
                   Text('your_earning'.tr,style: textRegular.copyWith(color: Get.isDarkMode ? Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha:0.9) : null)),
                   const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                  Text(PriceConverter.convertPrice(Get.find<ProfileController>().profileModel?.data?.wallet?.referralEarn ?? 0),style: textRobotoBold.copyWith(color: Theme.of(context).primaryColor,fontSize: 20))
+                  Text(PriceConverter.convertPrice(Get.find<ProfileController>().profileModel?.data?.wallet?.referralEarn ?? 0),style: textRobotoBold.copyWith(color: Theme.of(context).accentTextColor,fontSize: 20))
                 ]),
 
                 Image.asset(Images.loyaltyPoint,height: 40,width: 40)

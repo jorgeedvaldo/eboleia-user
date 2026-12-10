@@ -6,6 +6,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class WalletFilterBottomSheet extends StatelessWidget {
   const WalletFilterBottomSheet({super.key});
 
@@ -205,7 +206,7 @@ class _DurationDropdown extends StatelessWidget {
             borderRadius: BorderRadius.circular(4),
             child: Icon(Icons.edit_calendar_outlined,
                 size: 18,
-                color: Theme.of(context).primaryColor),
+                color: Theme.of(context).accentTextColor),
           ) :
           Icon(Icons.arrow_drop_down, color: Theme.of(context).disabledColor), items: items.asMap().entries.map((e) =>
             DropdownMenuItem<int>(
@@ -220,7 +221,7 @@ class _DurationDropdown extends StatelessWidget {
                 isCustomItem && isCustomSelected ? _customLabel(context) : e.value.tr,
                 style: textRegular.copyWith(
                   fontSize: Dimensions.fontSizeDefault,
-                  color: isCustomItem && isCustomSelected ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyMedium?.color,
+                  color: isCustomItem && isCustomSelected ? Theme.of(context).accentTextColor : Theme.of(context).textTheme.bodyMedium?.color,
                 ),
                 overflow: TextOverflow.ellipsis,
               ),
@@ -325,7 +326,7 @@ class _RadioOption extends StatelessWidget {
               label,
               style: textRegular.copyWith(
                 fontSize: Dimensions.fontSizeDefault,
-                color: _isSelected ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyMedium?.color,
+                color: _isSelected ? Theme.of(context).accentTextColor : Theme.of(context).textTheme.bodyMedium?.color,
               ),
             ),
           ],

@@ -16,6 +16,7 @@ import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class OfferCouponCardWidget extends StatelessWidget {
   final bool fromCouponScree;
   final Coupon coupon;
@@ -72,7 +73,7 @@ class OfferCouponCardWidget extends StatelessWidget {
                     const SizedBox(height: Dimensions.paddingSizeThree),
 
                     Row(children: [
-                      Text('${coupon.couponCode}',style: textBold.copyWith(color: Theme.of(context).primaryColor, fontSize: 16), overflow: TextOverflow.ellipsis),
+                      Text('${coupon.couponCode}',style: textBold.copyWith(color: Theme.of(context).accentTextColor, fontSize: 16), overflow: TextOverflow.ellipsis),
                       const SizedBox(width: Dimensions.paddingSizeDefault),
 
                       IconTapTarget(semanticLabel: 'copy'.tr,
@@ -121,7 +122,7 @@ class OfferCouponCardWidget extends StatelessWidget {
                   '${coupon.coupon}%' :
                   PriceConverter.convertPrice(double.parse(coupon.coupon ?? '0'))} ${'off'.tr} ',
                   style: textBold.copyWith(
-                    color: Theme.of(context).primaryColor,
+                    color: Theme.of(context).accentTextColor,
                     fontSize: Dimensions.fontSizeLarge ,
                   ),
                 )),
@@ -147,7 +148,7 @@ class OfferCouponCardWidget extends StatelessWidget {
                         'applied'.tr : 'apply'.tr,
                         style: textRegular.copyWith(
                           color: couponController.couponModel!.data![index].isApplied! ?
-                          Theme.of(context).primaryColor : Theme.of(context).cardColor,
+                          Theme.of(context).accentTextColor : Theme.of(context).cardColor,
                         ),
                       ),
                     ) ,
@@ -221,7 +222,7 @@ class CouponDetailsBottomSheet extends StatelessWidget {
               Clipboard.setData(ClipboardData(text: coupon.couponCode ?? ''));
               showCustomSnackBar('copied'.tr,isError: false);
             },
-              child: Icon(Icons.copy, color: Theme.of(context).primaryColor,size: 16,),
+              child: Icon(Icons.copy, color: Theme.of(context).accentTextColor,size: 16,),
           )
         ]),
 

@@ -8,6 +8,7 @@ import 'package:ride_sharing_user_app/features/my_offer/widgets/best_offer_shimm
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class BestOfferWidget extends StatelessWidget {
   const BestOfferWidget({super.key});
 
@@ -33,7 +34,7 @@ class BestOfferWidget extends StatelessWidget {
                 child: Text(
                   'see_all'.tr,
                   style: textRegular.copyWith(
-                    color: Get.isDarkMode ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha:0.75),
+                    color: Get.isDarkMode ? Theme.of(context).accentTextColor : Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha:0.75),
                   ),
                 ),
               ),

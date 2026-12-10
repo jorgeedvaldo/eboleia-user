@@ -13,6 +13,7 @@ import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/features/address/domain/models/address_model.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class MyAddressScreen extends StatefulWidget {
   const MyAddressScreen({super.key});
 
@@ -71,7 +72,7 @@ class _MyAddressScreenState extends State<MyAddressScreen> {
 
         floatingActionButton: FloatingActionButton(
           backgroundColor: Theme.of(context).cardColor,
-          child: Icon(Icons.add_circle, color: Theme.of(context).primaryColor,size: Dimensions.iconSizeExtraLarge,),
+          child: Icon(Icons.add_circle, color: Theme.of(context).accentTextColor,size: Dimensions.iconSizeExtraLarge,),
           onPressed: () {
             Get.to(() =>  const AddNewAddress());
           }
@@ -100,7 +101,7 @@ class AddressCard extends StatelessWidget {
                 child: SizedBox(width: Dimensions.iconSizeLarge, child: Image.asset(
                   address.addressLabel == 'home' ? Images.homeIcon : address.addressLabel == 'office'
                       ? Images.workIcon: Images.otherIcon,
-                  color: Get.find<ThemeController>().darkTheme ? Theme.of(context).primaryColor : Theme.of(context).hintColor,
+                  color: Get.find<ThemeController>().darkTheme ? Theme.of(context).accentTextColor : Theme.of(context).hintColor,
                 )),
               ),
             ),
@@ -108,7 +109,7 @@ class AddressCard extends StatelessWidget {
             Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(address.addressLabel!.tr,
-                  style: textBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor)),
+                  style: textBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).accentTextColor)),
                 Text(address.address!),
               ]),
             )),

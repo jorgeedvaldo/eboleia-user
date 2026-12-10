@@ -23,6 +23,7 @@ import 'package:ride_sharing_user_app/common_widgets/app_bar_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/body_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class PaymentScreen extends StatefulWidget {
   final bool fromParcel;
   const PaymentScreen({super.key,  this.fromParcel = false});
@@ -162,7 +163,7 @@ class _PaymentScreenState extends State<PaymentScreen> with WidgetsBindingObserv
                                   rideController.finalFare!.paidFare! + double.parse(paymentController.tipAmount),
                                 ),
                                 style: textBold.copyWith(fontSize: Dimensions.fontSizeOverLarge,
-                                  color: Theme.of(context).primaryColor,
+                                  color: Theme.of(context).accentTextColor,
                                 ),
                               ),
 

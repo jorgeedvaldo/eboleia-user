@@ -7,6 +7,7 @@ import 'package:ride_sharing_user_app/features/map/controllers/map_controller.da
 import 'package:ride_sharing_user_app/features/parcel/controllers/parcel_controller.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class ProductDetailsWidget extends StatefulWidget {
   const ProductDetailsWidget({super.key});
 
@@ -78,7 +79,7 @@ class RowText extends StatelessWidget {
             Theme.of(context).textTheme.displayLarge!.color,
             fontSize: Dimensions.fontSizeDefault,
         ))),
-        Text(leadingText??'',style: textMedium.copyWith(color: Theme.of(context).primaryColor,fontSize: Dimensions.fontSizeDefault)),
+        Text(leadingText??'',style: textMedium.copyWith(color: Theme.of(context).accentTextColor,fontSize: Dimensions.fontSizeDefault)),
       ]),
     );
   }

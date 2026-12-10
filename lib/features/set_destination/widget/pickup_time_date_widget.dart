@@ -9,6 +9,7 @@ import 'package:ride_sharing_user_app/helper/extensin_helper.dart';
 import 'package:ride_sharing_user_app/helper/ride_controller_helper.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class PickupTimeDateWidget extends StatelessWidget {
   const PickupTimeDateWidget({super.key});
 
@@ -32,7 +33,7 @@ class PickupTimeDateWidget extends StatelessWidget {
             child: IntrinsicHeight(
               child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Row(spacing: Dimensions.paddingSizeExtraSmall, children: [
-                  Icon(Icons.calendar_today_outlined, size: 14, color: Theme.of(context).primaryColor),
+                  Icon(Icons.calendar_today_outlined, size: 14, color: Theme.of(context).accentTextColor),
 
                   Text(DateFormat('EEE, d MMM').format(RideControllerHelper.dateFormatToShow(rideController.scheduleTripDate)))
                 ]),
@@ -56,7 +57,7 @@ class PickupTimeDateWidget extends StatelessWidget {
             child: IntrinsicHeight(
               child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Row(spacing: Dimensions.paddingSizeSmall, children: [
-                  Icon(Icons.calendar_today_outlined, size: 14, color: Theme.of(context).primaryColor),
+                  Icon(Icons.calendar_today_outlined, size: 14, color: Theme.of(context).accentTextColor),
 
                   Text('pickup_now'.tr)
                 ]),

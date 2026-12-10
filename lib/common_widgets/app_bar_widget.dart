@@ -14,6 +14,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final bool showBackButton;
@@ -177,7 +178,7 @@ class _TripHistoryFilter extends StatelessWidget {
                   color: Theme.of(context).cardColor,
                   shape: BoxShape.circle
               ),
-              child: Icon(Icons.filter_list_sharp, color: Theme.of(context).primaryColor,size: 16),
+              child: Icon(Icons.filter_list_sharp, color: Theme.of(context).accentTextColor,size: 16),
             ),
             maxListHeight: 200,
             items: tripController.filterList.map((item) => CustomDropdownMenuItem<int>(
@@ -185,7 +186,7 @@ class _TripHistoryFilter extends StatelessWidget {
               child: Text(item.tr,
                 style: textRegular.copyWith(
                   color: tripController.filterIndex == tripController.filterList.indexOf(item) ?
-                  Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyLarge!.color,
+                  Theme.of(context).accentTextColor : Theme.of(context).textTheme.bodyLarge!.color,
                 ),
               ),
             )).toList(),

@@ -3,6 +3,7 @@ import 'package:ride_sharing_user_app/localization/language_model.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 /// One row of the language picker: the language's flag (or its code in a badge when it has
 /// none) and the language's native and English names.
 class LanguageTile extends StatelessWidget {
@@ -35,7 +36,7 @@ class LanguageTile extends StatelessWidget {
               child: FittedBox(child: Padding(
                 padding: const EdgeInsets.all(Dimensions.paddingSizeThree),
                 child: Text(language.languageCode.toUpperCase(),
-                  style: textSemiBold.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
+                  style: textSemiBold.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).accentTextColor),
                   maxLines: 1,
                 ),
               )),

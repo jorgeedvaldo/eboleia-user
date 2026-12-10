@@ -19,6 +19,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class ParcelOngoingBottomSheetWidget extends StatefulWidget {
   final GlobalKey<ExpandableBottomSheetState> expandableKey;
   const ParcelOngoingBottomSheetWidget({super.key, required this.expandableKey});
@@ -45,7 +46,7 @@ class _ParcelOngoingBottomSheetWidgetState extends State<ParcelOngoingBottomShee
 
           const ActivityScreenRiderDetails(),
           Padding(padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-            child: Text('trip_details'.tr,style: textBold.copyWith(fontSize: Dimensions.fontSizeDefault,color: Theme.of(context).primaryColor),),),
+            child: Text('trip_details'.tr,style: textBold.copyWith(fontSize: Dimensions.fontSizeDefault,color: Theme.of(context).accentTextColor),),),
 
           if(rideController.tripDetails != null)
             RouteWidget(totalDistance: rideController.estimatedDistance,

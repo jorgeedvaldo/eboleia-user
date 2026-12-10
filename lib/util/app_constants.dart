@@ -4,11 +4,11 @@ import 'package:ride_sharing_user_app/localization/language_model.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 
 class AppConstants {
-  static const String appName = 'Drivemond';
+  static const String appName = 'eBoleia';
   static const String baseUrl = 'https://eboleia.com/app';
   static const double appVersion = 3.5; /// Flutter SDK 3.50.1
   static const String googleServerClientId = '76471554747-k8l4iefl236bq751f8lacsh28ron2leu.apps.googleusercontent.com';
-  static const String fontFamily = 'SFProText';
+  static const String fontFamily = 'Montserrat';
   static const double coverageRadiusInMeter = 50;
   static const String configUri = '/api/customer/configuration';
   static const String registration = '/api/customer/auth/registration';

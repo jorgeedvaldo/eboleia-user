@@ -13,6 +13,7 @@ import 'package:ride_sharing_user_app/features/auth/screens/reset_password_scree
 import 'package:ride_sharing_user_app/common_widgets/app_bar_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/body_widget.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class SettingScreen extends StatefulWidget {
   const SettingScreen({super.key});
 
@@ -42,7 +43,7 @@ class _SettingScreenState extends State<SettingScreen> {
           padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
           child: Column(children: [
             _SettingRow(
-              icon: CustomAssetImageWidget(Images.languageSetting, width: 20, height: 20, color: Theme.of(context).primaryColor),
+              icon: CustomAssetImageWidget(Images.languageSetting, width: 20, height: 20, color: Theme.of(context).accentTextColor),
               title: 'language'.tr,
               value: languageName,
               onTap: () => showModalBottomSheet(isDismissible: false, enableDrag: false,
@@ -52,7 +53,7 @@ class _SettingScreenState extends State<SettingScreen> {
             const SizedBox(height: Dimensions.paddingSize),
 
             GetBuilder<ThemeController>(builder: (themeController) => _SettingRow(
-              icon: CustomAssetImageWidget(Images.themeLogo, width: 20, color: Theme.of(context).primaryColor),
+              icon: CustomAssetImageWidget(Images.themeLogo, width: 20, color: Theme.of(context).accentTextColor),
               title: 'theme'.tr,
               value: ThemeSelectBottomSheet.modeName(themeController.themeMode),
               onTap: () => showModalBottomSheet(
@@ -64,7 +65,7 @@ class _SettingScreenState extends State<SettingScreen> {
             const SizedBox(height: Dimensions.paddingSize),
 
             _SettingRow(
-              icon: CustomAssetImageWidget(Images.passwordSvg, width: 20, height: 20, color: Theme.of(context).primaryColor),
+              icon: CustomAssetImageWidget(Images.passwordSvg, width: 20, height: 20, color: Theme.of(context).accentTextColor),
               title: Get.find<ProfileController>().profileModel?.data?.loggedInVia != 'otp' ? 'change_password'.tr : 'set_password'.tr,
               onTap: () => Get.to(() =>  const ResetPasswordScreen(fromChangePassword: true, phoneNumber: '')),
             ),

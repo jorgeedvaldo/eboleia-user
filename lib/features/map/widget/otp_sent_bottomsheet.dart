@@ -26,6 +26,7 @@ import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/helper/duration_helper.dart';
 
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class OtpSentBottomSheet extends StatefulWidget {
   final String firstRoute;
   final String secondRoute;
@@ -141,7 +142,7 @@ class _OtpSentBottomSheetState extends State<OtpSentBottomSheet> {
         const Column(children: [BannerShimmer(), BannerShimmer()]) :
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           const SizedBox(height: Dimensions.paddingSizeSmall,),
-          Text('rider_arrived'.tr,style: textSemiBold.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall),),
+          Text('rider_arrived'.tr,style: textSemiBold.copyWith(color: Theme.of(context).accentTextColor, fontSize: Dimensions.fontSizeSmall),),
 
           const SizedBox(height: Dimensions.paddingSizeSmall,),
 

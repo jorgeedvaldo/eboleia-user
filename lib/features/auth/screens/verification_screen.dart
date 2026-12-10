@@ -16,6 +16,7 @@ import 'package:ride_sharing_user_app/common_widgets/app_bar_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/body_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class VerificationScreen extends StatefulWidget {
   final String number;
   final VerificationForm form;
@@ -200,7 +201,7 @@ class VerificationScreenState extends State<VerificationScreen> {
                           '${'resend_it'.tr} ',
                         ),
 
-                        Text('(${_seconds}s)', style: textRegular.copyWith(color: Theme.of(context).primaryColor)),
+                        Text('(${_seconds}s)', style: textRegular.copyWith(color: Theme.of(context).accentTextColor)),
                       ])
                     ],
                   ),

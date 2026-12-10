@@ -28,6 +28,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class AcceptingAndOngoingBottomSheet extends StatefulWidget {
   final String firstRoute;
   final String secondRoute;
@@ -136,7 +137,7 @@ class _AcceptingAndOngoingBottomSheetState extends State<AcceptingAndOngoingBott
 
                 Text(
                   rideController.tripDetails?.paymentMethod?.replaceAll(RegExp('[\\W_]+'),' ').capitalize ?? 'cash'.tr,
-                  style: TextStyle(color: Theme.of(context).primaryColor),
+                  style: TextStyle(color: Theme.of(context).accentTextColor),
                 )
               ]),
             ]),
@@ -205,7 +206,7 @@ class _AcceptingAndOngoingBottomSheetState extends State<AcceptingAndOngoingBott
 
           Text(
             rideController.currentRideState == RideState.outForPickup ? 'rider_is_coming'.tr : 'trip_is_ongoing'.tr,
-            style: textSemiBold.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall),
+            style: textSemiBold.copyWith(color: Theme.of(context).accentTextColor, fontSize: Dimensions.fontSizeSmall),
           ),
           const SizedBox(height: Dimensions.paddingSizeSmall),
 

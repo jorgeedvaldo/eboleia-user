@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class ButtonWidget extends StatelessWidget {
   final Function()? onPressed;
   final String buttonText;
@@ -69,7 +70,7 @@ class ButtonWidget extends StatelessWidget {
             icon != null ?
             Padding(
               padding: const EdgeInsetsDirectional.only(end: Dimensions.paddingSizeExtraSmall),
-              child: Icon(icon, color: transparent ? Theme.of(context).primaryColor : Colors.white),
+              child: Icon(icon, color: transparent ? Theme.of(context).accentTextColor : Colors.white),
             ) :
             imageIcon != null ?
             Padding(

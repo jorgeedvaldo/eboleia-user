@@ -8,6 +8,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class LoyaltyPointCard extends StatelessWidget {
   final Points points;
   const LoyaltyPointCard({super.key, required this.points});
@@ -31,7 +32,7 @@ class LoyaltyPointCard extends StatelessWidget {
                 const SizedBox(width: Dimensions.paddingSizeSmall),
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(' ${points.model!.tr}',
-                    style: textSemiBold.copyWith(color: Theme.of(context).primaryColor),
+                    style: textSemiBold.copyWith(color: Theme.of(context).accentTextColor),
                   ),
 
                   Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
@@ -47,7 +48,7 @@ class LoyaltyPointCard extends StatelessWidget {
                   '${points.points!}',
                 style: textBold.copyWith(
                     color:points.type == 'debit' ?
-                    Theme.of(context).colorScheme.error : Theme.of(context).primaryColor),
+                    Theme.of(context).colorScheme.error : Theme.of(context).accentTextColor),
               ),
             ]),
           ),

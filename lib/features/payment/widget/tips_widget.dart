@@ -9,6 +9,7 @@ import 'package:ride_sharing_user_app/features/payment/controllers/payment_contr
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class TipsWidget extends StatefulWidget {
   const TipsWidget({super.key});
 
@@ -79,7 +80,7 @@ class _TipsWidgetState extends State<TipsWidget> {
                       color: Theme.of(context).hintColor.withValues(alpha:0.0)),
                 ),
               ),
-              style: textRobotoBold.copyWith(color: Theme.of(context).primaryColor),
+              style: textRobotoBold.copyWith(color: Theme.of(context).accentTextColor),
               onChanged: (String amount){
                 amountController.text = '${Get.find<ConfigController>().config?.currencySymbol ?? '\$'}'
                     '${amount.replaceAll(Get.find<ConfigController>().config?.currencySymbol ?? '\$', '')}';

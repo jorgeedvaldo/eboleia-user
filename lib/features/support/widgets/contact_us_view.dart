@@ -8,6 +8,7 @@ import 'package:ride_sharing_user_app/features/splash/controllers/config_control
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class ContactUsView extends StatelessWidget {
   const ContactUsView({super.key});
 
@@ -59,10 +60,10 @@ class ContactUsView extends StatelessWidget {
 
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Row(children: [
-                  Image.asset(Images.call, color: Theme.of(context).primaryColor, height: 14, width: 14),
+                  Image.asset(Images.call, color: Theme.of(context).accentTextColor, height: 14, width: 14),
                   const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                  Text(Get.find<ConfigController>().config!.businessContactPhone ?? '', style: textMedium.copyWith(color: Theme.of(context).primaryColor))
+                  Text(Get.find<ConfigController>().config!.businessContactPhone ?? '', style: textMedium.copyWith(color: Theme.of(context).accentTextColor))
                 ]),
 
                 Container(
@@ -100,10 +101,10 @@ class ContactUsView extends StatelessWidget {
 
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                   Row(children: [
-                    Icon(Icons.email, color: Theme.of(context).primaryColor, size: 14),
+                    Icon(Icons.email, color: Theme.of(context).accentTextColor, size: 14),
                     const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                    Text(Get.find<ConfigController>().config!.businessContactEmail ?? '', style: textMedium.copyWith(color: Theme.of(context).primaryColor))
+                    Text(Get.find<ConfigController>().config!.businessContactEmail ?? '', style: textMedium.copyWith(color: Theme.of(context).accentTextColor))
                   ]),
 
                   Container(

@@ -7,6 +7,7 @@ import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/features/ride/controllers/ride_controller.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class ApplyCoupon extends StatefulWidget {
   final String tripId;
   const ApplyCoupon({super.key, required this.tripId});
@@ -36,7 +37,7 @@ class _ApplyCouponState extends State<ApplyCoupon> {
 
               const SizedBox(width: Dimensions.paddingSizeSmall,),
               Text(
-              '( - ${PriceConverter.convertPrice(Get.find<RideController>().finalFare!.couponAmount!.toDouble())} ${'off'.tr} )',style: textRobotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault,color: Theme.of(context).primaryColor),)
+              '( - ${PriceConverter.convertPrice(Get.find<RideController>().finalFare!.couponAmount!.toDouble())} ${'off'.tr} )',style: textRobotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault,color: Theme.of(context).accentTextColor),)
             ])),
       ) : const SizedBox();
         }

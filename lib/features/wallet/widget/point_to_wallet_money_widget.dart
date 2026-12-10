@@ -13,6 +13,7 @@ import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class PointToWalletMoneyWidget extends StatefulWidget {
   const PointToWalletMoneyWidget({super.key});
 
@@ -77,7 +78,7 @@ class _PointToWalletMoneyWidgetState extends State<PointToWalletMoneyWidget> {
                 keyboardType: TextInputType.number,
                 inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9]'))],
                 decoration: InputDecoration(
-                  prefixStyle: TextStyle(color: Theme.of(context).primaryColor),
+                  prefixStyle: TextStyle(color: Theme.of(context).accentTextColor),
                   hintText: 'enter_point'.tr,
                   hintStyle: textRegular.copyWith(
                     color: Theme.of(context).hintColor.withValues(alpha:.5),
@@ -94,7 +95,7 @@ class _PointToWalletMoneyWidgetState extends State<PointToWalletMoneyWidget> {
                   color:
                   (Get.find<ProfileController>().profileModel?.data?.loyaltyPoints ?? 0) >=
                       _convertDouble(amountController.text) ?
-                  Theme.of(context).primaryColor :
+                  Theme.of(context).accentTextColor :
                   Theme.of(context).colorScheme.error,
                 ),
                 onChanged: (String value) {

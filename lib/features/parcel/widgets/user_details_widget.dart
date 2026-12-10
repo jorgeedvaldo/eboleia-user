@@ -4,6 +4,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/features/parcel/controllers/parcel_controller.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class UserDetailsWidget extends StatefulWidget {
   final String name;
   final String contactNumber;
@@ -23,7 +24,7 @@ class _UserDetailsWidgetState extends State<UserDetailsWidget> {
         child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           Text(
             '${widget.type.tr} ${'details'.tr}',
-            style: textSemiBold.copyWith(color: Theme.of(context).primaryColor),
+            style: textSemiBold.copyWith(color: Theme.of(context).accentTextColor),
           ),
 
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [

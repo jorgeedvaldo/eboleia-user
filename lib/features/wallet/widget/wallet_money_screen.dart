@@ -18,6 +18,7 @@ import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class WalletMoneyScreen extends StatefulWidget {
   const WalletMoneyScreen({super.key});
   @override
@@ -144,7 +145,7 @@ class _WalletMoneyScreenState extends State<WalletMoneyScreen> {
                       shape: BoxShape.circle,
                       border: Border.all(color: Theme.of(context).primaryColor)
                   ),
-                  child: Icon(Icons.filter_list_sharp, color: Theme.of(context).primaryColor,size: 16),
+                  child: Icon(Icons.filter_list_sharp, color: Theme.of(context).accentTextColor,size: 16),
                 ),
               )
             ],

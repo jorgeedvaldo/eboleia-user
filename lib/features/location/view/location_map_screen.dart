@@ -11,6 +11,7 @@ import 'package:ride_sharing_user_app/features/location/controllers/location_con
 import 'package:ride_sharing_user_app/common_widgets/app_bar_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/body_widget.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class LocationScreen extends StatefulWidget {
   final AddressModel? address;
   const LocationScreen({super.key, required this.address});
@@ -74,7 +75,7 @@ class LocationScreenState extends State<LocationScreen> {
                       children: [
                         Row(children: [
                           Icon(Icons.location_on,
-                            size: 30, color: Theme.of(context).primaryColor,
+                            size: 30, color: Theme.of(context).accentTextColor,
                           ),
                           const SizedBox(width: 10),
                           Expanded(
@@ -87,7 +88,7 @@ class LocationScreenState extends State<LocationScreen> {
                           ),
                         ]),
                         // Text('- ${widget.address!.contactPersonName}', style: textMedium.copyWith(
-                        //   color: Theme.of(context).primaryColor,
+                        //   color: Theme.of(context).accentTextColor,
                         //   fontSize: Dimensions.fontSizeLarge,
                         // )),
                         //Text('- ${widget.address!.contactPersonNumber}', style: textRegular),

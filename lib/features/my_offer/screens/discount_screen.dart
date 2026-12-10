@@ -11,6 +11,7 @@ import 'package:ride_sharing_user_app/helper/date_converter.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class DiscountScreen extends StatelessWidget {
   final OfferModel offerModel;
   const DiscountScreen({super.key,required this.offerModel});
@@ -62,7 +63,7 @@ class DiscountScreen extends StatelessWidget {
                         ),
                         child: Padding(
                           padding: const EdgeInsetsDirectional.only(start: Dimensions.paddingSizeSmall),
-                          child: Icon(Icons.info,color: Theme.of(context).primaryColor),
+                          child: Icon(Icons.info,color: Theme.of(context).accentTextColor),
                         ),
                       )
                     ]),

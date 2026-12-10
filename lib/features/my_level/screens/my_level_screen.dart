@@ -13,6 +13,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class MyLevelScreen extends StatefulWidget {
   const MyLevelScreen({super.key});
 
@@ -139,7 +140,7 @@ class _MyLevelScreenState extends State<MyLevelScreen> {
                               levelController.levelModel?.data?.completedCurrentLevelTarget?.cancellationRatePoint ?? 0,
                               levelController.levelModel?.data?.completedCurrentLevelTarget?.reviewGivenPoint ?? 0,
                             )).toInt()} ',
-                            style: textMedium.copyWith(color: Theme.of(context).primaryColor),
+                            style: textMedium.copyWith(color: Theme.of(context).accentTextColor),
                           ),
                           TextSpan(
                             text: 'points_away_from_the_next_level'.tr,
@@ -159,7 +160,7 @@ class _MyLevelScreenState extends State<MyLevelScreen> {
                         levelController.levelModel?.data?.currentLevel?.targetedCancelPoint ?? 0,
                         levelController.levelModel?.data?.currentLevel?.targetedReviewPoint ?? 0,
                       ).toInt()} ',
-                      style: textRegular.copyWith(color: Theme.of(context).primaryColor),
+                      style: textRegular.copyWith(color: Theme.of(context).accentTextColor),
                     ),
                   ],
                 ),
@@ -538,7 +539,7 @@ class TargetNotificationTitle extends StatelessWidget {
     ) :
     completedValue == targetValue ?
     Text('${'congrats'.tr}!',
-      style: textBold.copyWith(color: Theme.of(context).primaryColor,
+      style: textBold.copyWith(color: Theme.of(context).accentTextColor,
         fontSize: Dimensions.fontSizeDefault,
       ),
     ) :

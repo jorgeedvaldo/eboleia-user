@@ -19,6 +19,7 @@ import 'package:ride_sharing_user_app/common_widgets/custom_text_field.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class ParcelInfoWidget extends StatefulWidget {
   final bool isSender;
   final GlobalKey<ExpandableBottomSheetState> expandableKey;
@@ -185,7 +186,7 @@ class _ParcelInfoWidgetState extends State<ParcelInfoWidget> {
                           addressController.addressList?[index].addressLabel == 'home' ? Images.homeIcon :
                           addressController.addressList?[index].addressLabel == 'office' ? Images.workIcon : Images.otherIcon,
                           color: Get.find<ThemeController>().darkTheme ?
-                          Theme.of(context).primaryColor :
+                          Theme.of(context).accentTextColor :
                           Theme.of(context).hintColor,
                           height: 16,width: 16,
                         ),

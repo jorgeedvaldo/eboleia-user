@@ -17,6 +17,7 @@ import 'package:ride_sharing_user_app/features/splash/controllers/config_control
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
 
@@ -176,10 +177,10 @@ class _SignInScreenState extends State<SignInScreen> {
 
                     ),
                     child: Text('sign_up'.tr, style: textMedium.copyWith(
-                        color: Theme.of(context).primaryColor,
+                        color: Theme.of(context).accentTextColor,
                         fontSize: Dimensions.fontSizeSmall,
                         decoration: TextDecoration.underline,
-                        decorationColor: Theme.of(context).primaryColor
+                        decorationColor: Theme.of(context).accentTextColor
                     )),
                   )
                 ],
@@ -193,7 +194,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   children: [
                     Text(
                         "terms_and_condition".tr, style: textMedium.copyWith(
-                        color: Theme.of(context).primaryColor,
+                        color: Theme.of(context).accentTextColor,
                         fontSize: Dimensions.fontSizeSmall
                     )),
                   ],

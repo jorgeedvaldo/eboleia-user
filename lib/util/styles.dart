@@ -33,41 +33,40 @@ const textHeavy = TextStyle(
 );
 
 const textRobotoRegular = TextStyle(
-  fontFamily: 'Roboto',
+  fontFamily: AppConstants.fontFamily,
   fontWeight: FontWeight.w400,
 );
 
 const textRobotoMedium = TextStyle(
-  fontFamily: 'Roboto',
+  fontFamily: AppConstants.fontFamily,
   fontWeight: FontWeight.w500,
 );
 
 const textRobotoBold = TextStyle(
-  fontFamily: 'Roboto',
+  fontFamily: AppConstants.fontFamily,
   fontWeight: FontWeight.w700,
 );
 
 const textRobotoBlack = TextStyle(
-  fontFamily: 'Roboto',
+  fontFamily: AppConstants.fontFamily,
   fontWeight: FontWeight.w900,
 );
 
 // Getters, not variables: they are read each time a widget builds, so they follow the theme
 // that is on screen now instead of the one active when this file was first loaded.
+// Flat design: only very soft shadows (and none in dark mode).
 List<BoxShadow>? get searchBoxShadow => Get.isDarkMode ? null : const [BoxShadow(
-    offset: Offset(0,3),
-    color: Color(0x208F94FB), blurRadius: 5, spreadRadius: 2)];
+    offset: Offset(0,2),
+    color: Color(0x0F000000), blurRadius: 8)];
 
 
 List<BoxShadow>? get cardShadow => Get.isDarkMode? null:[BoxShadow(
-  offset: const Offset(1, 0),
-  blurRadius: 1,spreadRadius: 1,
-  color: Colors.black.withValues(alpha:0.5),
+  offset: const Offset(0, 2),
+  blurRadius: 8,
+  color: Colors.black.withValues(alpha:0.05),
 )];
 
 
-List<BoxShadow>? get shadow => Get.isDarkMode ? [BoxShadow(
-    offset: const Offset(0,3),
-    color: Colors.black.withValues(alpha: 0.3), blurRadius: 1, spreadRadius: 2)] : [BoxShadow(
-    offset: const Offset(0,3),
-    color: Colors.grey[100]!, blurRadius: 1, spreadRadius: 2)];
+List<BoxShadow>? get shadow => Get.isDarkMode ? null : [BoxShadow(
+    offset: const Offset(0,2),
+    color: Colors.black.withValues(alpha: 0.04), blurRadius: 8)];

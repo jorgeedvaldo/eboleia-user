@@ -31,6 +31,7 @@ import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/features/map/widget/share_location_bottom_sheet.dart';
 
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 enum MapScreenType{ride, splash, parcel, location}
 
 class MapScreen extends StatefulWidget {
@@ -270,7 +271,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver{
             alignment: AlignmentDirectional.bottomEnd,
             child: CustomIconCard(semanticLabel: 'my_location'.tr,
               icon: Images.currentLocation,
-              iconColor: Theme.of(context).primaryColor,
+              iconColor: Theme.of(context).accentTextColor,
               onTap: () async {
                 final MapController mapController = Get.find<MapController>();
                 mapController.markUserCameraGesture();

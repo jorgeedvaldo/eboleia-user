@@ -12,6 +12,7 @@ import 'package:ride_sharing_user_app/features/coupon/controllers/coupon_control
 import 'package:ride_sharing_user_app/features/payment/controllers/payment_controller.dart';
 import 'package:ride_sharing_user_app/features/ride/controllers/ride_controller.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class TripFareSummery extends StatelessWidget {
   final bool fromPayment;
   final bool fromParcel;
@@ -144,7 +145,7 @@ class TripFareSummery extends StatelessWidget {
                           return DropdownMenuItem<String>(
                             value: value,
                             child: Text(value.tr,
-                              style: textRegular.copyWith(fontSize: Dimensions.fontSizeDefault,color: Theme.of(context).primaryColor),
+                              style: textRegular.copyWith(fontSize: Dimensions.fontSizeDefault,color: Theme.of(context).accentTextColor),
                               textAlign: TextAlign.right,
                             ),
                           );

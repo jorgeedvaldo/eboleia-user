@@ -5,6 +5,7 @@ import 'package:ride_sharing_user_app/helper/price_converter.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class ParcelItemInfoWidget extends StatefulWidget {
   final String? icon;
   final String title;
@@ -63,7 +64,7 @@ class _ParcelItemInfoWidgetState extends State<ParcelItemInfoWidget> {
                   },
 
                   child: Padding(padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                      child: Icon(Icons.info,color: Theme.of(context).primaryColor,size: 16,))),
+                      child: Icon(Icons.info,color: Theme.of(context).accentTextColor,size: 16,))),
             ) : const SizedBox()]),
 
           widget.subTitle != null ?
@@ -94,7 +95,7 @@ class _ParcelItemInfoWidgetState extends State<ParcelItemInfoWidget> {
           ),
         ) :
         widget.paymentType != null ?
-        Text(widget.paymentType!,style: textRegular.copyWith(color: Theme.of(context).primaryColor)) :
+        Text(widget.paymentType!,style: textRegular.copyWith(color: Theme.of(context).accentTextColor)) :
         widget.discount ?
         Text(
           '-${PriceConverter.convertPrice(widget.amount)}',

@@ -14,6 +14,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class PasswordLoginScreen extends StatefulWidget {
   const PasswordLoginScreen({super.key});
 
@@ -145,7 +146,7 @@ class _PasswordLoginScreenState extends State<PasswordLoginScreen> {
                             Get.to(() => const ForgotPasswordScreen(from: VerificationForm.resetPassword));
                           },
                           child: Text('forgot_password'.tr, style: textRegular.copyWith(
-                            fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor,
+                            fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).accentTextColor,
                           )),
                         ),
                       ),

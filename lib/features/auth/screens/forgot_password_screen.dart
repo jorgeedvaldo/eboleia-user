@@ -21,6 +21,7 @@ import 'package:ride_sharing_user_app/common_widgets/custom_text_field.dart';
 
 import '../../support/screens/support_screen.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class ForgotPasswordScreen extends StatefulWidget {
   final String? phoneNumber;
   final VerificationForm from;
@@ -152,10 +153,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                               ),
                               child: Text('sign_up'.tr, style: textMedium.copyWith(
-                                color: Theme.of(context).primaryColor,
+                                color: Theme.of(context).accentTextColor,
                                 fontSize: Dimensions.fontSizeSmall,
                                 decoration: TextDecoration.underline,
-                                decorationColor: Theme.of(context).primaryColor,
+                                decorationColor: Theme.of(context).accentTextColor,
                               )),
                             ),
                           ],
@@ -220,10 +221,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                                   TextSpan(
                                     text: 'support'.tr,
                                     style: textMedium.copyWith(
-                                      color: Theme.of(context).primaryColor,
+                                      color: Theme.of(context).accentTextColor,
                                       fontSize: Dimensions.fontSizeSmall,
                                       decoration: TextDecoration.underline,
-                                      decorationColor: Theme.of(context).primaryColor,
+                                      decorationColor: Theme.of(context).accentTextColor,
                                     ),
                                     recognizer: TapGestureRecognizer()
                                       ..onTap = () => Get.to(() => const HelpAndSupportScreen()),

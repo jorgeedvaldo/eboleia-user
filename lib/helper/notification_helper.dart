@@ -425,14 +425,14 @@ class NotificationHelper {
 
   static Future<void> hintForBetterServiceLocationTurnOn({String? body}) async {
     BigTextStyleInformation bigTextStyleInformation = BigTextStyleInformation(
-      body ?? 'When your\'re riding with ${AppConstants.appName}, your location is being collected for faster pick-ups and safety features. Manage permissions in your device\'s settings',
+      body ?? 'Quando viaja com a ${AppConstants.appName}, a sua localização é recolhida para recolhas mais rápidas e funcionalidades de segurança. Pode gerir as permissões nas definições do dispositivo.',
       htmlFormatBigText: true,
-      contentTitle: 'Faster pick-ups, safer trips',
+      contentTitle: 'Recolhas mais rápidas, viagens mais seguras',
       htmlFormatContentTitle: true,
     );
     var androidPlatformChannelSpecifics = AndroidNotificationDetails(
-      'hexaride',
-      'hexaride',
+      'hexaride', // channel id: keep, the manifest and pushes use it
+      'eBoleia',
       channelDescription: 'progress channel description',
       styleInformation: bigTextStyleInformation,
       channelShowBadge: true,
@@ -440,13 +440,13 @@ class NotificationHelper {
       priority: Priority.high,
       onlyAlertOnce: true,
       showProgress: false,
-      color: const Color(0xFF00A08D),
+      color: const Color(0xFFFFC300),
     );
     var platformChannelSpecifics = NotificationDetails(android: androidPlatformChannelSpecifics);
     flutterLocalNotificationsPlugin.show(
         id: 0,
-        title: 'Faster pick-ups, safer trips',
-        body: body ?? 'When your\'re riding with ${AppConstants.appName}, your location is being collected for faster pick-ups and safety features. Manage permissions in your device\'s settings',
+        title: 'Recolhas mais rápidas, viagens mais seguras',
+        body: body ?? 'Quando viaja com a ${AppConstants.appName}, a sua localização é recolhida para recolhas mais rápidas e funcionalidades de segurança. Pode gerir as permissões nas definições do dispositivo.',
         notificationDetails: platformChannelSpecifics,
         payload: 'item x'
     );
@@ -496,8 +496,8 @@ class NotificationHelper {
       );
     }
     final AndroidNotificationDetails androidPlatformChannelSpecifics = AndroidNotificationDetails(
-      'hexaride',
-      'hexaride',
+      'hexaride', // channel id: keep, the manifest and pushes use it
+      'eBoleia',
       priority: Priority.max,
       importance: Importance.max,
       playSound: true,

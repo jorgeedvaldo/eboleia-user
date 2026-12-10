@@ -11,6 +11,7 @@ import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/features/coupon/domain/models/coupon_model.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class CouponWidget extends StatefulWidget {
   final Coupon coupon;
   const CouponWidget({super.key, required this.coupon});
@@ -85,7 +86,7 @@ class _CouponWidgetState extends State<CouponWidget> {
                           widget.coupon.name??'',
                           style: textMedium.copyWith(
                             fontSize: Dimensions.fontSizeDefault,
-                            color: Theme.of(context).primaryColor,
+                            color: Theme.of(context).accentTextColor,
                           ),
                         ),
                       ),
@@ -96,7 +97,7 @@ class _CouponWidgetState extends State<CouponWidget> {
                           '${'code'.tr} : ${widget.coupon.couponCode??''}',
                           style: textMedium.copyWith(
                             fontSize: Dimensions.fontSizeDefault,
-                            color: Theme.of(context).primaryColor,
+                            color: Theme.of(context).accentTextColor,
                           ),
                         ),
                       ),

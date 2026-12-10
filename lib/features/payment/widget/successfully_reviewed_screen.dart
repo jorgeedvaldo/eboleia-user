@@ -9,6 +9,7 @@ import 'package:ride_sharing_user_app/common_widgets/app_bar_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/body_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class SuccessfullyReviewedScreen extends StatefulWidget {
   const SuccessfullyReviewedScreen({super.key});
 
@@ -43,7 +44,7 @@ class _SuccessfullyReviewedScreenState extends State<SuccessfullyReviewedScreen>
                       style: textMedium.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color)),
 
                     const SizedBox(height: Dimensions.paddingSizeDefault,),
-                    Text('review_submitted_successful'.tr, style: textSemiBold.copyWith(color: Theme.of(context).primaryColor))
+                    Text('review_submitted_successful'.tr, style: textSemiBold.copyWith(color: Theme.of(context).accentTextColor))
                   ],),
                 ),),
             );

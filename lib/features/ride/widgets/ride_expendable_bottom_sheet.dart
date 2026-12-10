@@ -21,6 +21,7 @@ import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/common_widgets/confirmation_dialog_widget.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class RideExpendableBottomSheet extends StatefulWidget {
   final GlobalKey<ExpandableBottomSheetState> expandableKey;
   const RideExpendableBottomSheet({super.key, required this.expandableKey});
@@ -154,7 +155,7 @@ class _RideExpendableBottomSheetState extends State<RideExpendableBottomSheet> {
                                 text: "your_destination".tr,
                                 style: textMedium.copyWith(
                                   fontSize: Dimensions.fontSizeDefault,
-                                  color: Theme.of(context).primaryColor,
+                                  color: Theme.of(context).accentTextColor,
                                 ),
                               ),
                             ],

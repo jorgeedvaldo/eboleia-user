@@ -8,6 +8,7 @@ import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/features/parcel/controllers/parcel_controller.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class DottedBorderCard extends StatelessWidget {
   const DottedBorderCard({super.key});
 
@@ -34,7 +35,7 @@ class DottedBorderCard extends StatelessWidget {
                 child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,children: [
 
                   Column(crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [Text('send'.tr,style: textMedium.copyWith(color: Theme.of(context).primaryColor,fontSize: Dimensions.fontSizeOverLarge),),
+                    children: [Text('send'.tr,style: textMedium.copyWith(color: Theme.of(context).accentTextColor,fontSize: Dimensions.fontSizeOverLarge),),
                       Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
                         child: Text('safest_delivery'.tr,style: textMedium.copyWith(color: Theme.of(context).hintColor,fontSize: Dimensions.fontSizeDefault)))]),
                   const Spacer(),

@@ -14,6 +14,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class NotificationCard extends StatelessWidget {
   final Notifications notification;
   final Notifications? previousNotification;
@@ -52,7 +53,7 @@ class NotificationCard extends StatelessWidget {
                   _getIcons(notification.notificationType ?? ''),
                   width: 20,height: 20,
                   fit: BoxFit.cover,
-                  color: Theme.of(context).primaryColor,
+                  color: Theme.of(context).accentTextColor,
                 ),
               ),
               const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -146,7 +147,7 @@ class NotificationCard extends StatelessWidget {
                   fit: BoxFit.cover,
                   color: (notification.isRead ?? false) ?
                   Theme.of(context).hintColor :
-                  Theme.of(context).primaryColor,
+                  Theme.of(context).accentTextColor,
                 ),
               ),
 

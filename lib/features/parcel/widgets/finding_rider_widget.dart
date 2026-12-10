@@ -14,6 +14,7 @@ import 'package:ride_sharing_user_app/features/map/controllers/map_controller.da
 import 'package:ride_sharing_user_app/features/parcel/controllers/parcel_controller.dart';
 import 'package:ride_sharing_user_app/features/ride/controllers/ride_controller.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 enum FindingRide{ride, parcel}
 
 class FindingRiderWidget extends StatefulWidget {
@@ -180,7 +181,7 @@ class _FindingRiderWidgetState extends State<FindingRiderWidget> {
                     }
                   });
                 },
-                child: Text('switch_to_regular_trip'.tr, style: textMedium.copyWith(color: Theme.of(context).primaryColor)),
+                child: Text('switch_to_regular_trip'.tr, style: textMedium.copyWith(color: Theme.of(context).accentTextColor)),
               )
             ],
 
@@ -195,7 +196,7 @@ class _FindingRiderWidgetState extends State<FindingRiderWidget> {
                   _showWholeSheet();
                 },
                 label: Text(
-                  'cancel_searching'.tr,style: TextStyle(color: Theme.of(context).primaryColor),
+                  'cancel_searching'.tr,style: TextStyle(color: Theme.of(context).accentTextColor),
                 ),
                 dismissThresholds: 0.5, dismissible: false, shimmer: false,
                 width: 1170, height: 40, buttonSize: 40, radius: Dimensions.radiusExtraLarge,

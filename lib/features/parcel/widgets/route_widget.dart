@@ -8,6 +8,7 @@ import 'package:ride_sharing_user_app/features/parcel/controllers/parcel_control
 import 'package:ride_sharing_user_app/features/ride/controllers/ride_controller.dart';
 import 'package:ride_sharing_user_app/common_widgets/divider_widget.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class RouteWidget extends StatefulWidget {
   final String totalDistance;
   final String fromAddress;
@@ -70,7 +71,7 @@ class _RouteWidgetState extends State<RouteWidget> {
               )),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              Text('to'.tr,style: textRegular.copyWith(color: Theme.of(context).primaryColor)),
+              Text('to'.tr,style: textRegular.copyWith(color: Theme.of(context).accentTextColor)),
 
               SizedBox(height: widget.extraOneAddress.isNotEmpty ? Dimensions.paddingSizeSmall : 0),
 

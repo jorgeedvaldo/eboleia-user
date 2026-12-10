@@ -71,8 +71,8 @@ Future<void> main() async {
     // background or killed use it instead of the fallback "Miscellaneous" channel.
     await flutterLocalNotificationsPlugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()?.createNotificationChannel(
       const AndroidNotificationChannel(
-        'hexaride',
-        'hexaride',
+        'hexaride', // channel id: keep, the manifest and pushes use it
+        'eBoleia',
         importance: Importance.max,
         playSound: true,
         sound: RawResourceAndroidNotificationSound('notification'),

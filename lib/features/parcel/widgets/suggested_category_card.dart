@@ -10,6 +10,7 @@ import 'package:ride_sharing_user_app/features/ride/controllers/ride_controller.
 import 'package:ride_sharing_user_app/features/splash/controllers/config_controller.dart';
 import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class SuggestedCategoryCard extends StatelessWidget {
   final SuggestedCategory suggestedCategory;
   const SuggestedCategoryCard({super.key, required this.suggestedCategory});
@@ -37,7 +38,7 @@ class SuggestedCategoryCard extends StatelessWidget {
             child: Column(children: [
 
               Row(children: [
-                Expanded(child: Text(suggestedCategory.name!, style: textMedium.copyWith(color: Theme.of(context).primaryColor),)),
+                Expanded(child: Text(suggestedCategory.name!, style: textMedium.copyWith(color: Theme.of(context).accentTextColor),)),
                 ImageWidget(image: '${Get.find<ConfigController>().config?.imageBaseUrl?.vehicleCategory}/${suggestedCategory.image}',
                     width: 50,height: 50, fit: BoxFit.contain),
               ]),

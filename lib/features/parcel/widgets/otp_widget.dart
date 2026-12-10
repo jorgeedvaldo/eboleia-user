@@ -6,6 +6,7 @@ import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/features/ride/controllers/ride_controller.dart';
 
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class OtpWidget extends StatefulWidget {
   final bool isParcel;
   const OtpWidget({super.key, required this.isParcel});
@@ -75,7 +76,7 @@ class _OtpWidgetState extends State<OtpWidget> {
               TextSpan(
                 text: 'share_the_pin'.tr,
                 style: textSemiBold.copyWith(
-                  color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeDefault,
+                  color: Theme.of(context).accentTextColor, fontSize: Dimensions.fontSizeDefault,
                 ),
               ),
 

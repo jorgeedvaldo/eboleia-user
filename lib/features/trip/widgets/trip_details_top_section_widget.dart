@@ -12,6 +12,7 @@ import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class TripDetailsTopSectionWidget extends StatelessWidget {
   final TripDetails? tripDetails;
   const TripDetailsTopSectionWidget({super.key, required this.tripDetails});
@@ -154,7 +155,7 @@ class TripDetailsTopSectionWidget extends StatelessWidget {
           ( tripDetails!.discountActualFare! > 0 ? tripDetails!.discountActualFare! : tripDetails!.actualFare!),
         ),
         style: textSemiBold.copyWith(
-            color: Theme.of(context).primaryColor,
+            color: Theme.of(context).accentTextColor,
             fontSize: Dimensions.fontSizeOverLarge
         ),
       ),

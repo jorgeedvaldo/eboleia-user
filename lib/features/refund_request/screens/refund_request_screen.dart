@@ -21,6 +21,7 @@ import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class RefundRequestScreen extends StatefulWidget {
   final String tripId;
   const RefundRequestScreen({super.key,required this.tripId});
@@ -388,7 +389,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                     Expanded(
                       child: ButtonWidget(
                         backgroundColor: Theme.of(context).cardColor,
-                        textColor: Theme.of(context).primaryColor,
+                        textColor: Theme.of(context).accentTextColor,
                         showBorder: true,
                         buttonText: 'cancel'.tr,
                         onPressed: ()=> Get.back(),

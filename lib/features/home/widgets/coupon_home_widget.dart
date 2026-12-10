@@ -10,6 +10,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/helper/text_scale_helper.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class HomeCouponWidget extends StatelessWidget {
   const HomeCouponWidget({super.key});
 
@@ -33,7 +34,7 @@ class HomeCouponWidget extends StatelessWidget {
                 onTap: () => Get.to(() => MyOfferScreen(isCoupon: true, fromDashboard: true)),
                 child: Text('see_all'.tr,style: textRegular.copyWith(
                   color: Get.isDarkMode ?
-                  Theme.of(context).primaryColor :
+                  Theme.of(context).accentTextColor :
                   Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha:0.75),
                 )),
               ),
@@ -108,7 +109,7 @@ class HomeCouponWidget extends StatelessWidget {
                               color: Get.isDarkMode ?
                               Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha:0.9) :
                               couponController.couponModel!.data![index].isApplied! ?
-                              Theme.of(context).primaryColor : Theme.of(context).cardColor,
+                              Theme.of(context).accentTextColor : Theme.of(context).cardColor,
                             ),
                           ),
                         ) ,

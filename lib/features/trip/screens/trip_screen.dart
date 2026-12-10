@@ -12,6 +12,7 @@ import 'package:ride_sharing_user_app/common_widgets/no_data_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/paginated_list_widget.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class TripScreen extends StatefulWidget {
   final bool fromProfile;
   const TripScreen({super.key, required this.fromProfile});
@@ -69,7 +70,7 @@ class _TripScreenState extends State<TripScreen> with SingleTickerProviderStateM
                     unselectedLabelColor: Colors.grey,
                     tabAlignment: TabAlignment.start,
                     isScrollable: true,
-                    labelColor: Get.isDarkMode ? Colors.white.withValues(alpha:0.9) : Theme.of(context).primaryColor,
+                    labelColor: Get.isDarkMode ? Colors.white.withValues(alpha:0.9) : Theme.of(context).accentTextColor,
                     labelStyle: textSemiBold.copyWith(),
                     indicator: UnderlineTabIndicator(borderSide: BorderSide(color: Theme.of(context).primaryColor, width: 1)),
                     dividerHeight: 1,

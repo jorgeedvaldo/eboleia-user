@@ -6,6 +6,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/helper/duration_helper.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 /// Shared ride: tells the passenger the driver serves another passenger first,
 /// e.g. "Picking up another passenger first · 4 Min". Hidden otherwise.
 class SharedRideStopNoticeWidget extends StatelessWidget {
@@ -38,7 +39,7 @@ class SharedRideStopNoticeWidget extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraSmall),
       child: Text(
         stop.durationSec == null ? label : '$label · ${DurationHelper.fromSeconds(stop.durationSec)}',
-        style: textMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
+        style: textMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).accentTextColor),
       ),
     );
   }

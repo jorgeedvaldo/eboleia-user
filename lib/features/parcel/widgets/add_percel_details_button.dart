@@ -5,6 +5,7 @@ import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/features/map/controllers/map_controller.dart';
 import 'package:ride_sharing_user_app/features/parcel/controllers/parcel_controller.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class AddParcelDetailsButton extends StatefulWidget {
   const AddParcelDetailsButton({super.key});
 
@@ -33,7 +34,7 @@ class _AddParcelDetailsButtonState extends State<AddParcelDetailsButton> {
                 Text('add_product_details'.tr)]),
 
 
-              Icon(Icons.arrow_forward_ios_outlined,color: Theme.of(context).primaryColor,size: 16)])),
+              Icon(Icons.arrow_forward_ios_outlined,color: Theme.of(context).accentTextColor,size: 16)])),
           const SizedBox(height: Dimensions.paddingSizeDefault,),
         ],
       ),

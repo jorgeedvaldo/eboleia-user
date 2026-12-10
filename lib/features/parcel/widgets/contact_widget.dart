@@ -7,6 +7,7 @@ import 'package:ride_sharing_user_app/features/ride/controllers/ride_controller.
 import 'package:url_launcher/url_launcher.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class ContactWidget extends StatelessWidget {
   final String driverId;
    const ContactWidget({super.key, required this.driverId});
@@ -21,7 +22,7 @@ class ContactWidget extends StatelessWidget {
               onTap: () => Get.find<MessageController>().createChannel(driverId,  Get.find<RideController>().tripDetails?.id),
               child: Padding(
                   padding: const EdgeInsetsDirectional.only(top:Dimensions.paddingSizeDefault,bottom:Dimensions.paddingSizeDefault, end: Dimensions.paddingSizeExtraLarge),
-                child: SizedBox(width: Dimensions.iconSizeLarge, child: Image.asset(Images.customerMessage, color: Theme.of(context).primaryColor)),
+                child: SizedBox(width: Dimensions.iconSizeLarge, child: Image.asset(Images.customerMessage, color: Theme.of(context).accentTextColor)),
               ),
           ),
 
@@ -31,7 +32,7 @@ class ContactWidget extends StatelessWidget {
               onTap: () async  =>  await _launchUrl("tel:${Get.find<RideController>().tripDetails!.driver!.phone}"),
             child: Padding(
                 padding: const EdgeInsetsDirectional.only(start:Dimensions.paddingSizeLarge, top: Dimensions.paddingSizeSmall,bottom: Dimensions.paddingSizeSmall),
-              child: SizedBox(width: Dimensions.iconSizeLarge, child: Image.asset(Images.customerCall, color: Theme.of(context).primaryColor)),
+              child: SizedBox(width: Dimensions.iconSizeLarge, child: Image.asset(Images.customerCall, color: Theme.of(context).accentTextColor)),
             ),
           ),
 

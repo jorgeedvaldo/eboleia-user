@@ -9,6 +9,7 @@ import 'package:ride_sharing_user_app/features/parcel/controllers/parcel_control
 import 'package:ride_sharing_user_app/features/ride/controllers/ride_controller.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class ChooseEfficientVehicleWidget extends StatefulWidget {
 
   const ChooseEfficientVehicleWidget({super.key});
@@ -34,7 +35,7 @@ class _ChooseEfficientVehicleWidgetState extends State<ChooseEfficientVehicleWid
               }) : const SizedBox(),
 
               Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault), child: Text(
-                'find_your_best_parcel_delivery_vehicles'.tr,style: textMedium.copyWith(color: Theme.of(context).primaryColor))),
+                'find_your_best_parcel_delivery_vehicles'.tr,style: textMedium.copyWith(color: Theme.of(context).accentTextColor))),
 
               Text('find_your_best_parcel_delivery_vehicles_hint'.tr,
                 style: textMedium.copyWith(color: Theme.of(context).hintColor),

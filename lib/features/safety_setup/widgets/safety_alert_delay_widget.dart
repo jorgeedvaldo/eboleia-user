@@ -9,6 +9,7 @@ import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 class SafetyAlertDelayWidget extends StatelessWidget {
   const SafetyAlertDelayWidget({super.key});
 
@@ -68,7 +69,7 @@ class SafetyAlertDelayWidget extends StatelessWidget {
 
             ButtonWidget(
               buttonText: 'skip_for_now'.tr,
-              textColor: Theme.of(context).primaryColor,
+              textColor: Theme.of(context).accentTextColor,
               onPressed: () => Get.back(),
               backgroundColor: Theme.of(context).cardColor,
               borderColor: Theme.of(context).primaryColor,
