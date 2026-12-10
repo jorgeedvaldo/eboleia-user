@@ -4,6 +4,7 @@ import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
+import 'package:ride_sharing_user_app/helper/maps/maps_availability.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:ride_sharing_user_app/features/location/widget/location_search_dialog.dart';
@@ -59,7 +60,7 @@ class _PickMapScreenState extends State<PickMapScreen> {
       body: SafeArea(child: Center(
         child: Stack(children: [
           // Kept outside the GetBuilder so controller updates (e.g. on camera move start) don't rebuild the map.
-          GoogleMap(
+          MapsGuard(child: GoogleMap(
             initialCameraPosition: CameraPosition(target: _initialTarget, zoom: 16),
             minMaxZoomPreference: const MinMaxZoomPreference(0, 16),
             onMapCreated: (GoogleMapController mapController) {
@@ -93,7 +94,7 @@ class _PickMapScreenState extends State<PickMapScreen> {
             style: Get.isDarkMode ?
             Get.find<ThemeController>().darkMap :
             Get.find<ThemeController>().lightMap,
-          ),
+          )),
 
           Positioned.fill(child: GetBuilder<LocationController>(builder: (locationController) {
             return Stack(children: [

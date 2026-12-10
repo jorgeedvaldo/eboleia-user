@@ -1048,5 +1048,6 @@
   "pickup_and_drop_off_are_the_same_place": "Pickup and drop-off are the same place. Pick a different drop-off.",
   "could_not_get_a_price": "Couldn't get a price for this trip. Please try again.",
   "something_went_wrong": "Something went wrong",
-  "account": "Account"
+  "account": "Account",
+  "map_unavailable": "The map is not available right now."
 }

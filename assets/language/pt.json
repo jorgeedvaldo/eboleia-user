@@ -1048,5 +1048,6 @@
   "pickup_and_drop_off_are_the_same_place": "A recolha e o destino são o mesmo local. Escolha outro destino.",
   "could_not_get_a_price": "Não foi possível obter o preço desta viagem. Tente novamente.",
   "something_went_wrong": "Ocorreu um erro",
-  "account": "Conta"
+  "account": "Conta",
+  "map_unavailable": "O mapa não está disponível de momento."
 }
