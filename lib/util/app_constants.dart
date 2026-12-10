@@ -1,7 +1,6 @@
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/onboard/domain/models/on_boarding_model.dart';
 import 'package:ride_sharing_user_app/localization/language_model.dart';
-import 'package:ride_sharing_user_app/util/images.dart';
 
 class AppConstants {
   static const String appName = 'eBoleia';
@@ -158,9 +157,8 @@ class AppConstants {
   /// (English when a language has no json). The one with isDefault is used before the rider picks one.
   static List<LanguageModel> languages = [
     // Default: Portuguese (Portugal spelling, pre-reform), as used in Angola.
-    LanguageModel(imageUrl: Images.angola, languageName: 'Português', countryCode: 'PT', languageCode: 'pt', isDefault: true),
-    LanguageModel(imageUrl: Images.unitedKingdom, languageName: 'English', countryCode: 'US', languageCode: 'en'),
-    LanguageModel(imageUrl: Images.saudi, languageName: 'Arabic', countryCode: 'SA', languageCode: 'ar', direction: 'rtl'),
+    LanguageModel(languageName: 'Português', countryCode: 'PT', languageCode: 'pt', isDefault: true),
+    LanguageModel(languageName: 'English', countryCode: 'US', languageCode: 'en'),
   ];
 
 
