@@ -2,7 +2,7 @@
 /// The server sends only the English name ('Bengali'); a rider looking for their language
 /// recognises 'বাংলা' faster.
 const Map<String, String> nativeLanguageNames = {
-  'af': 'Afrikaans', 'am': 'አማርኛ', 'ar': 'العربية', 'az': 'Azərbaycan', 'be': 'Беларуская',
+  'af': 'Afrikaans', 'am': 'አማርኛ', 'az': 'Azərbaycan', 'be': 'Беларуская',
   'bg': 'Български', 'bn': 'বাংলা', 'bs': 'Bosanski', 'ca': 'Català', 'cs': 'Čeština',
   'da': 'Dansk', 'de': 'Deutsch', 'el': 'Ελληνικά', 'en': 'English', 'es': 'Español',
   'et': 'Eesti', 'fa': 'فارسی', 'fi': 'Suomi', 'fil': 'Filipino', 'fr': 'Français',

@@ -10,9 +10,6 @@ class Images {
   static const String signUpScreenLogo = 'assets/illustrations/auth/signup.svg';
   static const String otpScreenLogo = 'assets/illustrations/auth/otp.svg';
   static const String forgotPasswordLogo = 'assets/illustrations/auth/forgot_password.svg';
-  static const String saudi = 'assets/image/saudi.png';
-  static const String angola = 'assets/image/angola.png';
-  static const String unitedKingdom = 'assets/image/united_kingdom.png';
   static const String placeholder = 'assets/image/placeholder.jpg';
   static const String personPlaceholder = 'assets/image/person_placeholder.png';
   static const String cameraPlaceholder = 'assets/image/camera_placeholder.png';
