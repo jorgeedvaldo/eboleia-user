@@ -14,6 +14,7 @@ import 'package:ride_sharing_user_app/features/splash/controllers/config_control
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class OnBoardingScreen extends StatefulWidget {
   final Map<String,dynamic>? notificationData;
   const OnBoardingScreen({super.key, required this.notificationData});
@@ -229,7 +230,7 @@ class _NavigationButtonWidget extends StatelessWidget {
             color: Theme.of(context).primaryColor,
             borderRadius: BorderRadius.circular(Dimensions.paddingSizeDefault)
           ),
-          child: Icon(Icons.arrow_forward_rounded, color: Theme.of(context).cardColor),
+          child: Icon(Icons.arrow_forward_rounded, color: AppColors.secondary),
         ),
       ),
       const SizedBox(width: Dimensions.paddingSizeExtraLarge),

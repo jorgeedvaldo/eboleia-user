@@ -11,6 +11,7 @@ import 'package:ride_sharing_user_app/features/splash/controllers/config_control
 import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
 
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class PolicyScreen extends StatelessWidget {
   final HtmlType htmlType;
   final String? image;
@@ -36,7 +37,7 @@ class PolicyScreen extends StatelessWidget {
               pinned: true,
               title: Text(
                 appBarData.title.tr,
-                style: textRegular.copyWith(color: Colors.white),
+                style: textRegular.copyWith(color: AppColors.secondary),
               ),
               flexibleSpace: FlexibleSpaceBar(
                 collapseMode: CollapseMode.pin,

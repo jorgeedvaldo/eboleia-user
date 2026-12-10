@@ -10,6 +10,7 @@ import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
 import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class TipsWidget extends StatefulWidget {
   const TipsWidget({super.key});
 
@@ -125,7 +126,7 @@ class _TipsWidgetState extends State<TipsWidget> {
                             index == 0 ? 'not_now'.tr :
                             '${Get.find<ConfigController>().config!.currencySymbol} ${_suggestedAmount[index]}',
                             style: textRegular.copyWith(color: index == selectedIndex
-                                ? Theme.of(context).cardColor
+                                ? AppColors.secondary
                                 : Theme.of(context).textTheme.bodyLarge!.color,
                             ),
                           ),
@@ -141,7 +142,7 @@ class _TipsWidgetState extends State<TipsWidget> {
                               color: Theme.of(context).primaryColor,
                             ),
                             child: Center(child: Text('popular'.tr, style: textRegular.copyWith(
-                              fontSize: Dimensions.fontSizeExtraSmall,color: Colors.white,
+                              fontSize: Dimensions.fontSizeExtraSmall,color: AppColors.secondary,
                             ))),
                           ) : const SizedBox(height: 5,width: 70,)
 

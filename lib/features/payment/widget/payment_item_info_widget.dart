@@ -7,6 +7,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
 import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class PaymentItemInfoWidget extends StatefulWidget {
   final String? icon;
   final String title;
@@ -58,7 +59,7 @@ class _PaymentItemInfoWidgetState extends State<PaymentItemInfoWidget> {
               content: Container(width: Get.width * 0.45,
                   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                   child: Text(widget.toolTipText!.tr,
-                      style: textRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeDefault))),
+                      style: textRegular.copyWith(color: AppColors.secondary, fontSize: Dimensions.fontSizeDefault))),
               child: InkWell(
                   onTap: () async {
                     tooltipController.showTooltip();

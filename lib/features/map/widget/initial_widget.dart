@@ -24,6 +24,7 @@ import 'package:ride_sharing_user_app/util/styles.dart';
 
 
 import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class InitialWidget extends StatefulWidget {
   final GlobalKey<ExpandableBottomSheetState> expandableKey;
   const InitialWidget({super.key, required this.expandableKey});
@@ -151,7 +152,7 @@ class _InitialWidgetState extends State<InitialWidget> {
                     padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                     child: Text(
                       'female_rider_tooltip'.tr,
-                      style: textRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeDefault),
+                      style: textRegular.copyWith(color: AppColors.secondary, fontSize: Dimensions.fontSizeDefault),
                     ),
                   ),
                   child: InkWell(

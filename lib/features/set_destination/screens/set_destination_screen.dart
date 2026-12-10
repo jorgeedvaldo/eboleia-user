@@ -33,6 +33,7 @@ import '../../../helper/extensin_helper.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
 import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class SetDestinationScreen extends StatefulWidget {
   final Address? address;
   final String? searchText;
@@ -265,7 +266,7 @@ class _SetDestinationScreenState extends State<SetDestinationScreen> {
                                       color: Theme.of(context).primaryColor,
                                       borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
                                     ),
-                                    child: const Icon(Icons.add, color: Colors.white),
+                                    child: const Icon(Icons.add, color: AppColors.secondary),
                                   ),
                                 ),
                             ]),

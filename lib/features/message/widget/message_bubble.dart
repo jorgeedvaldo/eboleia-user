@@ -20,6 +20,7 @@ import 'package:ride_sharing_user_app/features/splash/controllers/config_control
 import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 bool _isAudioFile(String? fileType) {
   return fileType != null && AppConstants.allowedAudioExtensionsForFile.contains(fileType.toLowerCase());
 }
@@ -410,7 +411,7 @@ class _AudioMessageBubbleState extends State<AudioMessageBubble> {
               shape: BoxShape.circle,
               color: isPlaying ? Theme.of(context).hintColor : Theme.of(context).primaryColor,
             ),
-            child: Icon(isPlaying ? Icons.pause : Icons.play_arrow, color: Colors.white, size: 18),
+            child: Icon(isPlaying ? Icons.pause : Icons.play_arrow, color: AppColors.secondary, size: 18),
           ),
         ),
         const SizedBox(width: Dimensions.paddingSizeSmall),

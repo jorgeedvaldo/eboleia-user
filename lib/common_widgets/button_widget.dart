@@ -5,6 +5,9 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
 import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
+import 'package:ride_sharing_user_app/core/theme/app_radius.dart';
+import 'package:ride_sharing_user_app/core/theme/app_spacing.dart';
 class ButtonWidget extends StatelessWidget {
   final Function()? onPressed;
   final String buttonText;
@@ -30,9 +33,9 @@ class ButtonWidget extends StatelessWidget {
     required this.buttonText,
     this.transparent = false,
     this.margin = EdgeInsets.zero,
-    this.width = Dimensions.webMaxWidth, this.height = 45,
+    this.width = Dimensions.webMaxWidth, this.height = AppSpacing.buttonHeight,
     this.fontSize,
-    this.radius = 5,
+    this.radius = AppRadius.button,
     this.icon,
     this.imageIcon,
     this.showBorder = false,
@@ -45,16 +48,20 @@ class ButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // eBoleia: yellow with black text; transparent variants use the accent text colour; disabled is grey.
+    final Color foreground = onPressed == null && backgroundColor == null
+        ? AppColors.onDisabled
+        : textColor ?? (transparent ? Theme.of(context).accentTextColor : AppColors.secondary);
     final ButtonStyle flatButtonStyle = TextButton.styleFrom(
       backgroundColor:
-      backgroundColor ?? (onPressed == null ? Theme.of(context).disabledColor : transparent ? Colors.transparent : Theme.of(context).primaryColor),
+      backgroundColor ?? (onPressed == null ? (transparent ? Colors.transparent : AppColors.disabled) : transparent ? Colors.transparent : Theme.of(context).primaryColor),
       // Never shorter than the 48 dp Material minimum tap target.
       minimumSize: Size(width, math.max(height, minTapHeight)),
       padding: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(radius),
         side: showBorder ?
-        BorderSide(color: borderColor ?? Theme.of(context).primaryColor,width: borderWidth) :
+        BorderSide(color: borderColor ?? Theme.of(context).accentTextColor, width: borderWidth) :
         const BorderSide(color: Colors.transparent),
       ),
     );
@@ -70,7 +77,7 @@ class ButtonWidget extends StatelessWidget {
             icon != null ?
             Padding(
               padding: const EdgeInsetsDirectional.only(end: Dimensions.paddingSizeExtraSmall),
-              child: Icon(icon, color: transparent ? Theme.of(context).accentTextColor : Colors.white),
+              child: Icon(icon, size: 20, color: foreground),
             ) :
             imageIcon != null ?
             Padding(
@@ -83,14 +90,14 @@ class ButtonWidget extends StatelessWidget {
               child: Text(
                 buttonText, textAlign: TextAlign.center,
                 style: boldText ?
-                textBold.copyWith(
-                  color: textColor ?? (transparent ? Theme.of(context).primaryColor : Colors.white),
+                textSemiBold.copyWith(
+                  color: foreground,
                   fontSize: fontSize ?? Dimensions.fontSizeDefault,
                   overflow: TextOverflow.ellipsis,
                 ) :
                 textRegular.copyWith(
-                  color: textColor ?? (transparent ? Theme.of(context).primaryColor : Colors.white),
-                  fontSize: fontSize ?? Dimensions.fontSizeLarge,
+                  color: foreground,
+                  fontSize: fontSize ?? Dimensions.fontSizeDefault,
                 ),
               ),
             ),

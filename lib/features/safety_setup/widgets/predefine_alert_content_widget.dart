@@ -16,6 +16,7 @@ import 'package:ride_sharing_user_app/util/styles.dart';
 
 import 'safety_radio_button.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class PredefineAlertContentWidget extends StatefulWidget {
   final bool fromTripDetailsScreen;
   const PredefineAlertContentWidget({super.key, this.fromTripDetailsScreen = false});
@@ -66,7 +67,7 @@ class _PredefineAlertContentWidgetState extends State<PredefineAlertContentWidge
               borderRadius: BorderRadius.circular(6),
               border: isSelected ? null : Border.all(color: Theme.of(context).hintColor),
             ),
-            child: isSelected ? const Icon(Icons.check, color: Colors.white, size: 16) : null,
+            child: isSelected ? const Icon(Icons.check, color: AppColors.secondary, size: 16) : null,
           ),
         ]),
       ),

@@ -5,6 +5,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class PaginatedListWidget extends StatefulWidget {
   final ScrollController scrollController;
   final Function(int? offset) onPaginate;
@@ -109,7 +110,7 @@ class _PaginatedListWidgetState extends State<PaginatedListWidget> {
               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               color: Theme.of(context).primaryColor,
             ),
-            child: Text('view_more'.tr, style: textMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Colors.white)),
+            child: Text('view_more'.tr, style: textMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: AppColors.secondary)),
           ),
         ) : const SizedBox(),
       )),

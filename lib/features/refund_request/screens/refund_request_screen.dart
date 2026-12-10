@@ -22,6 +22,7 @@ import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
 import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class RefundRequestScreen extends StatefulWidget {
   final String tripId;
   const RefundRequestScreen({super.key,required this.tripId});
@@ -83,7 +84,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                                   color: Theme.of(context).primaryColor,
                                   borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall)
                               ),
-                              child: const Icon(Icons.check, color: Colors.white,size: 16),
+                              child: const Icon(Icons.check, color: AppColors.secondary,size: 16),
                             ) :
                             Container(
                               height: 16,width: 16,

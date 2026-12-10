@@ -21,6 +21,7 @@ import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/helper/text_scale_helper.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class AddNewAddress extends StatefulWidget {
   final Address? address;
   const AddNewAddress({super.key, this.address});
@@ -211,7 +212,7 @@ class _AddNewAddressState extends State<AddNewAddress> {
                                 child: Image.asset(
                                   addressController.addressTypeList[index].icon,
                                   color: addressController.selectAddressIndex == index ?
-                                  Colors.white :
+                                  AppColors.secondary :
                                   Theme.of(context).hintColor,
                                   scale: 0.5,
                                 ),

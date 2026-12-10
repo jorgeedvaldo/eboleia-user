@@ -11,6 +11,7 @@ import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/helper/text_scale_helper.dart';
 
 import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class HomeCouponWidget extends StatelessWidget {
   const HomeCouponWidget({super.key});
 
@@ -109,7 +110,7 @@ class HomeCouponWidget extends StatelessWidget {
                               color: Get.isDarkMode ?
                               Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha:0.9) :
                               couponController.couponModel!.data![index].isApplied! ?
-                              Theme.of(context).accentTextColor : Theme.of(context).cardColor,
+                              Theme.of(context).accentTextColor : AppColors.secondary,
                             ),
                           ),
                         ) ,

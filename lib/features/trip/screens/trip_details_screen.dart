@@ -30,6 +30,7 @@ import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class TripDetailsScreen extends StatefulWidget {
   final String tripId;
   final bool fromNotification;
@@ -179,7 +180,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                             child: Text(
                               'tap_to_see_safety_details'.tr,
                               style: textRegular.copyWith(
-                                color: Colors.white, fontSize: Dimensions.fontSizeSmall,
+                                color: AppColors.secondary, fontSize: Dimensions.fontSizeSmall,
                               ),
                             ),
                           ),

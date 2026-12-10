@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class SafetyRadioButton extends StatelessWidget {
   final bool isSelected;
   final String text;
@@ -24,7 +25,7 @@ class SafetyRadioButton extends StatelessWidget {
             color: Theme.of(context).primaryColor,
             borderRadius: BorderRadius.circular(Dimensions.paddingSizeThree)
         ),
-        child: const Icon(Icons.check, color: Colors.white,size: 16),
+        child: const Icon(Icons.check, color: AppColors.secondary,size: 16),
       ) :
       Container(
         height: 16,width: 16,

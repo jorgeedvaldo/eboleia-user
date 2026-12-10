@@ -35,6 +35,7 @@ import 'package:ride_sharing_user_app/features/ride/controllers/ride_controller.
 import 'package:ride_sharing_user_app/common_widgets/app_bar_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/body_widget.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -263,7 +264,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Text(
                   'parcel_delivery'.tr,
                   style: textRegular.copyWith(
-                    color: Colors.white, fontSize: Dimensions.fontSizeDefault,
+                    color: AppColors.secondary, fontSize: Dimensions.fontSizeDefault,
                   ),
                 ),
               ),
@@ -295,7 +296,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           child: Center(child: Text(
                             '${Get.find<ParcelController>().parcelListModel?.totalSize}',
-                            style: textRegular.copyWith(color: Theme.of(context).cardColor,fontSize: Dimensions.fontSizeSmall),
+                            style: textRegular.copyWith(color: AppColors.secondary,fontSize: Dimensions.fontSizeSmall),
                           )),
                         ),
                       ),
@@ -324,7 +325,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Text(
                   'ride_share'.tr,
                   style: textRegular.copyWith(
-                    color: Colors.white, fontSize: Dimensions.fontSizeDefault,
+                    color: AppColors.secondary, fontSize: Dimensions.fontSizeDefault,
                   ),
                 ),
               ),
@@ -356,7 +357,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                           child: Center(child: Text(
                             '${rideController.runningRideList?.data?.length}',
-                            style: textRegular.copyWith(color: Theme.of(context).cardColor,fontSize: Dimensions.fontSizeSmall),
+                            style: textRegular.copyWith(color: AppColors.secondary,fontSize: Dimensions.fontSizeSmall),
                           )),
                         ),
                       ),

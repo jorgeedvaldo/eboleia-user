@@ -12,6 +12,7 @@ import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/features/coupon/domain/models/coupon_model.dart';
 
 import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class CouponWidget extends StatefulWidget {
   final Coupon coupon;
   const CouponWidget({super.key, required this.coupon});
@@ -127,7 +128,7 @@ class _CouponWidgetState extends State<CouponWidget> {
               tailBaseWidth: 20,
               content: Container(width: 90, padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 child: Text('copied'.tr,
-                  style: textRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeDefault),
+                  style: textRegular.copyWith(color: AppColors.secondary, fontSize: Dimensions.fontSizeDefault),
                 ),
               ),
               child: InkWell(

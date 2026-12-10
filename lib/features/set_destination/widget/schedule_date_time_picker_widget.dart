@@ -13,6 +13,7 @@ import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class ScheduleDateTimePickerWidget extends StatefulWidget {
   final bool fromSetDestinationScreen;
   final String? tripId;
@@ -116,7 +117,7 @@ class _ScheduleDateTimePickerWidgetState extends State<ScheduleDateTimePickerWid
               selectionMode: DateRangePickerSelectionMode.single,
               todayHighlightColor: Theme.of(context).primaryColor,
               selectionShape: DateRangePickerSelectionShape.circle,
-              selectionTextStyle: textRegular.copyWith(color: Theme.of(context).cardColor),
+              selectionTextStyle: textRegular.copyWith(color: AppColors.secondary),
               selectionColor: Theme.of(context).primaryColor,
               headerHeight: 50,
               toggleDaySelection: true,

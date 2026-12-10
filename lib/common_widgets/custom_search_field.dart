@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
+import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
 
 
 class CustomSearchField extends StatefulWidget {
@@ -70,7 +71,7 @@ class _CustomSearchFieldState extends State<CustomSearchField> {
       Expanded(
         child: Stack(alignment: AlignmentDirectional.centerStart, children: [
           TextField(
-            cursorColor: Theme.of(context).primaryColor,
+            cursorColor: Theme.of(context).accentTextColor,
             controller: widget.controller,
             focusNode: _focusNode,
             textInputAction: TextInputAction.search,

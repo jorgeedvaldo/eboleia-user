@@ -5,6 +5,7 @@ import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class OfferTypeButtonWidget extends StatelessWidget {
   final int index;
   final String offerTypeName;
@@ -41,7 +42,7 @@ class OfferTypeButtonWidget extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: textSemiBold.copyWith(
                       color : index == offerController.currentTabIndex ?
-                      Colors.white :
+                      AppColors.secondary :
                       Theme.of(context).hintColor.withValues(alpha:.65), fontSize: Dimensions.fontSizeLarge),
                 ),
               ),

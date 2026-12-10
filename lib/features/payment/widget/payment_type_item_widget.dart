@@ -6,6 +6,7 @@ import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/features/payment/controllers/payment_controller.dart';
 import 'package:ride_sharing_user_app/features/profile/controllers/profile_controller.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class PaymentTypeItem extends StatelessWidget {
   final String title;
   final int index;
@@ -38,7 +39,7 @@ class PaymentTypeItem extends StatelessWidget {
                   ),
                     child:  Center(child: Icon(
                         Icons.check, size: 11,
-                        color: index == selectedIndex ? Colors.white : Colors.transparent ,
+                        color: index == selectedIndex ? AppColors.secondary : Colors.transparent ,
                     )),
                 ),
                 const SizedBox(width: Dimensions.paddingSizeDefault),

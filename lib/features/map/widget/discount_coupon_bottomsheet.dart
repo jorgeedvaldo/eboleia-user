@@ -14,6 +14,7 @@ import 'package:ride_sharing_user_app/helper/text_scale_helper.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class DiscountAndCouponBottomSheet extends StatefulWidget {
   const DiscountAndCouponBottomSheet({super.key});
 
@@ -83,7 +84,7 @@ class _DiscountAndCouponBottomSheetState extends State<DiscountAndCouponBottomSh
                     child: Text('discounts'.tr, style: textSemiBold.copyWith(
                       color: isCoupon ?
                       Theme.of(context).textTheme.bodyMedium!.color?.withValues(alpha:0.65) :
-                      Theme.of(context).cardColor,
+                      AppColors.secondary,
                     )),
                   ),
                 ),
@@ -104,7 +105,7 @@ class _DiscountAndCouponBottomSheetState extends State<DiscountAndCouponBottomSh
                     child: Text('coupons'.tr, style: textSemiBold.copyWith(
                         color: !isCoupon ?
                         Theme.of(context).textTheme.bodyMedium!.color?.withValues(alpha:0.65) :
-                        Theme.of(context).cardColor
+                        AppColors.secondary
                     )),
                   ),
                 ),

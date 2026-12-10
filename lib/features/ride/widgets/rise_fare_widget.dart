@@ -14,6 +14,7 @@ import 'package:ride_sharing_user_app/features/splash/controllers/config_control
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 
 import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 enum RiseFare{ride, parcel}
 
 class RiseFareWidget extends StatefulWidget {
@@ -126,7 +127,7 @@ class _RiseFareWidgetState extends State<RiseFareWidget> {
                 ),
                 child: Center(
                   child: Text(
-                    '+', style: textRegular.copyWith(color: Theme.of(context).cardColor),
+                    '+', style: textRegular.copyWith(color: AppColors.secondary),
                     textAlign: TextAlign.center,
                   ),
                 ),

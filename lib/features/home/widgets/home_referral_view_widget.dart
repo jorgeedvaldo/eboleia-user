@@ -16,6 +16,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
 import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class HomeReferralViewWidget extends StatelessWidget {
   const HomeReferralViewWidget({super.key});
 
@@ -53,7 +54,7 @@ class HomeReferralViewWidget extends StatelessWidget {
                       borderRadius: BorderRadius.circular(Dimensions.paddingSizeOverLarge)
                   ),
                   child: Center(widthFactor: 1, heightFactor: 1, child: Text('invite_friends'.tr, maxLines: 1, overflow: TextOverflow.ellipsis,
-                    style: textRegular.copyWith(color: Get.isDarkMode ? Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha:0.9) : Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
+                    style: textRegular.copyWith(color: AppColors.secondary, fontSize: Dimensions.fontSizeSmall),
                   )),
                 ),
               );

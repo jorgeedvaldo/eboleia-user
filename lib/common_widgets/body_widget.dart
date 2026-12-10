@@ -23,12 +23,12 @@ class _BodyWidgetState extends State<BodyWidget> {
         width: Dimensions.webMaxWidth,
         decoration:  BoxDecoration(
           borderRadius: const BorderRadius.only(
-            topRight: Radius.circular(25), topLeft: Radius.circular(25),
+            topRight: Radius.circular(24), topLeft: Radius.circular(24),
         ),
           color: Theme.of(context).cardColor,
         ),
         child: ClipRRect(
-          borderRadius: const BorderRadius.only(topRight: Radius.circular(25), topLeft: Radius.circular(25)),
+          borderRadius: const BorderRadius.only(topRight: Radius.circular(24), topLeft: Radius.circular(24)),
           child: Material(
             type: MaterialType.transparency,
             child: widget.body,

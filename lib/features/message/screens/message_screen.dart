@@ -22,6 +22,7 @@ import 'package:ride_sharing_user_app/helper/text_scale_helper.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
 import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class MessageScreen extends StatefulWidget {
   final String channelId;
   final String tripId;
@@ -130,7 +131,7 @@ class _MessageScreenState extends State<MessageScreen> {
                                 borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                 color: Theme.of(context).primaryColor,
                               ),
-                              child: Text('view_more'.tr, style: textMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Colors.white)),
+                              child: Text('view_more'.tr, style: textMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: AppColors.secondary)),
                             ),
                           ),
                         ));
@@ -394,7 +395,7 @@ class _VoiceRecordingRow extends StatelessWidget {
               Images.sendMessage,
               width: Dimensions.iconSizeMedium,
               height: Dimensions.iconSizeMedium,
-              color: Theme.of(context).cardColor,
+              color: AppColors.secondary,
             ),
           ),
         ),

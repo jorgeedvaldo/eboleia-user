@@ -32,6 +32,7 @@ import 'package:ride_sharing_user_app/features/map/widget/share_location_bottom_
 
 
 import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 enum MapScreenType{ride, splash, parcel, location}
 
 class MapScreen extends StatefulWidget {
@@ -352,7 +353,7 @@ class _MapScreenState extends State<MapScreen> with WidgetsBindingObserver{
                         child: Text(
                           'safety_alert_sent'.tr,
                           style: textRegular.copyWith(
-                            color: Colors.white, fontSize: Dimensions.fontSizeSmall,
+                            color: AppColors.secondary, fontSize: Dimensions.fontSizeSmall,
                           ),
                         ),
                       ),

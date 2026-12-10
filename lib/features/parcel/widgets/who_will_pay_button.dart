@@ -6,6 +6,7 @@ import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 import 'package:ride_sharing_user_app/features/parcel/controllers/parcel_controller.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class WhoWillPayButton extends StatefulWidget {
   final GlobalKey<ExpandableBottomSheetState> expandableKey;
   const WhoWillPayButton({super.key, required this.expandableKey});
@@ -57,7 +58,7 @@ class _WhoWillPayButtonState extends State<WhoWillPayButton> {
                     Get.isDarkMode ?
                     Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha:0.5) :
                     Theme.of(context).textTheme.bodyMedium!.color :
-                    Colors.white,
+                    AppColors.secondary,
                   ),
                 ),
               ),
@@ -87,7 +88,7 @@ class _WhoWillPayButtonState extends State<WhoWillPayButton> {
                   Get.isDarkMode ?
                   Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha:0.5) :
                   Theme.of(context).textTheme.bodyMedium!.color :
-                  Colors.white,
+                  AppColors.secondary,
                 ),
                 ),
               ),

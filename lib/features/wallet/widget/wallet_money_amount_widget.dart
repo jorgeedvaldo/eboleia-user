@@ -14,6 +14,7 @@ import 'package:ride_sharing_user_app/features/wallet/controllers/wallet_control
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
 import 'package:ride_sharing_user_app/core/theme/app_theme.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class WalletMoneyAmountWidget extends StatelessWidget {
   final bool walletMoney;
   const  WalletMoneyAmountWidget({super.key,  this.walletMoney = false});
@@ -76,7 +77,7 @@ class WalletMoneyAmountWidget extends StatelessWidget {
                           color: Theme.of(context).primaryColor,
                           borderRadius: BorderRadius.circular(50)
                         ),
-                        child: Icon(Icons.add, color: Theme.of(context).cardColor),
+                        child: Icon(Icons.add, color: AppColors.secondary),
                       ),
                     ) : const SizedBox() :
                     Icon(

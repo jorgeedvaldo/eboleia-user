@@ -25,8 +25,9 @@ class NoDataWidget extends StatelessWidget {
                 : title == "no_address_found" ? Images.noLocation
                 : Images.noDataFound, width: title == "no_notification_found" ? 70 :  100, height: title == "no_notification_found" ? 70 : 100,),
 
+            const SizedBox(height: Dimensions.paddingSizeDefault),
             Text(title != null ? title!.tr : 'no_data_found'.tr,
-                style: textRegular.copyWith( color: Theme.of(context).hintColor,
+                style: textSemiBold.copyWith(color: Theme.of(context).textTheme.bodyLarge?.color,
                 fontSize: Dimensions.fontSizeDefault), textAlign: TextAlign.center)])));
   }
 }

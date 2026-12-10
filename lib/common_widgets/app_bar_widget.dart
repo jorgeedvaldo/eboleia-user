@@ -44,8 +44,8 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Text and icons sit on the brand-coloured header, so they stay white (slightly dimmed in dark mode).
-    final Color onHeaderColor = Theme.of(context).brightness == Brightness.dark ? Colors.white.withValues(alpha: 0.85) : Colors.white;
+    // Black on the yellow header (light), white on the dark header.
+    final Color onHeaderColor = Theme.of(context).onHeaderColor;
     return PreferredSize(
       preferredSize: const Size.fromHeight(150.0),
       child: AppBar(
@@ -86,7 +86,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
                   Flexible(
                     child: Text(
                       title.tr,
-                      style: textRegular.copyWith(
+                      style: textBold.copyWith(
                         fontSize: fontSize ??   Dimensions.fontSizeLarge , color: onHeaderColor,
                       ), maxLines: 1,textAlign: TextAlign.start, overflow: TextOverflow.ellipsis,
                     ),
@@ -134,8 +134,11 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
           onPressed: () => onBackPressed != null ? onBackPressed!() : Navigator.canPop(context) ? Get.back() : Get.offAll(()=> const DashboardScreen()),
         ) :
         Padding(
-          padding: const EdgeInsets.all(Dimensions.paddingSize),
-          child: Image.asset(Images.icon,height: Get.height*0.01,width: Get.width*0.01),
+          padding: const EdgeInsetsDirectional.only(start: Dimensions.paddingSizeDefault, top: 14, bottom: 14),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: Image.asset(Images.icon, fit: BoxFit.contain),
+          ),
         ),
 
         actions: [
@@ -191,7 +194,7 @@ class _TripHistoryFilter extends StatelessWidget {
               ),
             )).toList(),
             hintText: tripController.filterList[Get.find<TripController>().filterIndex].tr,
-            borderRadius: 5,
+            borderRadius: 12,
             onChanged: (int selectedItem) {
               if(selectedItem == tripController.filterList.length-1) {
                 showDialog(context: context,
@@ -238,7 +241,7 @@ class _BonusHintWidget extends StatelessWidget {
           ) ,
           backgroundColor: Theme.of(context).cardColor,
         ),
-        child: Icon(Icons.info, color: Theme.of(context).cardColor),
+        child: Icon(Icons.info_outline_rounded, color: Theme.of(context).onHeaderColor),
       ),
     );
   }
@@ -271,7 +274,7 @@ class _DiscountHint extends StatelessWidget {
           ) ,
           backgroundColor: Theme.of(context).cardColor,
         ),
-        child: Icon(Icons.info, color: Theme.of(context).cardColor),
+        child: Icon(Icons.info_outline_rounded, color: Theme.of(context).onHeaderColor),
       ),
     );
   }

@@ -10,6 +10,7 @@ import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:syncfusion_flutter_datepicker/datepicker.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 class CalenderWidget extends StatefulWidget {
   final Function(Object? text) onChanged;
   final Function(String start, String end)? onApply;
@@ -63,7 +64,7 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                     rangeSelectionColor: Theme.of(context).primaryColor.withValues(alpha:.25),
                     view: DateRangePickerView.month,
                     enableMultiView: true,
-                    selectionTextStyle: textRegular.copyWith(color: Colors.white),
+                    selectionTextStyle: textRegular.copyWith(color: AppColors.secondary),
                     navigationDirection: DateRangePickerNavigationDirection.vertical,
                     startRangeSelectionColor: Theme.of(context).primaryColor,
                     endRangeSelectionColor: Theme.of(context).colorScheme.onTertiaryContainer,
@@ -80,7 +81,7 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                      child: Row(mainAxisSize: MainAxisSize.min, children: [
                        SizedBox(width: Dimensions.iconSizeSmall,child: Image.asset(Images.calenderIcon)),
                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                       Text(rng.length>1? rng[0]:'select', style: textRegular.copyWith(color: Colors.white),),
+                       Text(rng.length>1? rng[0]:'select', style: textRegular.copyWith(color: AppColors.secondary),),
                      ],
                      ),),
                  ),
@@ -92,7 +93,7 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                      child: Row(mainAxisSize: MainAxisSize.min, children: [
                        SizedBox(width: Dimensions.iconSizeSmall,child: Image.asset(Images.calenderIcon)),
                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                       Text(rng.length>1? rng[1] :'select', style: textRegular.copyWith(color: Colors.white),),
+                       Text(rng.length>1? rng[1] :'select', style: textRegular.copyWith(color: AppColors.secondary),),
                      ],
                      ),),
                  ),
