@@ -38,11 +38,9 @@ class AccessLocationScreen extends StatelessWidget {
                   Text(
                     'find_driver_near_you'.tr,
                     textAlign: TextAlign.center,
-                    style: textMedium.copyWith(
+                    style: textBold.copyWith(
                       fontSize: Dimensions.fontSizeExtraLarge,
-                      color:Get.isDarkMode ?
-                      Theme.of(context).primaryColorLight :
-                      Theme.of(context).colorScheme.primary,
+                      color: Theme.of(context).textTheme.bodyLarge?.color,
                     ),
                   ),
 
@@ -52,9 +50,8 @@ class AccessLocationScreen extends StatelessWidget {
                       'please_select_you_location_to_start_finding_available_driver_near_you'.tr,
                       textAlign: TextAlign.center,
                       style: textRegular.copyWith(
-                        fontSize: Dimensions.fontSizeSmall,
-                        color:Get.isDarkMode ? Theme.of(context).primaryColorLight :
-                        Theme.of(context).colorScheme.primary,
+                        fontSize: Dimensions.fontSizeDefault,
+                        color: Theme.of(context).textTheme.bodySmall?.color,
                       ),
                     ),
                   ),
@@ -80,13 +77,12 @@ class BottomButton extends StatelessWidget {
     return Center(child: SizedBox(width: MediaQuery.of(context).size.width-40, child: Column(children: [
       ButtonWidget(
         buttonText: 'use_current_location'.tr,
-        fontSize: Dimensions.fontSizeSmall,
         onPressed: () => saveAndNavigate(), icon: Icons.my_location,
       ),
       const SizedBox(height: Dimensions.paddingSizeSmall),
 
       ButtonWidget(buttonText: 'set_from_map'.tr,
-        fontSize: Dimensions.fontSizeSmall,
+        transparent: true, showBorder: true,
         onPressed: ()=> Get.to(() =>  const PickMapScreen(type: LocationType.accessLocation)),
       ),
       const SizedBox(height: Dimensions.paddingSizeSmall),

@@ -95,6 +95,10 @@ flutter:
   assets:
     - assets/image/
     - assets/language/
+    - assets/brand/
+    - assets/illustrations/empty/
+    - assets/illustrations/status/
+    - assets/illustrations/auth/
     - assets/icons/black/auth/
     - assets/icons/black/brands/
     - assets/icons/black/communication/

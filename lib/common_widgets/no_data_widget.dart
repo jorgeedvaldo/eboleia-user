@@ -24,7 +24,7 @@ class NoDataWidget extends StatelessWidget {
                 : title == "no_coupon_found" ? Images.noCopun
                 : title == "no_chat_found" ? Images.noMessage
                 : title == "no_address_found" ? Images.noLocation
-                : Images.noDataFound, width: title == "no_notification_found" ? 70 :  100, height: title == "no_notification_found" ? 70 : 100,),
+                : Images.noDataFound, width: 150, height: 140,),
 
             const SizedBox(height: Dimensions.paddingSizeDefault),
             Text(title != null ? title!.tr : 'no_data_found'.tr,

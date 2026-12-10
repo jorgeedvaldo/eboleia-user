@@ -135,11 +135,9 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
           onPressed: () => onBackPressed != null ? onBackPressed!() : Navigator.canPop(context) ? Get.back() : Get.offAll(()=> const DashboardScreen()),
         ) :
         Padding(
-          padding: const EdgeInsetsDirectional.only(start: Dimensions.paddingSizeDefault, top: 14, bottom: 14),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(10),
-            child: AppImage(Images.icon, fit: BoxFit.contain),
-          ),
+          padding: const EdgeInsetsDirectional.only(start: Dimensions.paddingSizeDefault, top: 18, bottom: 18),
+          child: Semantics(label: 'eBoleia', image: true,
+            child: AppImage(Images.monogram, fit: BoxFit.contain, color: onHeaderColor)),
         ),
 
         actions: [

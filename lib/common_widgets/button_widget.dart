@@ -61,7 +61,8 @@ class ButtonWidget extends StatelessWidget {
       padding: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(radius),
-        side: showBorder ?
+        // Filled buttons are flat: a border only for outline (transparent) buttons or an explicit colour.
+        side: showBorder && (transparent || borderColor != null) ?
         BorderSide(color: borderColor ?? Theme.of(context).accentTextColor, width: borderWidth) :
         const BorderSide(color: Colors.transparent),
       ),

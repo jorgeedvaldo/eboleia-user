@@ -59,11 +59,11 @@ class AppBottomNavigation extends StatelessWidget {
                     ? AppImage(item.asset!, width: 22, height: 22, color: selected ? AppColors.secondary : inactive)
                     : Icon(selected ? (item.activeIcon ?? item.icon) : item.icon, size: AppSpacing.iconSize, color: selected ? AppColors.secondary : inactive),
                 const SizedBox(height: 2),
-                Text(item.label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(
+                FittedBox(fit: BoxFit.scaleDown, child: Text(item.label, maxLines: 1, style: TextStyle(
                   fontFamily: AppTypography.fontFamily, fontSize: 11, height: 1.1,
                   fontWeight: selected ? AppTypography.semiBold : AppTypography.medium,
                   color: selected ? AppColors.secondary : inactive,
-                )),
+                ))),
               ])),
             )),
           ),

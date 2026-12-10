@@ -53,7 +53,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         screen: const NotificationScreen(),
       ),
       NavigationModel(
-        name: 'profile'.tr,
+        name: 'account'.tr,
         activeIcon: Images.profileActive,
         inactiveIcon: Images.profileOutline,
         screen: const ProfileScreen(),

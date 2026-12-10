@@ -9,7 +9,7 @@
   "rides": "Viagens",
   "rider_finding": "A procurar motorista",
   "notifications": "Notificações",
-  "profile": "Conta",
+  "profile": "Perfil",
   "welcome_to": "Bem-vindo ao",
   "log_in": "Entrar",
   "log_in_message": "Entre para pedir uma viagem e desfrutar de um percurso tranquilo e seguro",
@@ -1047,5 +1047,6 @@
   "away_from_delivery_point": "do ponto de entrega",
   "pickup_and_drop_off_are_the_same_place": "A recolha e o destino são o mesmo local. Escolha outro destino.",
   "could_not_get_a_price": "Não foi possível obter o preço desta viagem. Tente novamente.",
-  "something_went_wrong": "Ocorreu um erro"
+  "something_went_wrong": "Ocorreu um erro",
+  "account": "Conta"
 }
