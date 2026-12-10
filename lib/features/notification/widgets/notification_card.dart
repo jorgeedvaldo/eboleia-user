@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:ride_sharing_user_app/features/my_offer/screens/my_offer_screen.dart';
@@ -49,7 +50,7 @@ class NotificationCard extends StatelessWidget {
                   color: Theme.of(context).primaryColor.withValues(alpha:0.10),
                   borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
                 ),
-                child: Image.asset(
+                child: AppImage(
                   _getIcons(notification.notificationType ?? ''),
                   width: 20,height: 20,
                   fit: BoxFit.cover,
@@ -141,7 +142,7 @@ class NotificationCard extends StatelessWidget {
                   Theme.of(context).primaryColor.withValues(alpha:0.10),
                   borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
                 ),
-                child: Image.asset(
+                child: AppImage(
                   _getIcons(notification.notificationType ?? ''),
                   width: 20,height: 20,
                   fit: BoxFit.cover,

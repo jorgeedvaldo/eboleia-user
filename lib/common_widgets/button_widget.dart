@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
@@ -82,7 +83,7 @@ class ButtonWidget extends StatelessWidget {
             imageIcon != null ?
             Padding(
               padding: const EdgeInsetsDirectional.only(end: Dimensions.paddingSizeExtraSmall),
-              child: Image.asset(imageIcon!, height: 20, width: 20),
+              child: AppImage(imageIcon!, height: 20, width: 20),
             ) :
             const SizedBox(),
 

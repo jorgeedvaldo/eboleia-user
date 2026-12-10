@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:ride_sharing_user_app/localization/language_model.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
@@ -29,7 +30,7 @@ class LanguageTile extends StatelessWidget {
           padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
           child: Row(children: [
             language.imageUrl != null ?
-            Image.asset(language.imageUrl!, height: 26, width: 26) :
+            AppImage(language.imageUrl!, height: 26, width: 26) :
             ExcludeSemantics(child: CircleAvatar(
               radius: 14,
               backgroundColor: Theme.of(context).primaryColor.withValues(alpha: 0.15),

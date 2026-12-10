@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
@@ -18,7 +19,7 @@ class CouponUserResultDialog extends StatelessWidget {
         borderRadius: BorderRadius.circular(Dimensions.paddingSizeDefault)),
       child: Column(mainAxisSize: MainAxisSize.min,children: [
         Padding(padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraLarge, top: Dimensions.paddingSizeOverLarge),
-          child: SizedBox(width: Dimensions.iconSizeDoubleExtraLarge, child: Image.asset(icon))),
+          child: SizedBox(width: Dimensions.iconSizeDoubleExtraLarge, child: AppImage(icon))),
 
         Padding(padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
             child: Text(title!.tr, style: textMedium.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color))),
@@ -27,8 +28,7 @@ class CouponUserResultDialog extends StatelessWidget {
        description != null? Text(description!):const SizedBox(),
 
         Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraLarge),
-          child: SizedBox(width: 80,child: ButtonWidget(buttonText: 'ok'.tr,
-            radius: 10, onPressed: onTap)))
+          child: SizedBox(width: 80,child: ButtonWidget(buttonText: 'ok'.tr, onPressed: onTap)))
     ],),
     );
   }

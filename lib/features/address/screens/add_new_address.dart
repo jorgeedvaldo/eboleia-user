@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
@@ -138,7 +139,7 @@ class _AddNewAddressState extends State<AddNewAddress> {
                         padding: const EdgeInsets.only(top: 55),
                         child: Align(
                           alignment: Alignment.center,
-                          child: SizedBox(width: 50,height: 50, child: Image.asset(Images.pickLocation)),
+                          child: SizedBox(width: 50,height: 50, child: AppImage(Images.pickLocation)),
                         ),
                       )),
 
@@ -209,7 +210,7 @@ class _AddNewAddressState extends State<AddNewAddress> {
                                         ? Theme.of(context).primaryColor : Theme.of(context).hintColor,
                                   ),
                                 ),
-                                child: Image.asset(
+                                child: AppImage(
                                   addressController.addressTypeList[index].icon,
                                   color: addressController.selectAddressIndex == index ?
                                   AppColors.secondary :

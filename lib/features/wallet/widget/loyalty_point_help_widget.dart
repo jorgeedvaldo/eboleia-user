@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/splash/controllers/config_controller.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
@@ -27,7 +28,7 @@ class LoyaltyPointHelpWidget extends StatelessWidget {
                   borderRadius: BorderRadius.circular(50),
                 ),
                 padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                child: Image.asset(
+                child: AppImage(
                   Images.crossIcon,
                   height: Dimensions.paddingSizeSmall,
                   width: Dimensions.paddingSizeSmall,
@@ -42,7 +43,7 @@ class LoyaltyPointHelpWidget extends StatelessWidget {
             )),
 
             const SizedBox(height: Dimensions.paddingSizeSmall),
-            Image.asset(Images.loyaltyPoint, height: 70, width: 70),
+            AppImage(Images.loyaltyPoint, height: 70, width: 70),
 
             const SizedBox(height: Dimensions.paddingSizeDefault),
             Row(mainAxisAlignment: MainAxisAlignment.start,crossAxisAlignment: CrossAxisAlignment.start,

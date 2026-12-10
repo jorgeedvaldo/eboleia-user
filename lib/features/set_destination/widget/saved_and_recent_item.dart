@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
@@ -28,7 +29,7 @@ class SavedAndRecentItem extends StatelessWidget {
               decoration: BoxDecoration(color: Theme.of(context).hintColor.withValues(alpha:.08),
                   borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall)),
               child: SizedBox(width: Dimensions.iconSizeMedium,
-                  child: Image.asset(icon, color: Theme.of(context).accentTextColor))),
+                  child: AppImage(icon, color: Theme.of(context).accentTextColor))),
             const SizedBox(width: Dimensions.paddingSizeSmall,),
 
 

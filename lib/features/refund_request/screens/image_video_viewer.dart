@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:chewie/chewie.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
@@ -114,7 +115,7 @@ class _ImageVideoViewerState extends State<ImageVideoViewer> {
                       onTap: ()=> Get.back(),
                       child: Padding(
                         padding: const EdgeInsets.all(8.0),
-                        child: Image.asset(Images.crossIcon,height: 10,width: 10,color: Colors.white),
+                        child: AppImage(Images.crossIcon,height: 10,width: 10,color: Colors.white),
                       ),
                     )
                   ]),

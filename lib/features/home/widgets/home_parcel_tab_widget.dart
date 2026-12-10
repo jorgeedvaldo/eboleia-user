@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
 import 'package:ride_sharing_user_app/features/home/controllers/category_controller.dart';
@@ -71,7 +72,7 @@ class HomeParcelTabWidget extends StatelessWidget {
               ])),
               const SizedBox(width: Dimensions.paddingSizeSmall),
 
-              Image.asset(Images.parcelHomeHero, width: 88, height: 88),
+              AppImage(Images.parcelHomeHero, width: 88, height: 88),
             ]),
           ),
           const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
@@ -91,7 +92,7 @@ class HomeParcelTabWidget extends StatelessWidget {
                   borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
                 ),
                 child: Row(children: [
-                  Image.asset(Images.parcelSendInstantly, width: 40, height: 40),
+                  AppImage(Images.parcelSendInstantly, width: 40, height: 40),
                   const SizedBox(width: Dimensions.paddingSizeSmall),
 
                   Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/custom_text_field.dart';
@@ -290,7 +291,7 @@ class _SetDestinationScreenState extends State<SetDestinationScreen> {
                                   transform: Get.find<LocalizationController>().isLtr ?
                                   Matrix4.rotationY(0) :
                                   Matrix4.rotationY(math.pi),
-                                  child: Image.asset(Images.curvedArrow,color: Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha: 0.7)),
+                                  child: AppImage(Images.curvedArrow,color: Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha: 0.7)),
                                 )),
                                 const SizedBox(width: Dimensions.paddingSizeSmall),
 
@@ -475,7 +476,6 @@ class _SetDestinationScreenState extends State<SetDestinationScreen> {
             const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 
             ButtonWidget(
-              radius: Dimensions.paddingSizeSmall,
               buttonText: rideController.pickupNoteText.isEmpty ? 'save'.tr : 'update'.tr,
               onPressed: () {
                 rideController.setPickupNote();
@@ -502,7 +502,7 @@ class _LocationFromToWidget extends StatelessWidget {
           child: Column(children: [
             SizedBox(
               width: Dimensions.iconSizeLarge,
-              child: Image.asset(
+              child: AppImage(
                 Images.currentLocation,
                 color: Theme.of(context).textTheme.bodyMedium!.color,
               ),
@@ -521,7 +521,7 @@ class _LocationFromToWidget extends StatelessWidget {
                 transform: Get.find<LocalizationController>().isLtr ?
                 Matrix4.rotationY(0) :
                 Matrix4.rotationY(math.pi),
-                child: Image.asset(
+                child: AppImage(
                   Images.activityDirection,
                   color: Theme.of(context).textTheme.bodyMedium!.color,
                 ),

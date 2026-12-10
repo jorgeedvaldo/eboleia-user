@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/parcel/controllers/parcel_controller.dart';
 import 'package:ride_sharing_user_app/features/payment/widget/payment_item_info_widget.dart';
@@ -123,7 +124,7 @@ class TripFareSummery extends StatelessWidget {
                   return !parcelController.payReceiver ?
                   Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                     Expanded(child: Row(children: [
-                      Image.asset(Images.paymentTypeIcon, height: 15, width: 15, color: Theme.of(context).textTheme.bodyMedium?.color),
+                      AppImage(Images.paymentTypeIcon, height: 15, width: 15, color: Theme.of(context).textTheme.bodyMedium?.color),
                       const SizedBox(width: Dimensions.paddingSizeSmall),
 
                       Text('payment'.tr, style: textRegular.copyWith(
@@ -197,7 +198,7 @@ class _FarePriceRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
       Flexible(child: Row(children: [
-        Image.asset(Images.farePrice, height: 15, width: 15, color: Theme.of(context).textTheme.bodyMedium?.color),
+        AppImage(Images.farePrice, height: 15, width: 15, color: Theme.of(context).textTheme.bodyMedium?.color),
         const SizedBox(width: Dimensions.paddingSizeSmall),
 
         Flexible(child: Text(priceTitle.tr, style: textRegular.copyWith(

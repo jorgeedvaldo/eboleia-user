@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
 import 'package:ride_sharing_user_app/features/ride/controllers/ride_controller.dart';
@@ -120,7 +121,6 @@ class _VerifyDriverIdentity extends StatelessWidget {
 
       ButtonWidget(
         buttonText: 'all_done_continue'.tr,
-        radius: Dimensions.radiusOverLarge,
         onPressed: () {
           Get.back();
           rideController.toggleShowDriverVerificationTooltip(false);
@@ -170,7 +170,7 @@ class _IdentityMismatchOptions extends StatelessWidget {
                 child: Checkbox(
                   value: isSelected,
                   onChanged: (_) => rideController.toggleIdentityMismatchReason(reason),
-                  checkColor: Colors.white,
+                  checkColor: AppColors.secondary,
                   activeColor: Theme.of(context).primaryColor,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
                   side: BorderSide(color: Theme.of(context).hintColor.withValues(alpha: 0.5), width: 1.5),
@@ -185,7 +185,6 @@ class _IdentityMismatchOptions extends StatelessWidget {
       Center(child: CircularProgressIndicator(color: Theme.of(context).primaryColor)) :
       ButtonWidget(
         buttonText: 'submit_and_cancel_trip'.tr,
-        radius: Dimensions.radiusOverLarge,
         backgroundColor: Theme.of(context).colorScheme.error.withValues(alpha: 0.1),
         textColor: Theme.of(context).colorScheme.error,
         onPressed: rideController.identityMismatchReasons.isEmpty ? null :

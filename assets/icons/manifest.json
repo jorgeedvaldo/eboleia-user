@@ -1,0 +1,727 @@
+[
+  {
+    "name": "home",
+    "category": "navigation",
+    "source": "house"
+  },
+  {
+    "name": "activity",
+    "category": "navigation",
+    "source": "list-check"
+  },
+  {
+    "name": "notification",
+    "category": "navigation",
+    "source": "bell"
+  },
+  {
+    "name": "profile",
+    "category": "navigation",
+    "source": "user"
+  },
+  {
+    "name": "menu",
+    "category": "navigation",
+    "source": "bars"
+  },
+  {
+    "name": "back",
+    "category": "navigation",
+    "source": "arrow-left"
+  },
+  {
+    "name": "forward",
+    "category": "navigation",
+    "source": "arrow-right"
+  },
+  {
+    "name": "close",
+    "category": "navigation",
+    "source": "xmark"
+  },
+  {
+    "name": "search",
+    "category": "navigation",
+    "source": "magnifying-glass"
+  },
+  {
+    "name": "settings",
+    "category": "navigation",
+    "source": "gear"
+  },
+  {
+    "name": "logout",
+    "category": "navigation",
+    "source": "right-from-bracket"
+  },
+  {
+    "name": "chevron_down",
+    "category": "navigation",
+    "source": "chevron-down"
+  },
+  {
+    "name": "chevron_right",
+    "category": "navigation",
+    "source": "chevron-right"
+  },
+  {
+    "name": "plus",
+    "category": "navigation",
+    "source": "plus"
+  },
+  {
+    "name": "minus",
+    "category": "navigation",
+    "source": "minus"
+  },
+  {
+    "name": "filter",
+    "category": "navigation",
+    "source": "sliders"
+  },
+  {
+    "name": "refresh",
+    "category": "navigation",
+    "source": "rotate-right"
+  },
+  {
+    "name": "more",
+    "category": "navigation",
+    "source": "ellipsis"
+  },
+  {
+    "name": "check",
+    "category": "navigation",
+    "source": "check"
+  },
+  {
+    "name": "lock",
+    "category": "auth",
+    "source": "lock"
+  },
+  {
+    "name": "person",
+    "category": "auth",
+    "source": "user"
+  },
+  {
+    "name": "password",
+    "category": "auth",
+    "source": "key"
+  },
+  {
+    "name": "call",
+    "category": "auth",
+    "source": "phone"
+  },
+  {
+    "name": "email",
+    "category": "auth",
+    "source": "envelope"
+  },
+  {
+    "name": "identity",
+    "category": "auth",
+    "source": "id-card"
+  },
+  {
+    "name": "verification",
+    "category": "auth",
+    "source": "shield-check"
+  },
+  {
+    "name": "eye",
+    "category": "auth",
+    "source": "eye"
+  },
+  {
+    "name": "eye_off",
+    "category": "auth",
+    "source": "eye-slash"
+  },
+  {
+    "name": "change_password",
+    "category": "auth",
+    "source": "key"
+  },
+  {
+    "name": "camera",
+    "category": "auth",
+    "source": "camera"
+  },
+  {
+    "name": "edit",
+    "category": "auth",
+    "source": "pen"
+  },
+  {
+    "name": "upload",
+    "category": "auth",
+    "source": "cloud-arrow-up"
+  },
+  {
+    "name": "taxi",
+    "category": "mobility",
+    "source": "taxi"
+  },
+  {
+    "name": "car",
+    "category": "mobility",
+    "source": "car-side"
+  },
+  {
+    "name": "bike",
+    "category": "mobility",
+    "source": "motorcycle"
+  },
+  {
+    "name": "parcel",
+    "category": "mobility",
+    "source": "box"
+  },
+  {
+    "name": "delivery",
+    "category": "mobility",
+    "source": "truck-fast"
+  },
+  {
+    "name": "deliveryman",
+    "category": "mobility",
+    "source": "person-biking"
+  },
+  {
+    "name": "ride_share",
+    "category": "mobility",
+    "source": "people-group"
+  },
+  {
+    "name": "bus",
+    "category": "mobility",
+    "source": "bus"
+  },
+  {
+    "name": "plane",
+    "category": "mobility",
+    "source": "plane"
+  },
+  {
+    "name": "ticket",
+    "category": "mobility",
+    "source": "ticket"
+  },
+  {
+    "name": "route",
+    "category": "mobility",
+    "source": "route"
+  },
+  {
+    "name": "road",
+    "category": "mobility",
+    "source": "road"
+  },
+  {
+    "name": "distance",
+    "category": "mobility",
+    "source": "ruler-horizontal"
+  },
+  {
+    "name": "schedule_trip",
+    "category": "mobility",
+    "source": "calendar-days"
+  },
+  {
+    "name": "calendar",
+    "category": "mobility",
+    "source": "calendar-days"
+  },
+  {
+    "name": "clock",
+    "category": "mobility",
+    "source": "clock"
+  },
+  {
+    "name": "waiting",
+    "category": "mobility",
+    "source": "hourglass-half"
+  },
+  {
+    "name": "fare",
+    "category": "mobility",
+    "source": "coins"
+  },
+  {
+    "name": "bidding",
+    "category": "mobility",
+    "source": "gavel"
+  },
+  {
+    "name": "driver",
+    "category": "mobility",
+    "source": "id-card"
+  },
+  {
+    "name": "find_rider",
+    "category": "mobility",
+    "source": "magnifying-glass-location"
+  },
+  {
+    "name": "cancel_ride",
+    "category": "mobility",
+    "source": "ban"
+  },
+  {
+    "name": "car_top",
+    "category": "mobility",
+    "source": "car"
+  },
+  {
+    "name": "bike_top",
+    "category": "mobility",
+    "source": "motorcycle"
+  },
+  {
+    "name": "location",
+    "category": "location",
+    "source": "location-dot"
+  },
+  {
+    "name": "current_location",
+    "category": "location",
+    "source": "location-crosshairs"
+  },
+  {
+    "name": "target_location",
+    "category": "location",
+    "source": "bullseye"
+  },
+  {
+    "name": "pick_location",
+    "category": "location",
+    "source": "map-pin"
+  },
+  {
+    "name": "add_location",
+    "category": "location",
+    "source": "map-location-dot"
+  },
+  {
+    "name": "map",
+    "category": "location",
+    "source": "map"
+  },
+  {
+    "name": "from",
+    "category": "location",
+    "source": "circle-dot"
+  },
+  {
+    "name": "destination",
+    "category": "location",
+    "source": "flag-checkered"
+  },
+  {
+    "name": "office",
+    "category": "location",
+    "source": "building"
+  },
+  {
+    "name": "home_address",
+    "category": "location",
+    "source": "house"
+  },
+  {
+    "name": "other_address",
+    "category": "location",
+    "source": "location-dot"
+  },
+  {
+    "name": "share_location",
+    "category": "location",
+    "source": "share-nodes"
+  },
+  {
+    "name": "traffic_online",
+    "category": "location",
+    "source": "traffic-light"
+  },
+  {
+    "name": "traffic_offline",
+    "category": "location",
+    "source": "traffic-light"
+  },
+  {
+    "name": "wallet",
+    "category": "payment",
+    "source": "wallet"
+  },
+  {
+    "name": "cash",
+    "category": "payment",
+    "source": "money-bill-wave"
+  },
+  {
+    "name": "card",
+    "category": "payment",
+    "source": "credit-card"
+  },
+  {
+    "name": "coupon",
+    "category": "payment",
+    "source": "ticket"
+  },
+  {
+    "name": "discount",
+    "category": "payment",
+    "source": "percent"
+  },
+  {
+    "name": "loyalty",
+    "category": "payment",
+    "source": "star"
+  },
+  {
+    "name": "earnings",
+    "category": "payment",
+    "source": "coins"
+  },
+  {
+    "name": "refund",
+    "category": "payment",
+    "source": "money-bill-transfer"
+  },
+  {
+    "name": "transaction",
+    "category": "payment",
+    "source": "receipt"
+  },
+  {
+    "name": "add_fund",
+    "category": "payment",
+    "source": "circle-plus"
+  },
+  {
+    "name": "payment_voucher",
+    "category": "payment",
+    "source": "ticket-simple"
+  },
+  {
+    "name": "bonus",
+    "category": "payment",
+    "source": "gift"
+  },
+  {
+    "name": "level",
+    "category": "payment",
+    "source": "trophy"
+  },
+  {
+    "name": "award",
+    "category": "payment",
+    "source": "medal"
+  },
+  {
+    "name": "referral",
+    "category": "payment",
+    "source": "user-plus"
+  },
+  {
+    "name": "message",
+    "category": "communication",
+    "source": "comment-dots"
+  },
+  {
+    "name": "send_message",
+    "category": "communication",
+    "source": "paper-plane"
+  },
+  {
+    "name": "support",
+    "category": "communication",
+    "source": "headset"
+  },
+  {
+    "name": "microphone",
+    "category": "communication",
+    "source": "microphone"
+  },
+  {
+    "name": "volume",
+    "category": "communication",
+    "source": "volume-high"
+  },
+  {
+    "name": "attachment",
+    "category": "communication",
+    "source": "paperclip"
+  },
+  {
+    "name": "gallery",
+    "category": "communication",
+    "source": "image"
+  },
+  {
+    "name": "video",
+    "category": "communication",
+    "source": "video"
+  },
+  {
+    "name": "camera_video",
+    "category": "communication",
+    "source": "video"
+  },
+  {
+    "name": "camera_image",
+    "category": "communication",
+    "source": "camera"
+  },
+  {
+    "name": "play",
+    "category": "communication",
+    "source": "play"
+  },
+  {
+    "name": "download",
+    "category": "communication",
+    "source": "download"
+  },
+  {
+    "name": "copy",
+    "category": "communication",
+    "source": "copy"
+  },
+  {
+    "name": "share",
+    "category": "communication",
+    "source": "share-nodes"
+  },
+  {
+    "name": "folder",
+    "category": "communication",
+    "source": "folder"
+  },
+  {
+    "name": "file",
+    "category": "communication",
+    "source": "file"
+  },
+  {
+    "name": "file_pdf",
+    "category": "communication",
+    "source": "file-pdf"
+  },
+  {
+    "name": "file_doc",
+    "category": "communication",
+    "source": "file-word"
+  },
+  {
+    "name": "file_xls",
+    "category": "communication",
+    "source": "file-excel"
+  },
+  {
+    "name": "file_image",
+    "category": "communication",
+    "source": "file-image"
+  },
+  {
+    "name": "delete",
+    "category": "communication",
+    "source": "trash-can"
+  },
+  {
+    "name": "shield",
+    "category": "safety",
+    "source": "shield-halved"
+  },
+  {
+    "name": "shield_check",
+    "category": "safety",
+    "source": "shield-halved"
+  },
+  {
+    "name": "alarm",
+    "category": "safety",
+    "source": "bell"
+  },
+  {
+    "name": "emergency",
+    "category": "safety",
+    "source": "triangle-exclamation"
+  },
+  {
+    "name": "privacy",
+    "category": "safety",
+    "source": "user-shield"
+  },
+  {
+    "name": "terms",
+    "category": "safety",
+    "source": "file-contract"
+  },
+  {
+    "name": "warning",
+    "category": "safety",
+    "source": "triangle-exclamation"
+  },
+  {
+    "name": "success",
+    "category": "safety",
+    "source": "circle-check"
+  },
+  {
+    "name": "failed",
+    "category": "safety",
+    "source": "circle-xmark"
+  },
+  {
+    "name": "ongoing",
+    "category": "safety",
+    "source": "spinner"
+  },
+  {
+    "name": "return",
+    "category": "safety",
+    "source": "rotate-left"
+  },
+  {
+    "name": "selected",
+    "category": "safety",
+    "source": "circle-check"
+  },
+  {
+    "name": "info",
+    "category": "safety",
+    "source": "circle-info"
+  },
+  {
+    "name": "maintenance",
+    "category": "safety",
+    "source": "screwdriver-wrench"
+  },
+  {
+    "name": "update",
+    "category": "safety",
+    "source": "cloud-arrow-down"
+  },
+  {
+    "name": "light_theme",
+    "category": "preferences",
+    "source": "sun"
+  },
+  {
+    "name": "dark_theme",
+    "category": "preferences",
+    "source": "moon"
+  },
+  {
+    "name": "language",
+    "category": "preferences",
+    "source": "globe"
+  },
+  {
+    "name": "favorite",
+    "category": "preferences",
+    "source": "heart"
+  },
+  {
+    "name": "review",
+    "category": "preferences",
+    "source": "star"
+  },
+  {
+    "name": "superb",
+    "category": "preferences",
+    "source": "face-grin-stars"
+  },
+  {
+    "name": "lovely",
+    "category": "preferences",
+    "source": "face-grin-hearts"
+  },
+  {
+    "name": "satisfied",
+    "category": "preferences",
+    "source": "face-smile"
+  },
+  {
+    "name": "good",
+    "category": "preferences",
+    "source": "face-meh"
+  },
+  {
+    "name": "not_good",
+    "category": "preferences",
+    "source": "face-frown"
+  },
+  {
+    "name": "rain",
+    "category": "preferences",
+    "source": "cloud-rain"
+  },
+  {
+    "name": "umbrella",
+    "category": "preferences",
+    "source": "umbrella"
+  },
+  {
+    "name": "no_notification",
+    "category": "empty",
+    "source": "bell-slash"
+  },
+  {
+    "name": "no_point",
+    "category": "empty",
+    "source": "star"
+  },
+  {
+    "name": "no_transaction",
+    "category": "empty",
+    "source": "receipt"
+  },
+  {
+    "name": "no_trip",
+    "category": "empty",
+    "source": "car"
+  },
+  {
+    "name": "no_coupon",
+    "category": "empty",
+    "source": "ticket"
+  },
+  {
+    "name": "no_location",
+    "category": "empty",
+    "source": "location-dot"
+  },
+  {
+    "name": "no_message",
+    "category": "empty",
+    "source": "comment-slash"
+  },
+  {
+    "name": "no_data",
+    "category": "empty",
+    "source": "folder-open"
+  },
+  {
+    "name": "no_discount",
+    "category": "empty",
+    "source": "percent"
+  },
+  {
+    "name": "apple",
+    "category": "brands",
+    "source": "apple"
+  },
+  {
+    "name": "facebook",
+    "category": "brands",
+    "source": "facebook"
+  },
+  {
+    "name": "google",
+    "category": "brands",
+    "source": "google"
+  }
+]

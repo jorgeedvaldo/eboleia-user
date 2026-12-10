@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -62,7 +63,7 @@ class HomeReferralViewWidget extends StatelessWidget {
           ]),
         ),
 
-        Image.asset(Images.homeReferralIcon,height: 110,width: 120,)
+        AppImage(Images.homeReferralIcon,height: 110,width: 120,)
       ]),
     );
   }
@@ -96,13 +97,13 @@ class ReferralViewBottomSheetWidget extends StatelessWidget {
                   ),
                   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
 
-                  child: Image.asset(Images.crossIcon,height: 10,width: 10),
+                  child: AppImage(Images.crossIcon,height: 10,width: 10),
                 ),
               ),
             ),
             const SizedBox(height: Dimensions.paddingSizeSmall),
 
-            Image.asset(Images.homeReferralIcon,height: 120,width: 120),
+            AppImage(Images.homeReferralIcon,height: 120,width: 120),
             const SizedBox(height: Dimensions.paddingSizeSmall),
 
             Text('invite&getRewards'.tr,style: textBold.copyWith(fontSize: Dimensions.fontSizeLarge)),

@@ -1,5 +1,6 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/country_picker_widget.dart';
@@ -204,7 +205,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
               bottomLeft: Get.find<LocalizationController>().isLtr ? Radius.circular(widget.borderRadius) : const Radius.circular(0),
             ),
           ),
-          child: Center(child: Image.asset(
+          child: Center(child: AppImage(
             widget.prefixIcon!, height: 20, width: 20,
             color: widget.prefixIconColor ?? Theme.of(context).textTheme.bodySmall?.color,
           )),
@@ -224,7 +225,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
                 bottomLeft: Radius.circular(widget.borderRadius),
               ),
             ),
-            child: Center(child: Image.asset(widget.suffixIcon!, height: 20, width: 20)),
+            child: Center(child: AppImage(widget.suffixIcon!, height: 20, width: 20)),
           ),
         )
             : widget.isPassword

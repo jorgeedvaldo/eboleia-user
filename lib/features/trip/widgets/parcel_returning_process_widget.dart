@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/swipable_button_widget/slider_button_widget.dart';
@@ -108,7 +109,7 @@ Widget parcelReceivedDialog(BuildContext context){
                 borderRadius: BorderRadius.circular(50),
               ),
               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-              child: Image.asset(
+              child: AppImage(
                 Images.crossIcon,
                 height: Dimensions.paddingSizeSmall,
                 width: Dimensions.paddingSizeSmall,
@@ -117,7 +118,7 @@ Widget parcelReceivedDialog(BuildContext context){
             )),
           ),
 
-          Image.asset(Images.parcelReturnSuccessIcon,height: 80,width: 80),
+          AppImage(Images.parcelReturnSuccessIcon,height: 80,width: 80),
           const SizedBox(height: Dimensions.paddingSizeDefault),
 
           Padding(

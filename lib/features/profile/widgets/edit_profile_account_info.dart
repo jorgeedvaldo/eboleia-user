@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
@@ -227,7 +228,7 @@ class _EditProfileAccountInfoState extends State<EditProfileAccountInfo> {
                           child: SizedBox(
                             height: MediaQuery.of(context).size.width/4.3,
                             width: MediaQuery.of(context).size.width,
-                            child: Image.asset(Images.cameraPlaceholder, scale: 3),
+                            child: AppImage(Images.cameraPlaceholder, scale: 3),
                           ),
                         ),
 

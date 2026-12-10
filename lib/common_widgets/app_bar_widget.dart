@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -137,7 +138,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
           padding: const EdgeInsetsDirectional.only(start: Dimensions.paddingSizeDefault, top: 14, bottom: 14),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(10),
-            child: Image.asset(Images.icon, fit: BoxFit.contain),
+            child: AppImage(Images.icon, fit: BoxFit.contain),
           ),
         ),
 

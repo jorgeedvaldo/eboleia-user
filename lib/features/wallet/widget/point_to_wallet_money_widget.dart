@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -49,7 +50,7 @@ class _PointToWalletMoneyWidgetState extends State<PointToWalletMoneyWidget> {
                     borderRadius: BorderRadius.circular(50),
                   ),
                   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                  child: Image.asset(
+                  child: AppImage(
                     Images.crossIcon,
                     height: Dimensions.paddingSizeSmall,
                     width: Dimensions.paddingSizeSmall,
@@ -172,7 +173,6 @@ class _PointToWalletMoneyWidgetState extends State<PointToWalletMoneyWidget> {
                       _convertDouble(amountController.text) ?
                   Theme.of(context).primaryColor :
                   Theme.of(context).hintColor,
-                  radius: 10,
                   onPressed: (){
                     String point = amountController.text;
                     if(point.isEmpty) {

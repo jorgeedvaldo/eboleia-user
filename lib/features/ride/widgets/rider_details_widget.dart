@@ -125,7 +125,6 @@ class _RiderDetailsWidgetState extends State<RiderDetailsWidget> {
                 Expanded(child: ButtonWidget(
                   buttonText: 'decline'.tr,
                   borderWidth: 0.1,
-                  radius: Dimensions.radiusLarge,
                   fontSize: Dimensions.fontSizeDefault,
                   borderColor: Theme.of(Get.context!).colorScheme.error,
                   textColor: Theme.of(context).colorScheme.error.withValues(alpha:0.9),
@@ -138,7 +137,6 @@ class _RiderDetailsWidgetState extends State<RiderDetailsWidget> {
                 const SizedBox(width: Dimensions.paddingSizeDefault),
 
                 Expanded(child: ButtonWidget(
-                  radius: Dimensions.radiusLarge,
                   buttonText: 'accept'.tr,
                   fontSize: Dimensions.fontSizeDefault,
                   onPressed: () async{

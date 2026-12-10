@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/no_data_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/paginated_list_widget.dart';
@@ -39,7 +40,7 @@ class ReferralEarningScreen extends StatelessWidget {
                   Text(PriceConverter.convertPrice(Get.find<ProfileController>().profileModel?.data?.wallet?.referralEarn ?? 0),style: textRobotoBold.copyWith(color: Theme.of(context).accentTextColor,fontSize: 20))
                 ]),
 
-                Image.asset(Images.loyaltyPoint,height: 40,width: 40)
+                AppImage(Images.loyaltyPoint,height: 40,width: 40)
               ]),
             ),
 

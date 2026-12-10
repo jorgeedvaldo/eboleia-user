@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 
@@ -18,6 +19,6 @@ class CustomAssetImageWidget extends StatelessWidget {
       image, width: height, height: width,
       colorFilter: color != null ? ColorFilter.mode(color!, BlendMode.srcIn) : null,
       fit: fit,
-    ) : Image.asset(image, fit: fit, width: width, height: height, color: color);
+    ) : AppImage(image, fit: fit, width: width, height: height, color: color);
   }
 }

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/features/safety_setup/controllers/safety_alert_controller.dart';
@@ -14,7 +15,7 @@ class SafetyAlertContentWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(spacing: Dimensions.paddingSizeSmall,children: [
-      Image.asset(Images.safelyShieldIcon3,height: 70,width: 70),
+      AppImage(Images.safelyShieldIcon3,height: 70,width: 70),
 
       Text('trip_safety'.tr,style: textBold),
 

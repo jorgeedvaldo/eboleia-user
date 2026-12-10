@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:ride_sharing_user_app/features/wallet/widget/add_fund_dialog.dart';
@@ -52,7 +53,7 @@ class WalletMoneyAmountWidget extends StatelessWidget {
                   child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,children: [
 
                     Row(children: [
-                      Image.asset(walletMoney ? Images.walletMoney : Images.loyaltyPoint, height: 25, width: 25),
+                      AppImage(walletMoney ? Images.walletMoney : Images.loyaltyPoint, height: 25, width: 25),
 
                       if(!walletMoney)...[
                         const SizedBox(width: Dimensions.paddingSizeDefault),

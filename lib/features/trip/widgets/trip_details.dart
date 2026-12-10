@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/map/widget/other_shared_passenger_widget.dart';
 import 'package:ride_sharing_user_app/features/payment/widget/payment_item_info_widget.dart';
@@ -45,7 +46,7 @@ class TripDetailWidget extends StatelessWidget {
                   ),
                   padding: EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
                   child: Row(spacing: Dimensions.paddingSizeSmall, children: [
-                    Image.asset(Images.routeIcon, height: 16, width: 16),
+                    AppImage(Images.routeIcon, height: 16, width: 16),
 
                     Text('map'.tr)
                   ]),
@@ -123,7 +124,7 @@ class TripDetailWidget extends StatelessWidget {
 
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Flexible(child: Row(children: [
-              Image.asset(Images.profileMyWallet,height: 15,width: 15, color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7)),
+              AppImage(Images.profileMyWallet,height: 15,width: 15, color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7)),
               const SizedBox(width: Dimensions.paddingSizeSmall),
 
               Flexible(child: Text('payment'.tr,style: textRegular.copyWith(color: Theme.of(context).textTheme.bodyMedium?.color,fontSize: Dimensions.fontSizeSmall))),

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
@@ -101,7 +102,7 @@ class _AcceptingAndOngoingBottomSheetState extends State<AcceptingAndOngoingBott
             child: Column(children: [
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Flexible(child: Row(children: [
-                  Image.asset(Images.farePrice,height: 15,width: 15, color: Theme.of(context).textTheme.bodyMedium?.color),
+                  AppImage(Images.farePrice,height: 15,width: 15, color: Theme.of(context).textTheme.bodyMedium?.color),
                   const SizedBox(width: Dimensions.paddingSizeSmall),
 
                   Flexible(child: Text('fare_fee'.tr,style: textRegular.copyWith(color: Theme.of(context).textTheme.bodyMedium?.color, fontSize: Dimensions.fontSizeDefault))),
@@ -127,7 +128,7 @@ class _AcceptingAndOngoingBottomSheetState extends State<AcceptingAndOngoingBott
 
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Expanded(child: Row(children: [
-                  Image.asset(Images.paymentTypeIcon,height: 15,width: 15, color: Theme.of(context).textTheme.bodyMedium?.color),
+                  AppImage(Images.paymentTypeIcon,height: 15,width: 15, color: Theme.of(context).textTheme.bodyMedium?.color),
                   const SizedBox(width: Dimensions.paddingSizeSmall),
 
                   Text('payment'.tr,style: textRegular.copyWith(
@@ -226,7 +227,6 @@ class _AcceptingAndOngoingBottomSheetState extends State<AcceptingAndOngoingBott
               backgroundColor: Theme.of(context).primaryColor,
               borderColor: Theme.of(context).primaryColor,
               textColor: Theme.of(context).cardColor,
-              radius: Dimensions.paddingSizeSmall,
               onPressed: (){
                 currentState = 0;
                 setState(() {});
@@ -240,7 +240,6 @@ class _AcceptingAndOngoingBottomSheetState extends State<AcceptingAndOngoingBott
               transparent: true,
               textColor: Theme.of(context).colorScheme.error,
               borderColor: Theme.of(context).colorScheme.error,
-              radius: Dimensions.paddingSizeSmall,
               onPressed: (){
                 if(rideController.currentRideState == RideState.outForPickup){
                   rideController.tripStatusUpdate(

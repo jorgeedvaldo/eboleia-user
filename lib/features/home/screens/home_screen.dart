@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
@@ -278,7 +279,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         shape: BoxShape.circle,
                         color: Theme.of(context).primaryColor
                     ),
-                    child: Image.asset(Images.parcelDeliveryIcon),
+                    child: AppImage(Images.parcelDeliveryIcon),
                   ),
 
                   Positioned(right: 0,top: 0,
@@ -339,7 +340,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         shape: BoxShape.circle,
                         color: Theme.of(context).primaryColor
                     ),
-                    child: Image.asset(Images.rideShareIcon),
+                    child: AppImage(Images.rideShareIcon),
                   ),
 
                   Positioned(right: 0,top: 0,
@@ -398,7 +399,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       shape: BoxShape.circle,
                       color: Theme.of(context).primaryColor
                   ),
-                  child: Image.asset(Images.biddingIcon),
+                  child: AppImage(Images.biddingIcon),
                 ),
 
                 Positioned(right: 0,top: 6,

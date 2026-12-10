@@ -1,6 +1,7 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -131,7 +132,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                                   }
                                 }
                               },
-                              radius: 50,
                             ),
                       const SizedBox(height: Dimensions.paddingSizeDefault),
 
@@ -196,7 +196,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           ),
                           child: Column(
                             children: [
-                              Image.asset(Images.warning, height: 40, width: 40),
+                              AppImage(Images.warning, height: 40, width: 40),
                               const SizedBox(height: Dimensions.paddingSizeLarge),
                               Text.rich(
                                 TextSpan(children: [
@@ -251,7 +251,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           borderWidth: 1,
                           buttonText: 'contact_support'.tr,
                           onPressed: () => Get.to(() => const HelpAndSupportScreen()),
-                          radius: 50,
                         ),
                         const SizedBox(height: Dimensions.paddingSizeDefault),
                       ],

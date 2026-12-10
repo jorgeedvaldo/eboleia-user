@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
@@ -207,7 +208,7 @@ class _ConversationBubbleState extends State<ConversationBubble> {
                                   color: Theme.of(context).hoverColor,
                                 ),
                                 child: Stack(children: [
-                                  Center(child: SizedBox(width: 50, child: Image.asset(Images.folder))),
+                                  Center(child: SizedBox(width: 50, child: AppImage(Images.folder))),
 
                                   Center(child: Text(
                                     '${otherFiles[index].fileName}'.substring(
@@ -451,7 +452,7 @@ class _AudioMessageBubbleState extends State<AudioMessageBubble> {
           onTap: _download,
           child: _isDownloading ?
           const SizedBox(height: 18, width: 18, child: CircularProgressIndicator(strokeWidth: 2)) :
-          Image.asset(Images.downloadIcon, height: 18, width: 18),
+          AppImage(Images.downloadIcon, height: 18, width: 18),
         ),
       ]),
     );

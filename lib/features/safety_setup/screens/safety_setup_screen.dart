@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/app_bar_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/body_widget.dart';
@@ -43,7 +44,7 @@ class _SafetySetupScreenState extends State<SafetySetupScreen> {
                   child: Column(spacing: Dimensions.paddingSizeSmall, children: [
                     const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                    Image.asset(Images.safelyShieldIcon1,height: 80,width: 80),
+                    AppImage(Images.safelyShieldIcon1,height: 80,width: 80),
 
                     Text('trip_safety'.tr,style: textSemiBold.copyWith(fontSize: 16)),
 

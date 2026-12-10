@@ -149,7 +149,6 @@ class VerificationScreenState extends State<VerificationScreen> {
                     padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
                     child: ButtonWidget(
                       buttonText: 'verify'.tr,
-                      radius: 50,
                       textColor: authController.verificationCode.length == 6 ? Theme.of(context).cardColor : Theme.of(context).textTheme.bodyMedium?.color,
                       onPressed: authController.verificationCode.length == 6 ? () {
                         authController.otpVerification(

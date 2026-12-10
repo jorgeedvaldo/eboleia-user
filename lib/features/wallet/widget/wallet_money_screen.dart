@@ -1,5 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:ride_sharing_user_app/features/wallet/widget/transaction_card_widget.dart';
@@ -94,7 +95,7 @@ class _WalletMoneyScreenState extends State<WalletMoneyScreen> {
                     Row(children: [
                       Spacer(),
 
-                      Image.asset(Images.addFundBonusImage, height: 100, width: 150)
+                      AppImage(Images.addFundBonusImage, height: 100, width: 150)
                     ]),
                   ]),
                 ),

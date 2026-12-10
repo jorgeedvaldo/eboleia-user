@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
@@ -31,7 +32,7 @@ class AccessLocationScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Image.asset(Images.mapLocationIcon, height: 240),
+                  AppImage(Images.mapLocationIcon, height: 240),
                   const SizedBox(height: Dimensions.paddingSizeSmall),
 
                   Text(

@@ -140,7 +140,6 @@ class _RiseFareWidgetState extends State<RiseFareWidget> {
           Center(child: const AppLoader(size: 32)) :
           ButtonWidget(
               buttonText: 'rise_fare'.tr,
-              radius: Dimensions.paddingSizeSmall,
               onPressed: () {
                 String newFare = riseFareController.text.trim().replaceAll(Get.find<ConfigController>().config?.currencySymbol ?? '\$', '').replaceAll(' ', '').replaceAll(',', '');
                 if(widget.fromPage == RiseFare.ride) {
@@ -177,7 +176,6 @@ class _RiseFareWidgetState extends State<RiseFareWidget> {
             transparent: true,
             borderWidth: 1,
             showBorder: true,
-            radius: Dimensions.paddingSizeSmall,
             borderColor: Theme.of(Get.context!).primaryColor,
             onPressed: () {
                  if(widget.fromPage == RiseFare.ride) {

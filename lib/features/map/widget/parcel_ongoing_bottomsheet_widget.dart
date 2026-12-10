@@ -124,7 +124,6 @@ class _ParcelOngoingBottomSheetWidgetState extends State<ParcelOngoingBottomShee
               backgroundColor: Theme.of(context).primaryColor,
               borderColor: Theme.of(context).primaryColor,
               textColor: Theme.of(context).cardColor,
-              radius: 50,
               onPressed: (){
                 currentState = 2;
                 setState(() {});
@@ -154,7 +153,6 @@ class _ParcelOngoingBottomSheetWidgetState extends State<ParcelOngoingBottomShee
             backgroundColor: Theme.of(context).primaryColor,
             borderColor: Theme.of(context).primaryColor,
             textColor: Theme.of(context).cardColor,
-            radius: Dimensions.paddingSizeSmall,
             onPressed: (){
               currentState = 0;
               setState(() {});
@@ -168,7 +166,6 @@ class _ParcelOngoingBottomSheetWidgetState extends State<ParcelOngoingBottomShee
             width: Get.width * 0.7,
             textColor: Theme.of(context).textTheme.bodyMedium?.color,
             borderColor: Theme.of(context).primaryColor,
-            radius: Dimensions.paddingSizeSmall,
             onPressed: (){
               Get.find<RideController>().stopLocationRecord();
               rideController.tripStatusUpdate(

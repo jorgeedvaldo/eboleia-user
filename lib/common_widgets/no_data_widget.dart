@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
@@ -15,7 +16,7 @@ class NoDataWidget extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
       child: Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.center, children: [
-            Image.asset(title == 'no_transaction_found' ? Images.noTransation
+            AppImage(title == 'no_transaction_found' ? Images.noTransation
                 : title == "no_point_gain_yet" ? Images.noPoint
                 : title == "no_trip_found" ? Images.noTrip
                 : title == "no_notification_found" ? Images.noNotificaiton

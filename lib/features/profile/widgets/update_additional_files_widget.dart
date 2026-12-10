@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
@@ -263,7 +264,7 @@ class _FileRow extends StatelessWidget {
               child: Row(
                 spacing: Dimensions.paddingSizeSmall,
                 children: [
-                  Image.asset(_iconFor(_fileName), height: 30, width: 30),
+                  AppImage(_iconFor(_fileName), height: 30, width: 30),
                   Flexible(
                     child: Text(_fileName, overflow: TextOverflow.ellipsis),
                   ),
@@ -319,7 +320,7 @@ class _EmptyPlaceholder extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(Images.galleryIcon, scale: 4),
+            AppImage(Images.galleryIcon, scale: 4),
             const SizedBox(height: Dimensions.paddingSizeSmall),
 
             Text(

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/payment/screens/payment_screen.dart';
 import 'package:ride_sharing_user_app/features/ride/domain/models/trip_details_model.dart';
@@ -118,7 +119,7 @@ class ParcelItem extends StatelessWidget {
                   ),
                   height: Dimensions.orderStatusIconHeight,width: Dimensions.orderStatusIconHeight,
                   child: Padding(padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                    child: Image.asset(
+                    child: AppImage(
                       rideRequest.currentStatus == AppConstants.pending ?
                       Images.searchImageIcon :
                       Images.parcel,

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/safety_setup/controllers/safety_alert_controller.dart';
 import 'package:ride_sharing_user_app/features/safety_setup/widgets/after_send_alert_bottomsheet.dart';
@@ -60,7 +61,7 @@ class _SafetyAlertBottomSheetWidgetState extends State<SafetyAlertBottomSheetWid
                     borderRadius: BorderRadius.circular(50),
                   ),
                   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                  child: Image.asset(Images.crossIcon,height: 10,width: 10,color: Get.isDarkMode ? Colors.white : null),
+                  child: AppImage(Images.crossIcon,height: 10,width: 10,color: Get.isDarkMode ? Colors.white : null),
                 ),
               ),
             ]),

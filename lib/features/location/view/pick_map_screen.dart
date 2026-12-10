@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
@@ -98,7 +99,7 @@ class _PickMapScreenState extends State<PickMapScreen> {
             return Stack(children: [
             Center(
               child: !locationController.loading ?
-              Image.asset(_isCameraMoving ? Images.pickLocationAnimatedIcon : Images.pickLocationIcon, height: 44, width: 24) :
+              AppImage(_isCameraMoving ? Images.pickLocationAnimatedIcon : Images.pickLocationIcon, height: 44, width: 24) :
               AppLoader(size: 32),
             ),
 

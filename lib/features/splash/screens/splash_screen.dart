@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
@@ -133,14 +134,14 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                   child: Semantics(
                     label: AppConstants.appName,
                     image: true,
-                    child: Image.asset(Images.eboleiaLogoTagline, width: width * 0.86, fit: BoxFit.contain),
+                    child: AppImage(Images.eboleiaLogoTagline, width: width * 0.86, fit: BoxFit.contain),
                   ),
                 )),
                 SizedBox(height: constraints.maxHeight * 0.05),
 
                 Opacity(opacity: t, child: Transform.translate(
                   offset: Offset(0, 16 * (1 - t)),
-                  child: ExcludeSemantics(child: Image.asset(Images.splashServices, width: width * 0.76, fit: BoxFit.contain)),
+                  child: ExcludeSemantics(child: AppImage(Images.splashServices, width: width * 0.76, fit: BoxFit.contain)),
                 )),
                 SizedBox(height: constraints.maxHeight * 0.08),
 

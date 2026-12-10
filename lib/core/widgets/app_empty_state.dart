@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:ride_sharing_user_app/core/theme/app_spacing.dart';
 
 /// Empty / error state: illustration or icon, title, optional message and action.
@@ -20,7 +21,7 @@ class AppEmptyState extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.xl),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           if (image != null)
-            Image.asset(image!, width: imageSize, height: imageSize, fit: BoxFit.contain)
+            AppImage(image!, width: imageSize, height: imageSize, fit: BoxFit.contain)
           else if (icon != null)
             Container(
               width: 88, height: 88,

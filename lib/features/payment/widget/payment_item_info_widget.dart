@@ -1,5 +1,6 @@
 
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:ride_sharing_user_app/helper/price_converter.dart';
@@ -34,7 +35,7 @@ class _PaymentItemInfoWidgetState extends State<PaymentItemInfoWidget> {
     return Padding(padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         if(widget.icon != null)
-          SizedBox(width:Dimensions.iconSizeSmall, child: Image.asset(
+          SizedBox(width:Dimensions.iconSizeSmall, child: AppImage(
             widget.icon!, color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
           )),
 

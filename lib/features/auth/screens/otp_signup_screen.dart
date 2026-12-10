@@ -94,10 +94,10 @@ class _OtpSignUpScreenState extends State<OtpSignupScreen> {
       
             Flexible(child: Container(
               decoration: BoxDecoration(
-                    color: Theme.of(context).hintColor.withValues(alpha: 0.1),
+                    color: Colors.transparent,
                     borderRadius: BorderRadius.circular(Dimensions.paddingSizeDefault)
                 ),
-              padding: EdgeInsets.all(Dimensions.paddingSizeDefault).copyWith(top: 0),
+              padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
               margin: EdgeInsets.all(Dimensions.paddingSizeDefault),
               child: SingleChildScrollView(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -185,7 +185,6 @@ class _OtpSignUpScreenState extends State<OtpSignupScreen> {
                     ? Center(child: const AppLoader(size: 32))
                     : ButtonWidget(
                   buttonText: 'done'.tr,
-                  radius: 50,
                   onPressed: () {
                     final String fName = fNameController.text.trim();
       

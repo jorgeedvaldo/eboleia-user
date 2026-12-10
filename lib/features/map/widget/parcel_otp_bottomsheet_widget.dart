@@ -159,7 +159,6 @@ class _ParcelOtpBottomSheetWidgetState extends State<ParcelOtpBottomSheetWidget>
               backgroundColor: Theme.of(context).primaryColor,
               borderColor: Theme.of(context).primaryColor,
               textColor: Theme.of(context).cardColor,
-              radius: Dimensions.paddingSizeSmall,
               onPressed: (){
                 Get.find<RideController>().stopLocationRecord();
                 rideController.tripStatusUpdate(

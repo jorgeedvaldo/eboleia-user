@@ -272,7 +272,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
               Center(child: const AppLoader(size: 32)) :
               ButtonWidget(
                 buttonText: 'submit'.tr,
-                radius: 50,
                 onPressed: () {
                   String fName = authController.fNameController.text.trim();
                   String lName = authController.lNameController.text.trim();

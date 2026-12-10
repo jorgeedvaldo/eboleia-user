@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
@@ -33,7 +34,7 @@ class ConfirmationDialogWidget extends StatelessWidget {
             height: 72, width: 72,
             decoration: const BoxDecoration(color: AppColors.primarySoft, shape: BoxShape.circle),
             padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-            child: Image.asset(icon, color: AppColors.secondary),
+            child: AppImage(icon, color: AppColors.secondary),
           ),
           const SizedBox(height: Dimensions.paddingSizeDefault),
 

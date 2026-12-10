@@ -1,5 +1,6 @@
 
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/paginated_list_widget.dart';
 import 'package:ride_sharing_user_app/features/coupon/controllers/coupon_controller.dart';
@@ -58,7 +59,7 @@ class _DiscountAndCouponBottomSheetState extends State<DiscountAndCouponBottomSh
                   borderRadius: BorderRadius.circular(50),
                 ),
                 padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                child: Image.asset(Images.crossIcon,height: 10,width: 10),
+                child: AppImage(Images.crossIcon,height: 10,width: 10),
               ),
             ),
           ),
@@ -191,7 +192,7 @@ class _DiscountWidget extends StatelessWidget {
               ),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(spacing: Dimensions.paddingSizeExtraSmall, children: [
-                  Image.asset(Images.offerIcon, color: Theme.of(context).colorScheme.tertiaryContainer, height: 18, width: 18),
+                  AppImage(Images.offerIcon, color: Theme.of(context).colorScheme.tertiaryContainer, height: 18, width: 18),
 
                   Text(safeTrim(offerController.bestOfferModel!.data![index].title ?? '', (Get.width*0.09).toInt()), style: textSemiBold),
 

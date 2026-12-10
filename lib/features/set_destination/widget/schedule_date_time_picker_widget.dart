@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
@@ -88,7 +89,7 @@ class _ScheduleDateTimePickerWidgetState extends State<ScheduleDateTimePickerWid
               ),
               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
 
-              child: Image.asset(Images.crossIcon,height: 10,width: 10),
+              child: AppImage(Images.crossIcon,height: 10,width: 10),
             ),
           ),
         ]),

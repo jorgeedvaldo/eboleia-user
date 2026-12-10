@@ -15,6 +15,7 @@ import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/icon_tap_target.dart';
 
 import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
+import 'package:ride_sharing_user_app/core/theme/app_radius.dart';
 class OnBoardingScreen extends StatefulWidget {
   final Map<String,dynamic>? notificationData;
   const OnBoardingScreen({super.key, required this.notificationData});
@@ -121,26 +122,18 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> with SingleTickerPr
               )),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              SizedBox(
-                height: 20,
-                child: ListView.separated(
-                  itemCount: AppConstants.onBoardPagerData.length,
-                  scrollDirection: Axis.horizontal,
-                  shrinkWrap: true,
-                  itemBuilder: (ctx, index){
-                    return Container(
-                        height: Dimensions.paddingSizeExtraSmall, width: Dimensions.paddingSizeExtraSmall,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: index == onBoardController.pageIndex ? Theme.of(context).primaryColor : Theme.of(context).hintColor
-                      ),
-                    );
-                  },
-                  separatorBuilder: (ctx, index){
-                    return const SizedBox(width: Dimensions.paddingSizeExtraSmall);
-                  },
-                ),
-              ),
+              ExcludeSemantics(child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                for(int index = 0; index < AppConstants.onBoardPagerData.length; index++)
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 250),
+                    margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall / 2),
+                    height: 8, width: index == onBoardController.pageIndex ? 24 : 8,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(4),
+                      color: index == onBoardController.pageIndex ? AppColors.primary : Theme.of(context).dividerColor,
+                    ),
+                  ),
+              ])),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
               AnimatedSwitcher(
@@ -166,13 +159,9 @@ class _GetStartedButtonWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: 180,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
       child: ButtonWidget(
-        textColor: Theme.of(context).cardColor,
-        showBorder: true,
-        radius: 100,
-        borderColor: Theme.of(context).primaryColor.withValues(alpha:0.5),
         buttonText: 'get_started'.tr,
         onPressed: () {
           Get.find<ConfigController>().disableIntro();
@@ -200,14 +189,14 @@ class _NavigationButtonWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(children: [
-      const SizedBox(width: Dimensions.paddingSizeExtraLarge),
+      const SizedBox(width: Dimensions.paddingSizeSmall),
 
       TextButton(
           onPressed: () {
             Get.find<ConfigController>().disableIntro();
             _checkNavigationRoute(notificationData);
           },
-          child: Text('skip'.tr, style: textMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
+          child: Text('skip'.tr, style: textSemiBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
         ),
 
       const Spacer(),
@@ -225,15 +214,15 @@ class _NavigationButtonWidget extends StatelessWidget {
           }
         },
         child: Container(
-          padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: 3),
+          height: 52, width: 52,
           decoration: BoxDecoration(
-            color: Theme.of(context).primaryColor,
-            borderRadius: BorderRadius.circular(Dimensions.paddingSizeDefault)
+            color: AppColors.primary,
+            borderRadius: BorderRadius.circular(AppRadius.button)
           ),
-          child: Icon(Icons.arrow_forward_rounded, color: AppColors.secondary),
+          child: const Icon(Icons.arrow_forward_rounded, color: AppColors.secondary, size: 24),
         ),
       ),
-      const SizedBox(width: Dimensions.paddingSizeExtraLarge),
+      const SizedBox(width: Dimensions.paddingSizeLarge),
     ]);
   }
 }

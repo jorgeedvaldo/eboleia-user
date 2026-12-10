@@ -1,6 +1,7 @@
 import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
 import 'package:dotted_line/dotted_line.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -63,7 +64,7 @@ class OfferCouponCardWidget extends StatelessWidget {
                     ),
 
                     if(coupon.categoryCoupon?.length == 1 && coupon.categoryCoupon?[0] != 'all')
-                    Image.asset(Images.discountCouponIcon, height: 20, width: 20)
+                    AppImage(Images.discountCouponIcon, height: 20, width: 20)
                   ]),
                   const SizedBox(width: Dimensions.paddingSizeSmall),
 
@@ -82,7 +83,7 @@ class OfferCouponCardWidget extends StatelessWidget {
                           Clipboard.setData(ClipboardData(text: '${coupon.couponCode}'));
                           showCustomSnackBar('copied'.tr, isError: false);
                         },
-                          child: Image.asset(Images.copyIcon, height: 14, width: 14)
+                          child: AppImage(Images.copyIcon, height: 14, width: 14)
                       )
                     ]),
                     const SizedBox(height: Dimensions.paddingSizeThree),
@@ -203,7 +204,7 @@ class CouponDetailsBottomSheet extends StatelessWidget {
               borderRadius: BorderRadius.circular(50),
             ),
             padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-            child: Image.asset(
+            child: AppImage(
               Images.crossIcon,
               height: Dimensions.paddingSizeSmall,
               width: Dimensions.paddingSizeSmall,
@@ -212,7 +213,7 @@ class CouponDetailsBottomSheet extends StatelessWidget {
           )),
         ),
 
-        Image.asset(Images.coupon,height: Dimensions.paddingSizeLarge,width: Dimensions.paddingSizeLarge,),
+        AppImage(Images.coupon,height: Dimensions.paddingSizeLarge,width: Dimensions.paddingSizeLarge,),
 
         Row(mainAxisSize: MainAxisSize.min, children: [
           Text(coupon.couponCode ?? '',style: textBold),

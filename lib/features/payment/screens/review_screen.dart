@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/dashboard/screens/dashboard_screen.dart';
@@ -126,8 +127,8 @@ class ReviewItem extends StatelessWidget {
               color: Theme.of(context).primaryColor.withValues(alpha:.125),
               borderRadius: BorderRadius.circular(100),
             ),
-            child: SizedBox(width: 25,child: Image.asset(reviewModel.icon!)),
-          ) : SizedBox(width: 15,child: Image.asset(reviewModel.icon!)),
+            child: SizedBox(width: 25,child: AppImage(reviewModel.icon!)),
+          ) : SizedBox(width: 15,child: AppImage(reviewModel.icon!)),
           const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
           Text(

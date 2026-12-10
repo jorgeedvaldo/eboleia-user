@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
 import 'package:ride_sharing_user_app/features/home/domain/models/categoty_model.dart';
@@ -47,7 +48,7 @@ class RideWiseCategoryWidget extends StatelessWidget {
                 shape: BoxShape.circle,
                 boxShadow:(isSelected ?? false) ? [BoxShadow(color: Colors.black.withValues(alpha: 0.25), blurRadius: 4, offset: const Offset(0, 1))] : null,
               ),
-              child: Image.asset(Images.offerIcon,height: 16,width: 16, color: (isSelected ?? false) ? Theme.of(context).cardColor : null),
+              child: AppImage(Images.offerIcon,height: 16,width: 16, color: (isSelected ?? false) ? Theme.of(context).cardColor : null),
             ),
           ]),
         ),

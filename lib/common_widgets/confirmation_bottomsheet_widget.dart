@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/core/theme/app_radius.dart';
@@ -42,7 +43,7 @@ class ConfirmationBottomsheetWidget extends StatelessWidget {
               color: Theme.of(context).colorScheme.error,
               borderRadius: BorderRadius.circular(50)
           ),
-          child: Image.asset(icon, color: iconColor),
+          child: AppImage(icon, color: iconColor),
         ),
         const SizedBox(height: Dimensions.paddingSizeLarge),
 

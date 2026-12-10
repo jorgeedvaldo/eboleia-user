@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
@@ -25,7 +26,7 @@ class ReturnDialogWidget extends StatelessWidget {
                     borderRadius: BorderRadius.circular(50),
                   ),
                   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                  child: Image.asset(
+                  child: AppImage(
                     Images.crossIcon,
                     height: Dimensions.paddingSizeSmall,
                     width: Dimensions.paddingSizeSmall,
@@ -34,7 +35,7 @@ class ReturnDialogWidget extends StatelessWidget {
                 )),
               ),
               
-              Image.asset(Images.parcelReturnSuccessIcon,height: 80,width: 80),
+              AppImage(Images.parcelReturnSuccessIcon,height: 80,width: 80),
 
               Text('your_parcel_returned_successfully'.tr,style: textBold),
 

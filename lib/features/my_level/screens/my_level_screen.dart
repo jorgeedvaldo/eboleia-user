@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/app_bar_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/body_widget.dart';
@@ -220,7 +221,7 @@ class _MyLevelScreenState extends State<MyLevelScreen> {
                                 backgroundColor: Theme.of(context).hintColor.withValues(alpha:0.25),
                               )),
 
-                              Image.asset(height: 30,width: 30,
+                              AppImage(height: 30,width: 30,
                                 _targetCompleteIcon(
                                   levelController.levelModel?.data?.completedCurrentLevelTarget?.rideComplete ?? 0,
                                   levelController.levelModel?.data?.currentLevel?.targetedRide ?? 0,
@@ -296,7 +297,7 @@ class _MyLevelScreenState extends State<MyLevelScreen> {
                                 backgroundColor: Theme.of(context).hintColor.withValues(alpha:0.25),
                               )),
 
-                              Image.asset(height: 30,width: 30,
+                              AppImage(height: 30,width: 30,
                                 _targetCompleteIcon(
                                   levelController.levelModel?.data?.completedCurrentLevelTarget?.reviewGiven ?? 0,
                                   levelController.levelModel?.data?.currentLevel?.targetedReview ?? 0,
@@ -372,7 +373,7 @@ class _MyLevelScreenState extends State<MyLevelScreen> {
                                 backgroundColor: Theme.of(context).hintColor.withValues(alpha:0.25),
                               )),
 
-                              Image.asset(height: 30,width: 30,
+                              AppImage(height: 30,width: 30,
                                 _targetCompleteIcon(
                                   levelController.levelModel?.data?.completedCurrentLevelTarget?.spendAmount ?? 0,
                                   levelController.levelModel?.data?.currentLevel?.targetedAmount ?? 0,
@@ -450,7 +451,7 @@ class _MyLevelScreenState extends State<MyLevelScreen> {
                                 backgroundColor: Theme.of(context).hintColor.withValues(alpha:0.25),
                               )),
 
-                              Image.asset(height: 30,width: 30,
+                              AppImage(height: 30,width: 30,
                                 _targetCompleteIcon(
                                   levelController.levelModel?.data?.completedCurrentLevelTarget?.cancellationRate ?? 0,
                                   levelController.levelModel?.data?.currentLevel?.targetedCancel ?? 0,

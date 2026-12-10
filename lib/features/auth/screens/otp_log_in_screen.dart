@@ -67,10 +67,10 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
 
                       Container(
                         decoration: BoxDecoration(
-                            color: Theme.of(context).hintColor.withValues(alpha: 0.1),
+                            color: Colors.transparent,
                             borderRadius: BorderRadius.circular(Dimensions.paddingSizeDefault)
                         ),
-                        padding: EdgeInsets.all(Dimensions.paddingSizeDefault),
+                        padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
                         child: Column(children: [
                           CustomTextField(
                             isCodePicker: true,
@@ -121,7 +121,6 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                                 });
                               }
                             },
-                            radius: 50,
                           ),
                         ]),
                       )

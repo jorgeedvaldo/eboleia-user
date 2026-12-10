@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
@@ -38,7 +39,7 @@ class _SuccessfullyReviewedScreenState extends State<SuccessfullyReviewedScreen>
                         decoration: BoxDecoration(
                             color: Theme.of(context).primaryColor.withValues(alpha:.125),
                             borderRadius: BorderRadius.circular(100)
-                        ),child: SizedBox(width: 50,child: Image.asset(paymentController.reviewTypeList[paymentController.reviewTypeSelectedIndex].icon!))),
+                        ),child: SizedBox(width: 50,child: AppImage(paymentController.reviewTypeList[paymentController.reviewTypeSelectedIndex].icon!))),
                     const SizedBox(height: Dimensions.paddingSizeSmall,),
                     Text('${'you_are'.tr} ${paymentController.reviewTypeList[paymentController.reviewTypeSelectedIndex].title!.tr}',
                       style: textMedium.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color)),

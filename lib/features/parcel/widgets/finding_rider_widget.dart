@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/expandable_bottom_sheet.dart';
@@ -94,7 +95,7 @@ class _FindingRiderWidgetState extends State<FindingRiderWidget> {
               padding: const EdgeInsets.symmetric(
                   vertical: Dimensions.paddingSizeDefault
               ),
-              child: Image.asset(
+              child: AppImage(
                 rideController.stateCount  == 3 ? Images.newBidFareIcon : Images.findRiderIcon, width: 70,
               ),
             ),
@@ -135,7 +136,6 @@ class _FindingRiderWidgetState extends State<FindingRiderWidget> {
                     rideController.initCountingTimeStates(isRestart: true);
                   },
                   backgroundColor: Colors.grey.withValues(alpha:0.25),
-                  radius: Dimensions.radiusDefault,
                   textColor: Theme.of(context).textTheme.bodyMedium?.color,
                 ),
               ),
@@ -160,7 +160,6 @@ class _FindingRiderWidgetState extends State<FindingRiderWidget> {
                    }
 
                   },
-                  radius: Dimensions.radiusDefault,
                 ),
               ),
 
@@ -222,7 +221,7 @@ class _FindingRiderWidgetState extends State<FindingRiderWidget> {
            Column(children: [
             Padding(
               padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-              child: Image.asset(Images.cancelRideIcon, width: 70),
+              child: AppImage(Images.cancelRideIcon, width: 70),
             ),
 
             Text('are_you_sure'.tr, style: textMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
@@ -249,7 +248,6 @@ class _FindingRiderWidgetState extends State<FindingRiderWidget> {
                     setState(() {});
                     rideController.initCountingTimeStates(isRestart: true);
                   },
-                  radius: Dimensions.radiusDefault,
                 )),
                 const SizedBox(width: Dimensions.paddingSizeSmall),
 
@@ -264,7 +262,6 @@ class _FindingRiderWidgetState extends State<FindingRiderWidget> {
                   showBorder: true,
                   borderColor: Theme.of(context).colorScheme.error,
                   textColor: Theme.of(context).colorScheme.error,
-                  radius: Dimensions.radiusDefault,
                 )),
               ]),
             ),

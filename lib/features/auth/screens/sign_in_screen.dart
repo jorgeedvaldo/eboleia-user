@@ -1,5 +1,6 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/auth/domain/enums/verification_from_enum.dart';
 import 'package:ride_sharing_user_app/features/auth/domain/models/social_log_in_body.dart';
@@ -53,7 +54,7 @@ class _SignInScreenState extends State<SignInScreen> {
           return Center(child: SingleChildScrollView(child: Padding(
             padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
             child: Column(children: [
-              Center(child: Image.asset(Images.logoWithName, height: 75, width: 200)),
+              Center(child: AppImage(Images.logoWithName, height: 75, width: 200)),
               const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
               Text(
@@ -71,11 +72,8 @@ class _SignInScreenState extends State<SignInScreen> {
 
               if(Get.find<ConfigController>().config?.customerLoginOptions?.manualLogin ?? false)
                 ButtonWidget(
-                  showBorder: true,
-                  borderWidth: 1,
                   buttonText: 'password_login'.tr,
                   onPressed: () => Get.to(() => const PasswordLoginScreen()),
-                  radius: 50,
                 ),
 
               if(Get.find<ConfigController>().config?.customerLoginOptions?.otpLogin ?? false)...[
@@ -91,12 +89,10 @@ class _SignInScreenState extends State<SignInScreen> {
                   ]),
 
                 ButtonWidget(
-                  borderWidth: 1,
-                  backgroundColor: Theme.of(context).hintColor.withValues(alpha: 0.3),
-                  textColor: Theme.of(context).textTheme.bodyMedium?.color,
+                  borderWidth: 1.2,
+                  transparent: true, showBorder: true,
                   buttonText: 'otp_login'.tr,
                   onPressed: () => Get.to(() => const OtpLoginScreen(from: VerificationForm.login)),
-                  radius: 50,
                 ),
 
                 if(!(Get.find<ConfigController>().config?.customerLoginOptions?.socialMediaLogin ?? false))
@@ -118,12 +114,11 @@ class _SignInScreenState extends State<SignInScreen> {
                 if((Get.find<ConfigController>().config?.customerLoginOptions?.socialLogin?.apple ?? false) && GetPlatform.isIOS)...[
                   ButtonWidget(
                     borderWidth: 1,
-                    backgroundColor: Theme.of(context).hintColor.withValues(alpha: 0.3),
-                    textColor: Theme.of(context).textTheme.bodyMedium?.color,
+                    transparent: true, showBorder: true,
+                    borderColor: Theme.of(context).dividerColor,
                     buttonText: 'apple'.tr,
                     imageIcon: Images.appleLogo,
                     onPressed: ()=> _onTap(socialLoginType: SocialLoginType.apple),
-                    radius: 50,
                   ),
                   const SizedBox(height: Dimensions.paddingSizeDefault),
                 ],
@@ -131,12 +126,11 @@ class _SignInScreenState extends State<SignInScreen> {
                 if(Get.find<ConfigController>().config?.customerLoginOptions?.socialLogin?.google ?? false)...[
                   ButtonWidget(
                     borderWidth: 1,
-                    backgroundColor: Theme.of(context).hintColor.withValues(alpha: 0.3),
-                    textColor: Theme.of(context).textTheme.bodyMedium?.color,
+                    transparent: true, showBorder: true,
+                    borderColor: Theme.of(context).dividerColor,
                     buttonText: 'google'.tr,
                     imageIcon: Images.googleLogo,
                     onPressed: ()=> _onTap(socialLoginType: SocialLoginType.google),
-                    radius: 50,
                   ),
                   const SizedBox(height: Dimensions.paddingSizeDefault),
                 ],
@@ -144,18 +138,18 @@ class _SignInScreenState extends State<SignInScreen> {
                 if(Get.find<ConfigController>().config?.customerLoginOptions?.socialLogin?.facebook ?? false)...[
                   ButtonWidget(
                     borderWidth: 1,
-                    backgroundColor: Theme.of(context).hintColor.withValues(alpha: 0.3),
-                    textColor: Theme.of(context).textTheme.bodyMedium?.color,
+                    transparent: true, showBorder: true,
+                    borderColor: Theme.of(context).dividerColor,
                     buttonText: 'facebook'.tr,
                     imageIcon: Images.facebookLogo,
                     onPressed: ()=> _onTap(socialLoginType: SocialLoginType.facebook),
-                    radius: 50,
                   ),
                   const SizedBox(height: Dimensions.paddingSizeDefault),
                 ],
 
               ],
 
+              const SizedBox(height: Dimensions.paddingSizeDefault),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -176,7 +170,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
 
                     ),
-                    child: Text('sign_up'.tr, style: textMedium.copyWith(
+                    child: Text('sign_up'.tr, style: textBold.copyWith(
                         color: Theme.of(context).accentTextColor,
                         fontSize: Dimensions.fontSizeSmall,
                         decoration: TextDecoration.underline,

@@ -1,5 +1,6 @@
 
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/set_destination/screens/set_destination_screen.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
@@ -73,7 +74,7 @@ class _VoiceSearchDialogState extends State<VoiceSearchDialog> {
                   ),
                   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                   margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                  child: Image.asset(
+                  child: AppImage(
                     Images.crossIcon,
                     height: Dimensions.paddingSizeSmall,
                     width: Dimensions.paddingSizeSmall,

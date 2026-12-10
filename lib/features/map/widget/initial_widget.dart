@@ -169,7 +169,7 @@ class _InitialWidgetState extends State<InitialWidget> {
                   value: rideController.isFemaleDriverSelected,
                   onChanged: (value)=> rideController.toggleFemaleDriverSelection(value!),
                   activeColor: Theme.of(context).primaryColor,
-                  checkColor: Theme.of(context).cardColor,
+                  checkColor: AppColors.secondary,
                   side: BorderSide(color: Theme.of(context).hintColor),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(5)),
                 ),

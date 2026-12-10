@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/dashboard/domain/models/navigation_model.dart';
 import 'package:ride_sharing_user_app/features/home/screens/home_screen.dart';
@@ -35,28 +36,24 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final List<NavigationModel> item = [
       NavigationModel(
         name: 'home'.tr,
-        icon: Icons.home_outlined, selectedIcon: Icons.home_rounded,
         activeIcon: Images.homeActive,
         inactiveIcon: Images.homeOutline,
         screen: const HomeScreen(),
       ),
       NavigationModel(
         name: 'activity'.tr,
-        icon: Icons.directions_car_outlined, selectedIcon: Icons.directions_car_rounded,
         activeIcon: Images.activityActive,
         inactiveIcon: Images.activityOutline,
         screen: const TripScreen(fromProfile: false),
       ),
       NavigationModel(
         name: 'notification'.tr,
-        icon: Icons.notifications_none_rounded, selectedIcon: Icons.notifications_rounded,
         activeIcon: Images.notificationActive,
         inactiveIcon: Images.notificationOutline,
         screen: const NotificationScreen(),
       ),
       NavigationModel(
         name: 'profile'.tr,
-        icon: Icons.person_outline_rounded, selectedIcon: Icons.person_rounded,
         activeIcon: Images.profileActive,
         inactiveIcon: Images.profileOutline,
         screen: const ProfileScreen(),
@@ -92,7 +89,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     onTap: menuController.setTabIndex,
                     items: [
                       for(final NavigationModel nav in item)
-                        AppBottomNavigationItem(label: nav.name, icon: nav.icon, activeIcon: nav.selectedIcon),
+                        AppBottomNavigationItem(label: nav.name, asset: nav.activeIcon),
                     ],
                   ),
                 ),
@@ -145,7 +142,7 @@ class CustomMenuItem extends StatelessWidget {
         child: SizedBox(width: isSelected ? 90 : 50, child: Column(crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.center, mainAxisSize: MainAxisSize.min, children: [
 
-            Image.asset(isSelected ? activeIcon : inActiveIcon, width: Dimensions.menuIconSize, height: Dimensions.menuIconSize,),
+            AppImage(isSelected ? activeIcon : inActiveIcon, width: Dimensions.menuIconSize, height: Dimensions.menuIconSize,),
 
             isSelected ? Text(name.tr, maxLines: 1, overflow: TextOverflow.ellipsis,
               style: textRegular.copyWith(color: AppColors.secondary, fontSize: Dimensions.fontSizeExtraSmall)) : const SizedBox(),

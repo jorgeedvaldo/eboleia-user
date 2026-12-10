@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
@@ -200,7 +201,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                                     borderRadius: const BorderRadius.all(Radius.circular(Dimensions.paddingSizeDefault))
                                 ),
                                 child: Column(crossAxisAlignment:CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.center, children: [
-                                  Image.asset(Images.pickImageIcon,height: 24,width: 24,color: Theme.of(context).textTheme.bodyMedium!.color),
+                                  AppImage(Images.pickImageIcon,height: 24,width: 24,color: Theme.of(context).textTheme.bodyMedium!.color),
                                   const SizedBox(height: Dimensions.paddingSizeSmall),
 
                                   Text(refundRequestController.proofImages.isEmpty ? 'upload_media'.tr : 'add_more'.tr,style: textRegular)
@@ -232,7 +233,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                             if(refundRequestController.proofImages[index].path.contains('.mp4'))
                             InkWell(
                               onTap: ()=> Get.to(()=> ImageVideoViewer(proofImages: refundRequestController.proofImages,clickedIndex: index)),
-                              child: Center(child: Image.asset(Images.playButtonIcon)),
+                              child: Center(child: AppImage(Images.playButtonIcon)),
                             ),
 
                             Container(
@@ -248,7 +249,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                                       shape: BoxShape.circle,
                                       color: Theme.of(context).colorScheme.error,
                                     ),
-                                    child: Image.asset(Images.crossIcon,color: Theme.of(context).cardColor),
+                                    child: AppImage(Images.crossIcon,color: Theme.of(context).cardColor),
                                   ),
                                 ),
                               ),
@@ -456,7 +457,7 @@ class PickImageBottomSheet extends StatelessWidget {
               ),
               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
 
-              child: Image.asset(Images.crossIcon,height: 10,width: 10,color: Theme.of(context).textTheme.bodyMedium!.color),
+              child: AppImage(Images.crossIcon,height: 10,width: 10,color: Theme.of(context).textTheme.bodyMedium!.color),
             ),
           ),
         ),

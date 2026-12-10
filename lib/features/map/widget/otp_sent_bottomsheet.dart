@@ -158,7 +158,6 @@ class _OtpSentBottomSheetState extends State<OtpSentBottomSheet> {
                 backgroundColor: Theme.of(context).primaryColor,
                 borderColor: Theme.of(context).primaryColor,
                 textColor: Theme.of(context).cardColor,
-                radius: Dimensions.paddingSizeSmall,
                 onPressed: (){
                   currentState = 0;
                   setState(() {});
@@ -170,7 +169,6 @@ class _OtpSentBottomSheetState extends State<OtpSentBottomSheet> {
                 transparent: true,
                 textColor: Theme.of(context).colorScheme.error,
                 borderColor: Theme.of(context).colorScheme.error,
-                radius: Dimensions.paddingSizeSmall,
                 onPressed: (){
                   rideController.tripStatusUpdate(rideController.tripDetails!.id!, 'cancelled', 'ride_request_cancelled_successfully',
                       (Get.find<TripController>().rideCancellationReasonList!.data!.acceptedRide!.length - 1) == Get.find<TripController>().rideCancellationCauseCurrentIndex ?

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
@@ -98,7 +99,7 @@ class AddressCard extends StatelessWidget {
             Container(decoration: BoxDecoration(borderRadius: BorderRadius.circular(100),
               border: Border.all(color: Theme.of(context).hintColor.withValues(alpha:0.5))),
               child: Padding(padding: const EdgeInsets.all(8.0),
-                child: SizedBox(width: Dimensions.iconSizeLarge, child: Image.asset(
+                child: SizedBox(width: Dimensions.iconSizeLarge, child: AppImage(
                   address.addressLabel == 'home' ? Images.homeIcon : address.addressLabel == 'office'
                       ? Images.workIcon: Images.otherIcon,
                   color: Get.find<ThemeController>().darkTheme ? Theme.of(context).accentTextColor : Theme.of(context).hintColor,
@@ -117,7 +118,7 @@ class AddressCard extends StatelessWidget {
             IconTapTarget(semanticLabel: 'edit'.tr,
               onTap: ()=> Get.to(() =>  AddNewAddress(address: address)),
               child: SizedBox(width: Dimensions.iconSizeLarge,
-                child: Image.asset(Images.editIcon)),
+                child: AppImage(Images.editIcon)),
             ),
             const SizedBox(width: Dimensions.paddingSizeDefault),
 
@@ -134,7 +135,7 @@ class AddressCard extends StatelessWidget {
               ));
 
             },
-              child: SizedBox(width: Dimensions.iconSizeLarge, child: Image.asset(Images.delete))),
+              child: SizedBox(width: Dimensions.iconSizeLarge, child: AppImage(Images.delete))),
 
           ]),
         ),

@@ -3,12 +3,16 @@ import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
 import 'package:ride_sharing_user_app/core/theme/app_radius.dart';
 import 'package:ride_sharing_user_app/core/theme/app_spacing.dart';
 import 'package:ride_sharing_user_app/core/theme/app_typography.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 
 class AppBottomNavigationItem {
   final String label;
-  final IconData icon;
-  final IconData activeIcon;
-  const AppBottomNavigationItem({required this.label, required this.icon, required this.activeIcon});
+  final IconData? icon;
+  final IconData? activeIcon;
+  /// eBoleia SVG icon (assets/icons); tinted black when active, grey otherwise. Used instead of [icon].
+  final String? asset;
+  const AppBottomNavigationItem({required this.label, this.icon, this.activeIcon, this.asset})
+      : assert(asset != null || icon != null);
 }
 
 /// eBoleia bottom navigation: flat white bar; the active item is a yellow pill with black icon and label.
@@ -51,7 +55,9 @@ class AppBottomNavigation extends StatelessWidget {
                 borderRadius: BorderRadius.circular(AppRadius.button),
               ),
               child: ExcludeSemantics(child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Icon(selected ? item.activeIcon : item.icon, size: AppSpacing.iconSize, color: selected ? AppColors.secondary : inactive),
+                item.asset != null
+                    ? AppImage(item.asset!, width: 22, height: 22, color: selected ? AppColors.secondary : inactive)
+                    : Icon(selected ? (item.activeIcon ?? item.icon) : item.icon, size: AppSpacing.iconSize, color: selected ? AppColors.secondary : inactive),
                 const SizedBox(height: 2),
                 Text(item.label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(
                   fontFamily: AppTypography.fontFamily, fontSize: 11, height: 1.1,

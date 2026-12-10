@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/address/widgets/address_item_card.dart';
 import 'package:ride_sharing_user_app/features/home/widgets/address_shimmer.dart';
@@ -130,7 +131,7 @@ class _HomeMyAddressState extends State<HomeMyAddress> {
 
                 Padding(
                   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                  child: SizedBox(width: 100, child: Image.asset(Images.addNewAddress)),
+                  child: SizedBox(width: 100, child: AppImage(Images.addNewAddress)),
                 ),
               ]),
             ),

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/divider_widget.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
@@ -33,14 +34,14 @@ class TripRouteWidget extends StatelessWidget {
                 borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
               ),
               padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
-              child: Image.asset(Images.currentLocation, color: Theme.of(context).textTheme.bodyMedium?.color, width: Dimensions.iconSizeMedium),
+              child: AppImage(Images.currentLocation, color: Theme.of(context).textTheme.bodyMedium?.color, width: Dimensions.iconSizeMedium),
             ),
 
             if((extraOne != null && extraOne!.isNotEmpty) || (extraTwo != null && extraTwo!.isNotEmpty))
               const SizedBox(height: 45 ,width: 10,child: CustomDivider(height: 2,dashWidth: 1,axis: Axis.vertical)),
 
             if((extraOne != null && extraOne!.isNotEmpty) || (extraTwo != null && extraTwo!.isNotEmpty))
-              SizedBox(width: Dimensions.iconSizeMedium,child: Image.asset(Images.customerRouteIcon)),
+              SizedBox(width: Dimensions.iconSizeMedium,child: AppImage(Images.customerRouteIcon)),
 
             const SizedBox(height: 60 ,width: 10,child: CustomDivider(height: 2,dashWidth: 1,axis: Axis.vertical)),
             Container(
@@ -49,7 +50,7 @@ class TripRouteWidget extends StatelessWidget {
                 borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
               ),
               padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
-              child: Image.asset(Images.customerDestinationIcon, color: Theme.of(context).textTheme.bodyMedium?.color, width: Dimensions.iconSizeMedium),
+              child: AppImage(Images.customerDestinationIcon, color: Theme.of(context).textTheme.bodyMedium?.color, width: Dimensions.iconSizeMedium),
             ),
           ]),
         ),
@@ -96,7 +97,7 @@ class TripRouteWidget extends StatelessWidget {
 
           if(entrance != null && entrance!.isNotEmpty)
             Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-              SizedBox(height: 25, child: Image.asset(Images.curvedArrow, matchTextDirection: true)),
+              SizedBox(height: 25, child: AppImage(Images.curvedArrow, matchTextDirection: true)),
               const SizedBox(width: Dimensions.paddingSizeSmall),
 
               Container(

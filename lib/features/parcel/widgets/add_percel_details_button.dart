@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
@@ -29,7 +30,7 @@ class _AddParcelDetailsButtonState extends State<AddParcelDetailsButton> {
 
 
             child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Row(children: [Image.asset(Images.parcelDetails,width: Dimensions.iconSizeMedium,),
+              Row(children: [AppImage(Images.parcelDetails,width: Dimensions.iconSizeMedium,),
                 const SizedBox(width: Dimensions.paddingSizeSmall,),
                 Text('add_product_details'.tr)]),
 

@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/custom_pop_scope_widget.dart';
@@ -242,7 +243,7 @@ class _MessageScreenState extends State<MessageScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                           child: IconTapTarget(semanticLabel: 'attach_image'.tr,
                             onTap: () => messageController.pickMultipleImage(false),
-                            child: Image.asset(
+                            child: AppImage(
                               Images.pickImage, color: Theme.of(context).textTheme.bodyMedium?.color,
                             ),
                           ),
@@ -273,7 +274,7 @@ class _MessageScreenState extends State<MessageScreen> {
                       showMicButton ?
                       IconTapTarget(semanticLabel: 'record_voice_message'.tr,
                         onTap: () => messageController.startVoiceRecording(),
-                        child: Image.asset(
+                        child: AppImage(
                           Images.microphone,
                           width: Dimensions.iconSizeMedium,
                           height: Dimensions.iconSizeMedium,
@@ -297,7 +298,7 @@ class _MessageScreenState extends State<MessageScreen> {
                           transform: Get.find<LocalizationController>().isLtr ?
                           Matrix4.rotationY(0) :
                           Matrix4.rotationY(math.pi),
-                          child: Image.asset(
+                          child: AppImage(
                             Images.sendMessage,
                             width: Dimensions.iconSizeMedium,
                             height: Dimensions.iconSizeMedium,
@@ -391,7 +392,7 @@ class _VoiceRecordingRow extends StatelessWidget {
           child: Transform(
             alignment: Alignment.center,
             transform: Get.find<LocalizationController>().isLtr ? Matrix4.rotationY(0) : Matrix4.rotationY(math.pi),
-            child: Image.asset(
+            child: AppImage(
               Images.sendMessage,
               width: Dimensions.iconSizeMedium,
               height: Dimensions.iconSizeMedium,

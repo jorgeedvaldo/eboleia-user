@@ -1,5 +1,6 @@
 import 'package:dotted_line/dotted_line.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
@@ -46,7 +47,7 @@ class _CouponWidgetState extends State<CouponWidget> {
               child: Row(mainAxisAlignment: MainAxisAlignment.start, children: [
                 Padding(
                   padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
-                  child: SizedBox(width: Dimensions.couponIconSize, child: Image.asset(Images.coupon)),
+                  child: SizedBox(width: Dimensions.couponIconSize, child: AppImage(Images.coupon)),
                 ),
 
                 Padding(

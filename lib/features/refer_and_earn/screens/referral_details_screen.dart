@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
@@ -29,7 +30,7 @@ class ReferralDetailsScreen extends StatelessWidget {
         (Get.find<ConfigController>().config?.referralEarningStatus ?? false) ?
         SingleChildScrollView(
           child: Column(children: [
-            Image.asset(Images.homeReferralIcon,height: 120,width: 120),
+            AppImage(Images.homeReferralIcon,height: 120,width: 120),
             const SizedBox(height: Dimensions.paddingSizeSmall),
 
             Text('invite_friend_getRewards'.tr,style: textSemiBold.copyWith(color: Get.isDarkMode ? Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha:0.9) : null)),
@@ -75,7 +76,7 @@ class ReferralDetailsScreen extends StatelessWidget {
                       ),
                     ),
               
-                    Image.asset(Images.referralIcon1,height: 24,width: 24,color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha:0.8)),
+                    AppImage(Images.referralIcon1,height: 24,width: 24,color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha:0.8)),
                     const SizedBox(height: Dimensions.paddingSizeSmall),
               
                     Text('invite_or_share_the_code'.tr, textAlign: TextAlign.center,style: textRegular.copyWith(
@@ -105,7 +106,7 @@ class ReferralDetailsScreen extends StatelessWidget {
                       ),
                     ),
               
-                    Image.asset(Images.referralIcon2,height: 24,width: 24,color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha:0.8)),
+                    AppImage(Images.referralIcon2,height: 24,width: 24,color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha:0.8)),
                     const SizedBox(height: Dimensions.paddingSizeSmall),
               
                     Text('your_friend_sign_up'.tr,textAlign: TextAlign.center,style: textRegular.copyWith(
@@ -134,7 +135,7 @@ class ReferralDetailsScreen extends StatelessWidget {
                       ),
                     ),
               
-                    Image.asset(Images.referralIcon3,height: 24,width: 24,color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha:0.8)),
+                    AppImage(Images.referralIcon3,height: 24,width: 24,color: Theme.of(context).textTheme.bodyLarge!.color!.withValues(alpha:0.8)),
                     const SizedBox(height: Dimensions.paddingSizeSmall),
               
                     Text('both_you_and_friend_will'.tr,textAlign: TextAlign.center,style: textRegular.copyWith(
@@ -208,7 +209,7 @@ class ReferralDetailsScreen extends StatelessWidget {
         Column(children: [
           const SizedBox(height: Dimensions.topSpace),
 
-          Image.asset(Images.homeReferralIcon,height: 140,width: 140),
+          AppImage(Images.homeReferralIcon,height: 140,width: 140),
           const SizedBox(height: Dimensions.paddingSizeSmall),
 
           Text('stay_tuned_to_earn_big'.tr,style: textSemiBold.copyWith(color: Get.isDarkMode ? Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha:0.9) : null)),

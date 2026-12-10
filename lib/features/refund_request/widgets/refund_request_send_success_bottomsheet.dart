@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/ride/controllers/ride_controller.dart';
 import 'package:ride_sharing_user_app/features/support/screens/support_screen.dart';
@@ -29,12 +30,12 @@ class RefundRequestSendSuccessBottomSheet extends StatelessWidget {
                   borderRadius: BorderRadius.circular(50),
                 ),
                 padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                child: Image.asset(Images.crossIcon,height: 10,width: 10),
+                child: AppImage(Images.crossIcon,height: 10,width: 10),
               ),
             ),
           ),
 
-          Image.asset(Images.refundRequestSendSuccessIcon,height: 110),
+          AppImage(Images.refundRequestSendSuccessIcon,height: 110),
           const SizedBox(height: Dimensions.paddingSizeLarge),
 
           Text('refund_request_send_successfully'.tr,style: textSemiBold),

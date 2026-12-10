@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
@@ -190,7 +191,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                               TripSafetySheetDetailsWidget(tripDetails: trip),
                               backgroundColor: Theme.of(context).cardColor,isDismissible: false,
                             ),
-                            child: Image.asset(Images.safelyShieldIcon3,height: 24,width: 24),
+                            child: AppImage(Images.safelyShieldIcon3,height: 24,width: 24),
                           ),
                         ),
                       ),
@@ -207,7 +208,7 @@ class _TripDetailsScreenState extends State<TripDetailsScreen> {
                               backgroundColor: Theme.of(context).cardColor,isDismissible: false,
                             );
                           },
-                          child: Image.asset(Images.safelyShieldIcon3,height: 40,width: 40),
+                          child: AppImage(Images.safelyShieldIcon3,height: 40,width: 40),
                         ),
                       )
                   ]) :

@@ -1,5 +1,6 @@
 
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/payment/controllers/payment_controller.dart';
 import 'package:ride_sharing_user_app/features/wallet/widget/coupon_use_result_dialog.dart';
@@ -96,10 +97,10 @@ class ReviewItem extends StatelessWidget {
           Container(padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
               decoration: BoxDecoration(color: Theme.of(context).primaryColor.withValues(alpha:.125),
                   borderRadius: BorderRadius.circular(100)),
-              child: SizedBox(width: 50,child: Image.asset(reviewModel.icon!))):
+              child: SizedBox(width: 50,child: AppImage(reviewModel.icon!))):
 
 
-          SizedBox(width: 30,child: Image.asset(reviewModel.icon!)),
+          SizedBox(width: 30,child: AppImage(reviewModel.icon!)),
           const SizedBox(height: Dimensions.paddingSizeExtraSmall,),
           Text(reviewModel.title!.tr, style: index==selectedIndex
                 ? textMedium.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color)

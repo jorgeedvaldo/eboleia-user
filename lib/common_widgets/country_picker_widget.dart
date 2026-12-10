@@ -3,6 +3,7 @@ import 'package:country_code_picker/country_code_picker.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart' as legacy;
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/splash/controllers/config_controller.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
@@ -293,7 +294,7 @@ class _CodePickerWidgetState extends State<CodePickerWidget> {
                   margin: widget.alignLeft!
                       ? const EdgeInsetsDirectional.only(end: 0.0, start: 0)
                       : const EdgeInsetsDirectional.only(end: 0.0, start: 0),
-                  child: Image.asset(
+                  child: AppImage(
                     selectedItem!.flagUri!,
                     package: 'country_code_picker',
                     width: widget.flagWidth,

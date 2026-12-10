@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
@@ -43,7 +44,7 @@ class ImageDialogWidget extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10),
                   child: FadeInImage.assetNetwork(
                     placeholder: Images.placeholder, image: imageUrl, fit: BoxFit.contain,
-                    imageErrorBuilder: (c, o, s) => Image.asset(
+                    imageErrorBuilder: (c, o, s) => AppImage(
                       Images.placeholder, height: MediaQuery.of(context).size.width - 130,
                       width: MediaQuery.of(context).size.width, fit: BoxFit.cover,
                     ),

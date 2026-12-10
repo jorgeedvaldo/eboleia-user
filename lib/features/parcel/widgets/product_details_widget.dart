@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
@@ -25,7 +26,7 @@ class _ProductDetailsWidgetState extends State<ProductDetailsWidget> {
         collapsedShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
         title: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           Row(children: [
-            Image.asset(Images.parcelDetails,width: Dimensions.iconSizeSmall),
+            AppImage(Images.parcelDetails,width: Dimensions.iconSizeSmall),
             const SizedBox(width: Dimensions.paddingSizeSmall),
 
             Text('parcel_details'.tr,style: textRegular.copyWith(color: Get.isDarkMode ? Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha:0.7) : null)),
@@ -36,7 +37,7 @@ class _ProductDetailsWidgetState extends State<ProductDetailsWidget> {
                 parcelController.updateParcelState(ParcelDeliveryState.initial);
                 Get.find<MapController>().notifyMapController();
               },
-              child: Image.asset(Images.editIcon,width: 15,height: 15),
+              child: AppImage(Images.editIcon,width: 15,height: 15),
             ),
           ]),
         ]),

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
 import 'package:ride_sharing_user_app/features/home/domain/models/categoty_model.dart';
@@ -51,7 +52,7 @@ class CategoryWidget extends StatelessWidget {
               ),
             ),
 
-            Image.asset(Images.offerIcon,height: 16,width: 16, color: (isSelected ?? false) ? Theme.of(context).cardColor : null)
+            AppImage(Images.offerIcon,height: 16,width: 16, color: (isSelected ?? false) ? Theme.of(context).cardColor : null)
           ]),
         ),
         const SizedBox(height: Dimensions.paddingSizeExtraSmall),

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/expandable_bottom_sheet.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
@@ -27,7 +28,7 @@ class _WhoWillPayButtonState extends State<WhoWillPayButton> {
         padding: const EdgeInsetsDirectional.fromSTEB(Dimensions.paddingSizeDefault, Dimensions.paddingSizeThree, Dimensions.paddingSizeThree, Dimensions.paddingSizeThree),
         child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           Row(children: [
-            Image.asset(Images.parcel, width: 14),
+            AppImage(Images.parcel, width: 14),
             const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
             Text('who_will_pay'.tr,style: textRegular.copyWith(color: Get.isDarkMode ? Theme.of(context).textTheme.bodyMedium!.color!.withValues(alpha:0.9) : null)),

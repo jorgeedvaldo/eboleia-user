@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/safety_setup/controllers/safety_alert_controller.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
@@ -41,7 +42,7 @@ class OtherEmergencyNumberWidget extends StatelessWidget {
                             Text(safetyAlertController.otherEmergencyNumberModel?.data?[index].number ?? '')
                           ]),
 
-                          Image.asset(Images.circularCallIcon,height: 35,width: 35)
+                          AppImage(Images.circularCallIcon,height: 35,width: 35)
                         ]),
                       ),
                     );

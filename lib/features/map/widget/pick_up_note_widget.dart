@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_image.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:intl/intl.dart';
@@ -50,7 +51,7 @@ class _PickUpNoteWidgetState extends State<PickUpNoteWidget> {
                   rideController.rideType == RideType.scheduled ?
                   Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                     Row(spacing: Dimensions.paddingSizeExtraSmall, children: [
-                      Image.asset(
+                      AppImage(
                         Images.scheduleCalenderIcon,
                         height: 14,width: 14,
                       ),
@@ -61,7 +62,7 @@ class _PickUpNoteWidgetState extends State<PickUpNoteWidget> {
                     ]),
 
                     Row(spacing: Dimensions.paddingSizeExtraSmall, children: [
-                      Image.asset(
+                      AppImage(
                         Images.clockIcon,
                         height: 14,width: 14,
                       ),
@@ -87,7 +88,7 @@ class _PickUpNoteWidgetState extends State<PickUpNoteWidget> {
                           border: Border.all(color: Theme.of(context).primaryColor.withValues(alpha: 0.1)),
                         ),
                         child: Row(spacing: Dimensions.paddingSizeExtraSmall, children: [
-                          Image.asset(
+                          AppImage(
                             Images.clockIcon,
                             height: 14,width: 14,
                           ),

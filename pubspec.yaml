@@ -95,6 +95,36 @@ flutter:
   assets:
     - assets/image/
     - assets/language/
+    - assets/icons/black/auth/
+    - assets/icons/black/brands/
+    - assets/icons/black/communication/
+    - assets/icons/black/empty/
+    - assets/icons/black/location/
+    - assets/icons/black/mobility/
+    - assets/icons/black/navigation/
+    - assets/icons/black/payment/
+    - assets/icons/black/preferences/
+    - assets/icons/black/safety/
+    - assets/icons/yellow/auth/
+    - assets/icons/yellow/brands/
+    - assets/icons/yellow/communication/
+    - assets/icons/yellow/empty/
+    - assets/icons/yellow/location/
+    - assets/icons/yellow/mobility/
+    - assets/icons/yellow/navigation/
+    - assets/icons/yellow/payment/
+    - assets/icons/yellow/preferences/
+    - assets/icons/yellow/safety/
+    - assets/icons/white/auth/
+    - assets/icons/white/brands/
+    - assets/icons/white/communication/
+    - assets/icons/white/empty/
+    - assets/icons/white/location/
+    - assets/icons/white/mobility/
+    - assets/icons/white/navigation/
+    - assets/icons/white/payment/
+    - assets/icons/white/preferences/
+    - assets/icons/white/safety/
     - assets/svg/
     - assets/map/
 
