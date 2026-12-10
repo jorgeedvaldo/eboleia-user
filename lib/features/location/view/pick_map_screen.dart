@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
@@ -99,7 +99,7 @@ class _PickMapScreenState extends State<PickMapScreen> {
             Center(
               child: !locationController.loading ?
               Image.asset(_isCameraMoving ? Images.pickLocationAnimatedIcon : Images.pickLocationIcon, height: 44, width: 24) :
-              SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0),
+              AppLoader(size: 32),
             ),
 
             Positioned(
@@ -149,7 +149,7 @@ class _PickMapScreenState extends State<PickMapScreen> {
             Positioned(
               bottom: 30.0, left: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall,
               child: locationController.picking ?
-              Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0)) :
+              Center(child: const AppLoader(size: 32)) :
               ButtonWidget(
                 fontSize: Dimensions.fontSizeDefault,
                 buttonText: locationController.inZone ?

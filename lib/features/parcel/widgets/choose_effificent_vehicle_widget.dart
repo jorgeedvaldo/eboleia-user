@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/parcel/widgets/suggested_category_card.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
@@ -44,7 +44,7 @@ class _ChooseEfficientVehicleWidgetState extends State<ChooseEfficientVehicleWid
               Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall), child: Text(
                 'or'.tr,style: textMedium.copyWith(color: Theme.of(context).hintColor,fontSize: Dimensions.fontSizeLarge))),
 
-              rideController.isSubmit? Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0,)):ButtonWidget(
+              rideController.isSubmit? Center(child: const AppLoader(size: 32)):ButtonWidget(
                 buttonText: 'choose_the_efficient_vehicles'.tr,
                 fontSize: Dimensions.fontSizeDefault,
                 onPressed: (){

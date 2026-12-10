@@ -1,6 +1,6 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
@@ -269,7 +269,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
             return Padding(
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
               child: authController.isLoading ?
-              Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0)) :
+              Center(child: const AppLoader(size: 32)) :
               ButtonWidget(
                 buttonText: 'submit'.tr,
                 radius: 50,

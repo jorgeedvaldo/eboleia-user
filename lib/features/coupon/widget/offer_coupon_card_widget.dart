@@ -1,8 +1,8 @@
 import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
 import 'package:dotted_line/dotted_line.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:ride_sharing_user_app/features/coupon/controllers/coupon_controller.dart';
@@ -133,7 +133,7 @@ class OfferCouponCardWidget extends StatelessWidget {
                       Get.find<CouponController>().customerAppliedCoupon(coupon.id!, index);
                     },
                     child: couponController.couponModel!.data![index].isLoading ?
-                    SpinKitCircle(color: Theme.of(context).primaryColor.withValues(alpha:0.50), size: 30.0) :
+                    AppLoader(size: 24) :
                     Container(
                       padding: const EdgeInsets.symmetric(
                         vertical: Dimensions.paddingSizeExtraSmall,

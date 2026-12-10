@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -328,7 +328,7 @@ class _AddNewAddressState extends State<AddNewAddress> {
                     }
                   },
                 ) :
-                Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0)),
+                Center(child: const AppLoader(size: 32)),
               ),
             );
           });

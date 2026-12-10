@@ -5,6 +5,8 @@ import 'package:ride_sharing_user_app/features/home/screens/home_screen.dart';
 import 'package:ride_sharing_user_app/features/notification/screens/notification_screen.dart';
 import 'package:ride_sharing_user_app/features/profile/screens/profile_screen.dart';
 import 'package:ride_sharing_user_app/features/trip/screens/trip_screen.dart';
+import 'package:ride_sharing_user_app/core/theme/app_colors.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_bottom_navigation.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
@@ -33,24 +35,28 @@ class _DashboardScreenState extends State<DashboardScreen> {
     final List<NavigationModel> item = [
       NavigationModel(
         name: 'home'.tr,
+        icon: Icons.home_outlined, selectedIcon: Icons.home_rounded,
         activeIcon: Images.homeActive,
         inactiveIcon: Images.homeOutline,
         screen: const HomeScreen(),
       ),
       NavigationModel(
         name: 'activity'.tr,
+        icon: Icons.directions_car_outlined, selectedIcon: Icons.directions_car_rounded,
         activeIcon: Images.activityActive,
         inactiveIcon: Images.activityOutline,
         screen: const TripScreen(fromProfile: false),
       ),
       NavigationModel(
         name: 'notification'.tr,
+        icon: Icons.notifications_none_rounded, selectedIcon: Icons.notifications_rounded,
         activeIcon: Images.notificationActive,
         inactiveIcon: Images.notificationOutline,
         screen: const NotificationScreen(),
       ),
       NavigationModel(
         name: 'profile'.tr,
+        icon: Icons.person_outline_rounded, selectedIcon: Icons.person_rounded,
         activeIcon: Images.profileActive,
         inactiveIcon: Images.profileOutline,
         screen: const ProfileScreen(),
@@ -81,13 +87,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
               Positioned(child: Align(alignment: Alignment.bottomCenter,
                 child: Padding(padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                  child: Container(height: 65,
-                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(20),
-                      color: Theme.of(context).primaryColor,
-                      boxShadow: [BoxShadow(offset: const Offset(0,4), blurRadius: 3, color: Colors.black.withValues(alpha:0.3))],
-                    ),
-                    child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: generateBottomNavigationItems(menuController, item)),
+                  child: AppBottomNavigation(
+                    currentIndex: menuController.currentTab,
+                    onTap: menuController.setTabIndex,
+                    items: [
+                      for(final NavigationModel nav in item)
+                        AppBottomNavigationItem(label: nav.name, icon: nav.icon, activeIcon: nav.selectedIcon),
+                    ],
                   ),
                 ),
               )),
@@ -142,7 +148,7 @@ class CustomMenuItem extends StatelessWidget {
             Image.asset(isSelected ? activeIcon : inActiveIcon, width: Dimensions.menuIconSize, height: Dimensions.menuIconSize,),
 
             isSelected ? Text(name.tr, maxLines: 1, overflow: TextOverflow.ellipsis,
-              style: textRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeExtraSmall)) : const SizedBox(),
+              style: textRegular.copyWith(color: AppColors.secondary, fontSize: Dimensions.fontSizeExtraSmall)) : const SizedBox(),
 
           ],
         )),

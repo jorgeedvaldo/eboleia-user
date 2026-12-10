@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
@@ -119,7 +119,7 @@ class _AfterSendAlertBottomSheetState extends State<AfterSendAlertBottomSheet> {
 
             if(safetyAlertController.customerAlertDetails?.data?.status != 'solved')
               safetyAlertController.isLoading ?
-              SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0) :
+              AppLoader(size: 32) :
               ButtonWidget(
                 buttonText: 'make_as_solved'.tr,
                 onPressed: ()=> safetyAlertController.marAsSolveSafetyAlert(),
@@ -127,7 +127,7 @@ class _AfterSendAlertBottomSheetState extends State<AfterSendAlertBottomSheet> {
 
             if(safetyAlertController.customerAlertDetails?.data?.status != 'solved')
               safetyAlertController.isStoring ?
-              SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0) :
+              AppLoader(size: 32) :
               ButtonWidget(
                 buttonText: 'resend_alert'.tr,
                 textColor: Theme.of(context).textTheme.bodyMedium!.color,

@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
+import 'package:ride_sharing_user_app/core/theme/app_radius.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
 
@@ -25,14 +26,18 @@ class ConfirmationBottomsheetWidget extends StatelessWidget {
       width: Get.width,
       decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
-          borderRadius: BorderRadius.only(topRight: Radius.circular(Dimensions.paddingSizeDefault), topLeft: Radius.circular(Dimensions.paddingSizeDefault))
+          borderRadius: AppRadius.sheetRadius
       ),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
+        const SizedBox(height: Dimensions.paddingSizeSmall),
+        Container(height: 4, width: 40, decoration: BoxDecoration(
+          color: Theme.of(context).dividerColor, borderRadius: BorderRadius.circular(2),
+        )),
         const SizedBox(height: Dimensions.paddingSizeLarge),
 
         Container(
-          height: 50, width: 50,
-          padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
+          height: 64, width: 64,
+          padding: EdgeInsets.all(Dimensions.paddingSizeDefault),
           decoration: BoxDecoration(
               color: Theme.of(context).colorScheme.error,
               borderRadius: BorderRadius.circular(50)
@@ -46,46 +51,35 @@ class ConfirmationBottomsheetWidget extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
             child: Text(
               title ?? '', textAlign: TextAlign.center,
-              style: textSemiBold.copyWith(fontSize: Dimensions.fontSizeLarge),
+              style: textBold.copyWith(fontSize: Dimensions.fontSizeLarge),
             ),
           ) ,
 
         if(description != null)
           Padding(
             padding: const EdgeInsets.all(Dimensions.paddingSizeLarge).copyWith(top: Dimensions.paddingSizeSmall),
-            child: Text(description ?? '', style: textRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textAlign: TextAlign.center),
+            child: Text(description ?? '', style: textRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodySmall?.color), textAlign: TextAlign.center),
           ),
         const SizedBox(height: Dimensions.paddingSizeLarge),
 
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: Get.width * 0.15).copyWith(bottom: Dimensions.paddingSizeLarge),
+        SafeArea(top: false, child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge).copyWith(bottom: Dimensions.paddingSizeLarge),
           child: isLoading ?
-          Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0)) :
+          const Center(child: AppLoader()) :
           Row(children: [
-            Expanded(child: TextButton(
+            Expanded(child: ButtonWidget(
+              buttonText: isLogOut ? 'yes'.tr : 'no'.tr,
+              transparent: true, showBorder: true,
               onPressed: () => isLogOut ? onYesPressed() : onNoPressed != null ? onNoPressed!() : Get.back(),
-              style: TextButton.styleFrom(
-                backgroundColor: Theme.of(context).disabledColor.withValues(alpha:0.3),
-                minimumSize: const Size(Dimensions.webMaxWidth, 40),
-                padding: EdgeInsets.zero,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
-              ),
-              child: Text(
-                isLogOut ? 'yes'.tr : 'no'.tr,
-                textAlign: TextAlign.center, style: textBold.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color),
-              ),
             )),
-            const SizedBox(width: Dimensions.paddingSizeLarge),
-
+            const SizedBox(width: Dimensions.paddingSizeSmall),
 
             Expanded(child: ButtonWidget(
               buttonText: isLogOut ? 'no'.tr : 'yes'.tr,
               onPressed: () => isLogOut ? Get.back() : onYesPressed(),
-              radius: Dimensions.radiusSmall, height: 40,
             )),
-
           ]),
-        )
+        )),
       ]),
     );
   }

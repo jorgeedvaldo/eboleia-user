@@ -1,6 +1,6 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/auth/controllers/auth_controller.dart';
 import 'package:ride_sharing_user_app/features/auth/domain/enums/verification_from_enum.dart';
@@ -89,7 +89,7 @@ class _OtpLoginScreenState extends State<OtpLoginScreen> {
                           const SizedBox(height: Dimensions.paddingSizeLarge),
 
                           authController.isOtpSending ?
-                          Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0)) :
+                          Center(child: const AppLoader(size: 32)) :
                           ButtonWidget(
                             buttonText: 'get_otp'.tr,
                             onPressed: () {

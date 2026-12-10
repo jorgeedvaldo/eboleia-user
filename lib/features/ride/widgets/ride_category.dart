@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/home/controllers/category_controller.dart';
 import 'package:ride_sharing_user_app/features/ride/controllers/ride_controller.dart';
@@ -32,7 +32,7 @@ class RideCategoryWidget extends StatelessWidget {
                 ]),
               )) :
               Center(child: Text('no_category_found'.tr)) :
-              Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0));
+              Center(child: const AppLoader(size: 32));
           }
         );
       });

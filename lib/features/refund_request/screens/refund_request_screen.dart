@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:math' as math;
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:image_picker/image_picker.dart';
@@ -385,7 +385,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                   const SizedBox(height: Dimensions.paddingSizeOverLarge),
 
                   refundRequestController.isLoading ?
-                  SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0) :
+                  AppLoader(size: 32) :
                   Row(children:  [
                     Expanded(
                       child: ButtonWidget(

@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:ride_sharing_user_app/common_widgets/confirmation_bottomsheet_widget.dart';
@@ -35,22 +35,22 @@ class _MyAddressScreenState extends State<MyAddressScreen> {
       top: false,
       child: Scaffold(
 
-          appBar:AppBar(title: Text('my_address'.tr, style: textRegular.copyWith(
+          appBar:AppBar(title: Text('my_address'.tr, style: textBold.copyWith(
               fontSize: Dimensions.fontSizeLarge,
-              color: Colors.white), maxLines: 1,textAlign: TextAlign.start, overflow: TextOverflow.ellipsis),
+              color: Theme.of(context).onHeaderColor), maxLines: 1,textAlign: TextAlign.start, overflow: TextOverflow.ellipsis),
               backgroundColor: Theme.of(context).scaffoldBackgroundColor,
               toolbarHeight: 90,
               automaticallyImplyLeading: false,
               excludeHeaderSemantics: true,
               titleSpacing: 0,
               leading: IconButton(tooltip: 'back'.tr, icon: const Icon(Icons.arrow_back),
-                color: Colors.white, onPressed: () => Get.back(),),),
+                color: Theme.of(context).onHeaderColor, onPressed: () => Get.back(),),),
 
 
           body: Container(height: Get.height,
               width: Dimensions.webMaxWidth,
               decoration:  BoxDecoration(borderRadius: const BorderRadius.only(
-                  topRight: Radius.circular(25), topLeft: Radius.circular(25)),
+                  topRight: Radius.circular(24), topLeft: Radius.circular(24)),
                   color: Theme.of(context).cardColor),
             child: GetBuilder<AddressController>(builder: (addressController) {
               return addressController.addressList != null ? addressController.addressList!.isNotEmpty ? Column(
@@ -66,7 +66,7 @@ class _MyAddressScreenState extends State<MyAddressScreen> {
                     ),
                   ),
                 ],
-              ) : const NoDataWidget(title: 'no_address_found',) : Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0,));
+              ) : const NoDataWidget(title: 'no_address_found',) : Center(child: const AppLoader(size: 32));
             }),
           ),
 

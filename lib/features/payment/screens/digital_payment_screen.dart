@@ -1,8 +1,8 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/animated_dialog_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/digital_payment_dialog.dart';
@@ -72,7 +72,7 @@ class DigitalPaymentScreenState extends State<DigitalPaymentScreen> {
         },
         child: Scaffold(
           appBar: AppBar(title: const Text(''),backgroundColor: Theme.of(context).cardColor),
-          body: Center(child: _isLoading ? SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0,) : const SizedBox.shrink()),
+          body: Center(child: _isLoading ? const AppLoader(size: 32) : const SizedBox.shrink()),
         ),
       ),
     );

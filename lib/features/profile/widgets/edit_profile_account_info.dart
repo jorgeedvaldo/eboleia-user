@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/image_widget.dart';
 import 'package:ride_sharing_user_app/features/auth/domain/models/sign_up_body.dart';
@@ -300,7 +300,7 @@ class _EditProfileAccountInfoState extends State<EditProfileAccountInfo> {
         const SizedBox(height: 30),
 
         profileController.isUpdating ?
-        Center(child: SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0)) :
+        Center(child: const AppLoader(size: 32)) :
         ButtonWidget (
           buttonText:"update_profile".tr,
           onPressed: () async {

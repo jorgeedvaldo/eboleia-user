@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/util/dimensions.dart';
 import 'package:ride_sharing_user_app/util/styles.dart';
@@ -102,7 +102,7 @@ class _PaginatedListWidgetState extends State<PaginatedListWidget> {
 
       ((widget.totalSize == null || _offset! >= (widget.totalSize! / 10).ceil() || _offsetList.contains(_offset!+1))) ? const SizedBox() : Center(child: Padding(
         padding: (_isLoading) ? const EdgeInsets.all(Dimensions.paddingSizeSmall) : EdgeInsets.zero,
-        child: _isLoading ? SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0,) : (widget.totalSize != null) ? InkWell(
+        child: _isLoading ? const AppLoader(size: 32) : (widget.totalSize != null) ? InkWell(
           onTap: _paginate,
           child: Container(
             padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeLarge),

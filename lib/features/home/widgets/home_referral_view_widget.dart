@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/helper/get_material_route_helper.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
@@ -36,7 +36,7 @@ class HomeReferralViewWidget extends StatelessWidget {
 
             GetBuilder<ReferAndEarnController>(builder: (referAndEarnController){
               return referAndEarnController.isLoading ?
-              SpinKitCircle(color: Theme.of(context).primaryColor, size: 30.0) :
+              AppLoader(size: 24) :
               InkWell(
                 onTap: (){
                   Get.find<ReferAndEarnController>().getReferralDetails().then((value){

@@ -1,6 +1,11 @@
 class Images {
   static const String logo = 'assets/image/logo.png';
   static const String splashLogo = 'assets/image/splash_logo.png';
+  static const String eboleiaLogo = 'assets/image/eboleia_logo.png';
+  static const String eboleiaLogoTagline = 'assets/image/eboleia_logo_tagline.png';
+  static const String eboleiaLogoTaglineDark = 'assets/image/eboleia_logo_tagline_dark.png';
+  static const String splashServices = 'assets/image/splash_services.png';
+  static const String eboleiaAppIcon = 'assets/image/eboleia_app_icon.png';
   static const String signUpScreenLogo = 'assets/image/sign_up_logo.png';
   static const String otpScreenLogo = 'assets/image/otp_screen_logo.png';
   static const String forgotPasswordLogo = 'assets/image/forgot_password.png';

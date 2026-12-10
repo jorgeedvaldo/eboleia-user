@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/custom_pop_scope_widget.dart';
 import 'package:ride_sharing_user_app/features/message/widget/message_bubble.dart';
@@ -122,7 +122,7 @@ class _MessageScreenState extends State<MessageScreen> {
                         return Center(child: Padding(
                           padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                           child: _isPaginating ?
-                          SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0) :
+                          AppLoader(size: 32) :
                           InkWell(
                             onTap: _loadNextPage,
                             child: Container(
@@ -267,9 +267,9 @@ class _MessageScreenState extends State<MessageScreen> {
                       margin: EdgeInsetsDirectional.only(bottom: Dimensions.paddingSizeDefault, end: Dimensions.paddingSizeDefault),
                       padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                       child: messageController.isSending ?
-                      SpinKitCircle(color: showMicButton ? Theme.of(context).primaryColor : Theme.of(context).cardColor, size: 20) :
+                      AppLoader(size: 20, strokeWidth: 2.5) :
                       messageController.isImagePicked ?
-                      SpinKitCircle(color: showMicButton ? Theme.of(context).primaryColor : Theme.of(context).primaryColor, size: 20) :
+                      AppLoader(size: 20, strokeWidth: 2.5) :
                       showMicButton ?
                       IconTapTarget(semanticLabel: 'record_voice_message'.tr,
                         onTap: () => messageController.startVoiceRecording(),

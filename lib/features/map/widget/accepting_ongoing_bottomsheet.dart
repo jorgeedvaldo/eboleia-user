@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/common_widgets/button_widget.dart';
 import 'package:ride_sharing_user_app/common_widgets/expandable_bottom_sheet.dart';
@@ -217,7 +217,7 @@ class _AcceptingAndOngoingBottomSheetState extends State<AcceptingAndOngoingBott
           const SizedBox(height: Dimensions.paddingSizeLarge),
 
           rideController.isStatusUpdating ?
-          SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0) :
+          AppLoader(size: 32) :
           Row(children: [
             Expanded(child: ButtonWidget(
               buttonText: 'no_continue_ride'.tr,

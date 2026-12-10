@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:get/get.dart';
 import 'package:ride_sharing_user_app/features/payment/controllers/payment_controller.dart';
 import 'package:ride_sharing_user_app/features/profile/controllers/profile_controller.dart';
@@ -59,7 +59,7 @@ class _DigitalAddFundScreenState extends State<DigitalAddFundScreen> {
       top: false,
       child: Scaffold(
         appBar: AppBar(title: const Text(''),backgroundColor: Theme.of(context).cardColor),
-        body: Center(child: _isLoading ? SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0,) : const SizedBox.shrink()),
+        body: Center(child: _isLoading ? const AppLoader(size: 32) : const SizedBox.shrink()),
       ),
     );
   }

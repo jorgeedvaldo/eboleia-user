@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:ride_sharing_user_app/core/widgets/app_loading.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
@@ -164,7 +164,7 @@ class VerificationScreenState extends State<VerificationScreen> {
                       } : null,
                     ),
                   ) :
-                  SpinKitCircle(color: Theme.of(context).primaryColor, size: 40.0),
+                  AppLoader(size: 32),
                   const SizedBox(height: Dimensions.paddingSizeSmall),
 
                   Row(
