@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Android 12+ system splash: it only allows a background colour and a centred icon, so it
-         shows the eBoleia logo on white; the Flutter SplashScreen then draws the full design. -->
+    <!-- Android 12+ system splash: it only allows a background colour and a centred icon (shown
+         inside a circle), so it shows the main eBoleia logo on yellow; the Flutter splash follows. -->
     <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
         <item name="android:windowSplashScreenBackground">@color/eboleia_background</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/android12_splash</item>

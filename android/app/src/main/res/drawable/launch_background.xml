@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Native launch screen (Android 11 and older): white background with the eBoleia logo.
-     The Flutter SplashScreen then draws the full design (curves, services, loader). -->
+<!-- Native launch screen (Android 11 and older): brand yellow with the main eBoleia logo,
+     in the same place as the Flutter splash, which then animates the rest. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@color/eboleia_background" />
     <item>

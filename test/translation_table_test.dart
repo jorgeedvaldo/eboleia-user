@@ -41,7 +41,7 @@ void main() {
 
   test('picker labels: native name with the English one in brackets', () {
     expect(LanguageModel(languageName: 'English', languageCode: 'en').displayName, 'English');
-    expect(LanguageModel(languageName: 'Arabic', languageCode: 'ar').displayName, 'العربية (Arabic)');
+    expect(LanguageModel(languageName: 'Portuguese', languageCode: 'pt').displayName, 'Português (Portuguese)');
     expect(LanguageModel(languageName: 'Bengali', languageCode: 'bn').displayName, 'বাংলা (Bengali)');
     expect(LanguageModel(languageName: 'Klingon', languageCode: 'tlh').displayName, 'Klingon');
   });

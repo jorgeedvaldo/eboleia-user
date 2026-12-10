@@ -24,7 +24,7 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMixin {
   StreamSubscription<List<ConnectivityResult>>? _onConnectivityChanged;
-  /// Plays the intro once (corners, logo, pins, route).
+  /// Plays the intro once (corners, light sweep on the logo, pins, route).
   late AnimationController _controller;
   /// Runs after the intro while the app loads: moving dashes, the vehicle
   /// travelling along the route and the halo on the destination pin.
@@ -39,9 +39,9 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
     // The intro never holds the app back: routing starts in parallel below.
     _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 1600));
     _loop = AnimationController(vsync: this, duration: const Duration(seconds: _SplashRoutePainter.loopSeconds));
-    _controller.forward().whenComplete(() {
-      if(mounted && !MediaQuery.of(context).disableAnimations) _loop.repeat();
-    });
+    // Keep the native / web launch screen (which already shows the logo) until the logo image
+    // is ready, so the first Flutter frame never shows the yellow background without it.
+    WidgetsBinding.instance.deferFirstFrame();
 
     Get.find<ConfigController>().initSharedData();
 
@@ -54,6 +54,32 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
       if(mounted && result.any((ConnectivityResult r) => r != ConnectivityResult.none)) {
         _route();
       }
+    });
+  }
+
+  bool _precacheStarted = false;
+  bool _firstFrameAllowed = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if(!_precacheStarted) {
+      _precacheStarted = true;
+      precacheImage(AssetImage(Images.splashLogo), context)
+          .timeout(const Duration(seconds: 2))
+          .catchError((_) {})
+          .whenComplete(_showFirstFrame);
+    }
+  }
+
+  /// Lets Flutter draw its first frame and starts the intro animation.
+  void _showFirstFrame() {
+    if(_firstFrameAllowed) return;
+    _firstFrameAllowed = true;
+    WidgetsBinding.instance.allowFirstFrame();
+    if(!mounted) return;
+    _controller.forward().whenComplete(() {
+      if(mounted && !MediaQuery.of(context).disableAnimations) _loop.repeat();
     });
   }
 
@@ -116,6 +142,11 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
 
   @override
   void dispose() {
+    // Never leave the first frame held back (e.g. if the splash closes before the logo loads).
+    if(!_firstFrameAllowed) {
+      _firstFrameAllowed = true;
+      WidgetsBinding.instance.allowFirstFrame();
+    }
     _controller.dispose();
     _loop.dispose();
     _onConnectivityChanged?.cancel();
@@ -138,8 +169,6 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
             final double v = _controller.value;
             return LayoutBuilder(builder: (context, constraints) {
               final _SplashLayout layout = _SplashLayout(constraints.biggest);
-              final double logoT = _interval(v, 0.1, 0.55, Curves.easeOutBack);
-              final double logoFade = _interval(v, 0.1, 0.35, Curves.easeOut);
               final Rect logo = layout.rect(const Rect.fromLTWH(96, 575, 734, 390));
 
               return Stack(children: [
@@ -148,22 +177,15 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
                   progress: _interval(v, 0.0, 0.4, Curves.easeOutCubic),
                 ))),
 
-                Positioned.fromRect(rect: logo, child: Opacity(
-                  opacity: logoFade,
-                  child: Transform.translate(
-                    offset: Offset(0, 20 * (1 - logoT)),
-                    child: Transform.scale(
-                      scale: 0.75 + 0.25 * logoT,
-                      child: Semantics(
-                        label: AppConstants.appName,
-                        image: true,
-                        child: ShaderMask(
-                          blendMode: BlendMode.srcATop,
-                          shaderCallback: (Rect bounds) => _shineShader(bounds, _interval(v, 0.55, 0.95, Curves.easeInOut)),
-                          child: AppImage(Images.splashLogo, width: logo.width, height: logo.height, fit: BoxFit.contain),
-                        ),
-                      ),
-                    ),
+                // The logo is on screen from the first frame, at the same place and size as on the
+                // native / web launch screen, so the app never shows an empty yellow screen.
+                Positioned.fromRect(rect: logo, child: Semantics(
+                  label: AppConstants.appName,
+                  image: true,
+                  child: ShaderMask(
+                    blendMode: BlendMode.srcATop,
+                    shaderCallback: (Rect bounds) => _shineShader(bounds, _interval(v, 0.3, 0.75, Curves.easeInOut)),
+                    child: AppImage(Images.splashLogo, width: logo.width, height: logo.height, fit: BoxFit.contain),
                   ),
                 )),
 
@@ -211,13 +233,16 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
 
 /// Maps the splash kit's 928 × 1648 reference artboard onto the screen.
 ///
-/// The centre composition (logo, route and pins) is scaled uniformly and centred, so it
-/// keeps its proportions on any screen; the corner artwork is anchored to the corners.
+/// The centre composition (logo, route and pins) is scaled uniformly with the logo exactly in
+/// the middle of the screen (where the native and web launch screens show it); the corner
+/// artwork is anchored to the corners.
 class _SplashLayout {
   static const double artW = 928, artH = 1648;
   final Size size;
   late final double scale = (size.width / artW) < (size.height / artH) ? size.width / artW : size.height / artH;
-  late final Offset origin = Offset((size.width - artW * scale) / 2, (size.height - artH * scale) / 2);
+  /// Centre of the logo on the artboard (logo at 96,575, 734 × 390).
+  static const Offset logoCentre = Offset(96 + 734 / 2, 575 + 390 / 2);
+  late final Offset origin = Offset(size.width / 2 - logoCentre.dx * scale, size.height / 2 - logoCentre.dy * scale);
 
   _SplashLayout(this.size);
 
