@@ -157,7 +157,9 @@ class AppConstants {
   /// The app's languages, shown in the language picker. Strings come from assets/language/<code>.json
   /// (English when a language has no json). The one with isDefault is used before the rider picks one.
   static List<LanguageModel> languages = [
-    LanguageModel(imageUrl: Images.unitedKingdom, languageName: 'English', countryCode: 'US', languageCode: 'en', isDefault: true),
+    // Default: Portuguese (Portugal spelling, pre-reform), as used in Angola.
+    LanguageModel(imageUrl: Images.angola, languageName: 'Português', countryCode: 'PT', languageCode: 'pt', isDefault: true),
+    LanguageModel(imageUrl: Images.unitedKingdom, languageName: 'English', countryCode: 'US', languageCode: 'en'),
     LanguageModel(imageUrl: Images.saudi, languageName: 'Arabic', countryCode: 'SA', languageCode: 'ar', direction: 'rtl'),
   ];
 
