@@ -82,9 +82,11 @@ class LoginHelper{
     final appLinks = AppLinks();
     final uri = await appLinks.getInitialLink();
     String? path;
-    if (uri != null) {
+    // Only /locate-user/<id> links are tracking links. On web getInitialLink() returns the
+    // page's own URL (e.g. "/"), which was opened as a tracking screen with no id.
+    if (uri != null && uri.path.contains('locate-user') && uri.pathSegments.isNotEmpty
+        && uri.pathSegments.last.isNotEmpty && uri.pathSegments.last != 'locate-user') {
       path = uri.path;
-
     }else{
       path = null;
     }
