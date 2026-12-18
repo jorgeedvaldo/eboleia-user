@@ -3,7 +3,7 @@
     "short_name": "eBoleia",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#FFFFFF",
+    "background_color": "#FFC300",
     "theme_color": "#FFC300",
     "description": "eBoleia — Táxi personalizado, entregas e bilhetes online.",
     "orientation": "portrait-primary",
