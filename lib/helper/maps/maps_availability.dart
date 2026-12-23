@@ -7,7 +7,7 @@ import 'package:ride_sharing_user_app/core/theme/app_spacing.dart';
 import 'maps_loader_stub.dart' if (dart.library.js_interop) 'maps_loader_web.dart' as loader;
 
 /// Whether Google Maps can be drawn. Always true on mobile; on web it needs the
-/// Maps JavaScript API, which is loaded with the backend's `map_api_key`.
+/// Maps JavaScript API, loaded with the backend's `map_api_key` or AppConstants.googleMapsApiKey.
 class MapsAvailability {
   MapsAvailability._();
 
