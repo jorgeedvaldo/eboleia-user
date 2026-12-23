@@ -46,7 +46,8 @@ class LocationController extends GetxController implements GetxService {
   GoogleMapController? mapController;
   PredictionModel? _predictionList;
   bool _updateAddAddressData = true;
-  LatLng _initialPosition = const LatLng(23.83721, 90.363715);
+  // Where the map opens before the rider's position is known: Luanda city centre.
+  LatLng _initialPosition = const LatLng(-8.8383, 13.2344);
   bool addEntrance = false;
   int currentExtraRoute = 0;
   bool extraOneRoute = false;

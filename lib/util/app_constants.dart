@@ -5,6 +5,9 @@ import 'package:ride_sharing_user_app/localization/language_model.dart';
 class AppConstants {
   static const String appName = 'eBoleia';
   static const String baseUrl = 'https://eboleia.com/app';
+  /// Google Maps key for the app (also set in AndroidManifest.xml and ios/Runner/AppDelegate.swift).
+  /// Web uses the backend's `map_api_key` when it is set, otherwise this one.
+  static const String googleMapsApiKey = 'AIzaSyDEJBeh5R3oiTJz3YRfz5vUtPKIdZJLOjU';
   static const double appVersion = 3.5; /// Flutter SDK 3.50.1
   static const String googleServerClientId = '76471554747-k8l4iefl236bq751f8lacsh28ron2leu.apps.googleusercontent.com';
   static const String fontFamily = 'Montserrat';
