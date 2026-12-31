@@ -454,6 +454,7 @@
   "view_more": "Ver mais",
   "digital": "Pagamento digital",
   "you_have_to_allow": "Permita o acesso à localização para maior precisão.",
+  "allow_location_in_browser": "Recusou o acesso à localização. Permita-o nas definições do navegador para este site e recarregue a página.",
   "you_denied_location_permission": "Recusou permanentemente o acesso à localização. Active-o nas definições da aplicação para uma localização mais precisa.",
   "parcel_weight_is_required": "O peso da encomenda é obrigatório",
   "have_a_coupon": "Tem um cupão?",

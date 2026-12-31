@@ -12,6 +12,9 @@ import 'package:ride_sharing_user_app/features/location/domain/models/prediction
 import 'package:ride_sharing_user_app/features/location/domain/models/zone_response.dart';
 import 'package:ride_sharing_user_app/features/location/domain/services/location_service_interface.dart';
 import 'package:ride_sharing_user_app/helper/display_helper.dart';
+import 'package:ride_sharing_user_app/helper/location_helper.dart';
+import 'package:ride_sharing_user_app/util/app_constants.dart';
+import 'package:ride_sharing_user_app/features/ride/controllers/ride_controller.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/features/dashboard/controllers/bottom_menu_controller.dart';
 import 'package:ride_sharing_user_app/features/home/controllers/category_controller.dart';
@@ -185,7 +188,11 @@ class LocationController extends GetxController implements GetxService {
   @override
   void onInit(){
     super.onInit();
-    getCurrentLocation();
+    getCurrentLocation().then((Address? current) {
+      if(current != null) {
+        adoptCurrentPosition(LatLng(current.latitude!, current.longitude!), resolved: current);
+      }
+    });
   }
 
   @override
@@ -231,21 +238,9 @@ class LocationController extends GetxController implements GetxService {
     controller.animateCamera(update).catchError((_) {});
   }
 
-  /// One-shot fix with a 10 s limit; falls back to the last known position when a fresh fix
-  /// can't be obtained in time (e.g. GPS off or indoors).
-  Future<Position> _getPositionWithFallback() async {
-    try {
-      return await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(accuracy: LocationAccuracy.high, timeLimit: Duration(seconds: 10)),
-      );
-    } catch (e) {
-      Position? lastKnown = await Geolocator.getLastKnownPosition();
-      if(lastKnown != null) {
-        return lastKnown;
-      }
-      rethrow;
-    }
-  }
+  /// One-shot fix with a 10 s limit; falls back to the last known position (mobile) or a quick
+  /// network-based fix (web) when a fresh fix can't be obtained in time (e.g. GPS off or indoors).
+  Future<Position> _getPositionWithFallback() => LocationHelper.currentPositionWithFallback();
 
   Future<Address?> getCurrentLocation({bool isAnimate = true, GoogleMapController? mapController, LocationType type = LocationType.from}) async {
     bool isSuccess = await checkPermission(() {});
@@ -380,6 +375,77 @@ class LocationController extends GetxController implements GetxService {
     _isLoading = false;
     update();
     return responseModel;
+  }
+
+  /// The saved location follows the rider: once a fix is more than this far from it, the fix
+  /// becomes the saved location (home address line, zone header, default pickup).
+  static const double _followRiderMeters = 100;
+  bool _adoptingPosition = false;
+
+  /// Makes [latLng], the rider's current position, the saved location when it lies more than
+  /// [_followRiderMeters] from it and is inside a service zone. [resolved] skips the geocode
+  /// when the caller already has the address and zone. Runs silently: no dialogs or snackbars,
+  /// and nothing changes during a trip or when there is no saved location yet (first run and
+  /// logged-out riders go through the access-location screen).
+  Future<void> adoptCurrentPosition(LatLng latLng, {Address? resolved}) async {
+    final Address? saved = getUserAddress();
+    if(_adoptingPosition || saved?.latitude == null || saved?.longitude == null || _isTripInProgress()) {
+      return;
+    }
+    if(Geolocator.distanceBetween(saved!.latitude!, saved.longitude!, latLng.latitude, latLng.longitude) <= _followRiderMeters) {
+      return;
+    }
+    _adoptingPosition = true;
+    try {
+      Address? current = resolved;
+      if(current == null) {
+        final Response geoResponse = await locationServiceInterface.getAddressFromGeocode(latLng);
+        final String? address = geoResponse.statusCode == 200 ? _formattedAddressOf(geoResponse)?.trim() : null;
+        String? zoneId;
+        if(_hasGeocodeZone(geoResponse)) {
+          zoneId = _geocodeZoneIdOf(geoResponse);
+        }else {
+          final Response zoneResponse = await locationServiceInterface.getZone(latLng.latitude.toString(), latLng.longitude.toString());
+          if(zoneResponse.statusCode == 200 && zoneResponse.body is Map && zoneResponse.body['data'] is Map) {
+            zoneId = zoneResponse.body['data']['id']?.toString();
+          }
+        }
+        if(address != null && address.isNotEmpty && zoneId != null) {
+          current = Address(latitude: latLng.latitude, longitude: latLng.longitude, address: address, zoneId: zoneId);
+        }
+      }
+      if((current?.address?.trim().isEmpty ?? true) || (current?.zoneId?.isEmpty ?? true)) {
+        return;
+      }
+      // The rider may have picked another location meanwhile; only replace the one compared.
+      final Address? now = getUserAddress();
+      if(now?.latitude != saved.latitude || now?.longitude != saved.longitude || _isTripInProgress()) {
+        return;
+      }
+      final bool pickupWasSaved = fromAddress == null
+          || (fromAddress?.latitude == saved.latitude && fromAddress?.longitude == saved.longitude);
+      await saveUserAddress(current);
+      _lastCurrentLocationAddress = current;
+      if(pickupWasSaved) {
+        setPickUp(current);
+      }
+      update();
+    } catch (e) {
+      if(kDebugMode) {
+        print('follow rider location skipped: $e');
+      }
+    } finally {
+      _adoptingPosition = false;
+    }
+  }
+
+  bool _isTripInProgress() {
+    if(!Get.isRegistered<RideController>()) {
+      return false;
+    }
+    final String? status = Get.find<RideController>().tripDetails?.currentStatus;
+    return status == AppConstants.pending || status == AppConstants.accepted
+        || status == AppConstants.outForPickup || status == AppConstants.ongoing;
   }
 
   Future <void> saveUserAddress(Address? address) async {
@@ -887,6 +953,9 @@ class LocationController extends GetxController implements GetxService {
     }
     if(permission == LocationPermission.denied) {
       showCustomSnackBar('you_have_to_allow'.tr);
+    }else if(permission == LocationPermission.deniedForever && kIsWeb) {
+      // Browsers have no app settings page to open: the rider re-allows it in the site settings.
+      showCustomSnackBar('allow_location_in_browser'.tr);
     }else if(permission == LocationPermission.deniedForever) {
       Get.materialDialog(ConfirmationDialogWidget(description: 'you_denied_location_permission'.tr, onYesPressed: () async {
         Get.back();
