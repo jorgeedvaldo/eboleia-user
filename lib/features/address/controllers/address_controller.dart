@@ -9,6 +9,8 @@ import 'package:ride_sharing_user_app/features/auth/controllers/auth_controller.
 import 'package:ride_sharing_user_app/features/address/domain/services/address_service_interface.dart';
 import 'package:ride_sharing_user_app/features/location/controllers/location_controller.dart';
 import 'package:ride_sharing_user_app/helper/display_helper.dart';
+import 'package:ride_sharing_user_app/helper/location_helper.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:ride_sharing_user_app/util/images.dart';
 import 'package:ride_sharing_user_app/features/address/domain/models/address_model.dart';
 
@@ -176,9 +178,11 @@ class AddressController extends GetxController implements GetxService {
       if(!await Geolocator.isLocationServiceEnabled()) {
         return;
       }
-      Position location = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(accuracy: LocationAccuracy.medium, timeLimit: Duration(seconds: 15)),
+      Position location = await LocationHelper.currentPosition(
+        accuracy: LocationAccuracy.medium, timeLimit: const Duration(seconds: 15),
       );
+      // Keep the saved location (home address line, default pickup) with the rider as they move.
+      Get.find<LocationController>().adoptCurrentPosition(LatLng(location.latitude, location.longitude));
       if(_lastSentPosition != null && Geolocator.distanceBetween(
         _lastSentPosition!.latitude, _lastSentPosition!.longitude, location.latitude, location.longitude,
       ) <= _lastLocationMinDistance) {

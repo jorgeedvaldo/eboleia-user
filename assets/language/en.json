@@ -454,6 +454,7 @@
   "view_more": "View More",
   "digital": "Digital Pay",
   "you_have_to_allow": "Please allow location permissions for better accuracy.",
+  "allow_location_in_browser": "Location access was denied. Allow it for this site in your browser settings and reload the page.",
   "you_denied_location_permission": "You denied location permission forever. Please allow location permission from your app settings and receive more accurate delivery.",
   "parcel_weight_is_required": "Parcel weight is required",
   "have_a_coupon": "Have a coupon?",
